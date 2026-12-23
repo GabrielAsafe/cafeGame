@@ -5,6 +5,7 @@ const PLAYER = preload("res://Player/Player.tscn")
 
 @onready var stations = $Stations
 @onready var entities = $Entities
+@onready var canvas = $UI
 
 var grinder
 var player

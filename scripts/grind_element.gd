@@ -3,8 +3,11 @@ extends Node2D
 @export var label_text: String = "Press E to grind"
 @onready var label: Label = $Control/Label
 
+
 #CONSTS
 const BASE_STATION = preload("res://Stations/BaseStation.tscn")
+const GrindMinigame = preload("res://Minigames/GrindingUI.tscn")
+
 const SPRITES = [
 	"res://images/grindStation/grind1.png",
 	"res://images/grindStation/grind2.png",
@@ -15,12 +18,19 @@ const SPRITES = [
 var station
 var hitbox: Area2D
 var level: int = 0
-
+var minigame
 
 func _ready() -> void:
 	#INSTANTIATE
 	station = BASE_STATION.instantiate()
 	add_child(station)
+	
+	minigame = GrindMinigame.instantiate()
+	add_child(minigame)
+	minigame.visible = false
+	
+	
+	
 	
 	station.set_sprite(SPRITES[level])
 
@@ -52,3 +62,4 @@ func upgradeElement() -> void:
 	
 func _on_station_interacted() -> void:
 	print("A moer café!")
+	minigame.visible = true

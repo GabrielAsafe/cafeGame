@@ -8,7 +8,7 @@ extends StaticBody2D
 var can_interact: bool = false
 
 
-#SIGNALS
+#SIGNALSsd
 signal interacted
 	
 func _unhandled_input(event: InputEvent) -> void:
