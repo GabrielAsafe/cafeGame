@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://woqq70jtp7gx"]
+
+[ext_resource type="Texture2D" uid="uid://2xb0t31pivlm" path="res://images/cozy_cafe_assets/drinks/espresso.png" id="1_84c5l"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://scripts/recipe.gd" id="2_8nc6d"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_8nc6d")
+image = ExtResource("1_84c5l")
+ingredients = Array[String](["Coffee"])
+steps = Array[int]([0, 1, 2, 3, 4, 8, 0])
