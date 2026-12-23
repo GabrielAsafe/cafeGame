@@ -6,7 +6,7 @@ extends Node2D
 
 #CONSTS
 const BASE_STATION = preload("res://Stations/BaseStation.tscn")
-const GrindMinigame = preload("res://Minigames/GrindingUI.tscn")
+const GrindMinigame = preload("res://Minigames/GrindeBeans.tscn")
 const SPRITES = [
 	"res://images/grindStation/grind1.png",
 	"res://images/grindStation/grind2.png",

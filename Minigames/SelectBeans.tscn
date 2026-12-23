@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bi5ej3bu54gv"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_g34uj"]
+[ext_resource type="Texture2D" uid="uid://cqejndfcas05g" path="res://images/cozy_cafe_assets/ingredients/coffee_beans.png" id="2_bdt3v"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_g34uj")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Select Beans"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_bdt3v")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=445494003]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Arabic"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=20779841]
+layout_mode = 2
+size_flags_vertical = 3
+text = "House Blend"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=1196118209]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Robusta"

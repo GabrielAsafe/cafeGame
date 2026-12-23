@@ -1,7 +1,5 @@
 [gd_scene format=3 uid="uid://bco3rijdvd7fo"]
 
-[ext_resource type="Script" uid="uid://7mm5ppy7p3jc" path="res://scripts/base_mini_game.gd" id="1_8kibh"]
-
 [node name="BaseMiniGame" type="Control" unique_id=1832348019]
 layout_mode = 3
 anchors_preset = 15
@@ -9,12 +7,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_8kibh")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1873385670]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1303942614]
 layout_mode = 2
@@ -23,10 +23,19 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=1447792113]
+custom_minimum_size = Vector2(500, 500)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=797282958]
 layout_mode = 2
+horizontal_alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=958686249]
+custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="content" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=349226856]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 2
+size_flags_vertical = 3
