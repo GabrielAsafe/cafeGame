@@ -23,6 +23,5 @@ shape = SubResource("RectangleShape2D_u1t3q")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
 
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
