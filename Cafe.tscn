@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://bl86wwdarvavb" path="res://scripts/FurnitureManager.gd" id="1_8omv7"]
 [ext_resource type="Script" uid="uid://c4jtpxjwwt51q" path="res://scripts/main.gd" id="1_lddrg"]
+[ext_resource type="Script" uid="uid://cv60j87l5uixu" path="res://scripts/BrewingManager.gd" id="2_k3xsx"]
+[ext_resource type="Script" uid="uid://c08hy7h2apjj2" path="res://scripts/InventoryManager.gd" id="3_h87hw"]
+[ext_resource type="Script" uid="uid://b5kn40f7dorer" path="res://scripts/OrderManager.gd" id="4_qt8ew"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_lddrg")
@@ -11,6 +14,17 @@ script = ExtResource("1_lddrg")
 [node name="Entities" type="Node" parent="." unique_id=236875914]
 
 [node name="Managers" type="Node" parent="." unique_id=328273000]
+
+[node name="BrewingManager" type="Node" parent="Managers" unique_id=181687900]
+script = ExtResource("2_k3xsx")
+
+[node name="InventoryManager" type="Node" parent="Managers" unique_id=885875862]
+script = ExtResource("3_h87hw")
+
+[node name="OrderManager" type="Node" parent="Managers" unique_id=698321398]
+script = ExtResource("4_qt8ew")
+
+[node name="FurnitureManager" type="Node" parent="Managers" unique_id=137156479]
 script = ExtResource("1_8omv7")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]

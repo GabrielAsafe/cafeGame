@@ -7,7 +7,6 @@ extends Node2D
 #CONSTS
 const BASE_STATION = preload("res://Stations/BaseStation.tscn")
 const GrindMinigame = preload("res://Minigames/GrindingUI.tscn")
-
 const SPRITES = [
 	"res://images/grindStation/grind1.png",
 	"res://images/grindStation/grind2.png",
@@ -19,18 +18,15 @@ var station
 var hitbox: Area2D
 var level: int = 0
 var minigame
+var ui_layer: CanvasLayer
+
+#signals
+signal step_completed(step: int)
 
 func _ready() -> void:
 	#INSTANTIATE
 	station = BASE_STATION.instantiate()
 	add_child(station)
-	
-	minigame = GrindMinigame.instantiate()
-	add_child(minigame)
-	minigame.visible = false
-	
-	
-	
 	
 	station.set_sprite(SPRITES[level])
 
@@ -43,6 +39,8 @@ func _ready() -> void:
 	
 	#SIGNALS
 	station.interacted.connect(_on_station_interacted)
+	
+	station.grinding_completed.connect(_on_grinding_completed)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -59,7 +57,9 @@ func upgradeElement() -> void:
 	level += 1
 	station.set_sprite(SPRITES[level])
 
-	
 func _on_station_interacted() -> void:
-	print("A moer café!")
-	minigame.visible = true
+	minigame = GrindMinigame.instantiate()
+	ui_layer.add_child(minigame)
+
+func _on_grinding_completed() -> void:
+	step_completed.emit(Recipe.Step.GRIND)

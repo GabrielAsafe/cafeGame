@@ -1,10 +1,13 @@
 extends Node
 
+#Signals
 signal step_changed(step: int)
 signal preparation_finished
 
+#Variables
 var recipe: Recipe
 var step_index: int = 0
+
 
 func start_preparation(new_recipe: Recipe):
 	if recipe != null or new_recipe.steps.is_empty():
