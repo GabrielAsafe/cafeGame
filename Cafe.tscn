@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c2261d6lfpiqa"]
+
+[ext_resource type="Script" uid="uid://bl86wwdarvavb" path="res://scripts/FurnitureManager.gd" id="1_8omv7"]
+[ext_resource type="Script" uid="uid://c4jtpxjwwt51q" path="res://scripts/main.gd" id="1_lddrg"]
+
+[node name="World" type="Node2D" unique_id=399480744]
+script = ExtResource("1_lddrg")
+
+[node name="Stations" type="Node" parent="." unique_id=922577183]
+
+[node name="Entities" type="Node" parent="." unique_id=236875914]
+
+[node name="Managers" type="Node" parent="." unique_id=328273000]
+script = ExtResource("1_8omv7")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dq2cw0erv04xs"]
+
+[ext_resource type="Script" uid="uid://cf3n8mirkk1l5" path="res://scripts/baseStation.gd" id="1_32lnb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ky7c"]
+size = Vector2(212, 251)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u1t3q"]
+size = Vector2(219.5, 414.5)
+
+[node name="Station" type="StaticBody2D" unique_id=146720296]
+script = ExtResource("1_32lnb")
+
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=685697568]
+position = Vector2(-2, -0.5)
+shape = SubResource("RectangleShape2D_7ky7c")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=93348772]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1595759462]
+position = Vector2(0.25, 83.75)
+shape = SubResource("RectangleShape2D_u1t3q")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
