@@ -6,10 +6,11 @@ signal grinding_completed
 
 
 func _on_button_pressed() -> void:
-	if progress.values >= 100:
-		grinding_completed.emit()
 	progress.value += 10
+	
+	if progress.value >= 100:
+		grinding_completed.emit()
+		queue_free()
 
 func _on_button_2_pressed() -> void:
-	progress.value = 0
-	hide()
+	queue_free()

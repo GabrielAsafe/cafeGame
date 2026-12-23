@@ -35,3 +35,9 @@ func _ready() -> void:
 	
 
 	grinder.step_completed.connect( BrewingManager.complete_step)
+	
+	var test_recipe = Recipe.new()
+	test_recipe.recipe_name = "Test coffee"
+	test_recipe.steps.append(Recipe.Step.GRIND)
+
+	BrewingManager.start_preparation(test_recipe)

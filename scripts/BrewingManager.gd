@@ -18,6 +18,7 @@ func start_preparation(new_recipe: Recipe):
 	step_changed.emit(recipe.steps[0])
 
 func complete_step(step: int):
+	print("Etapa recebida: ", step)
 	if recipe == null:
 		return
 
@@ -29,5 +30,7 @@ func complete_step(step: int):
 	if step_index >= recipe.steps.size():
 		recipe = null
 		preparation_finished.emit()
+		print("Fim da preparação")
 	else:
 		step_changed.emit(recipe.steps[step_index])
+		print("passando para o proximo passo")

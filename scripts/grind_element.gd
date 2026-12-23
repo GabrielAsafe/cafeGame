@@ -40,7 +40,6 @@ func _ready() -> void:
 	#SIGNALS
 	station.interacted.connect(_on_station_interacted)
 	
-	station.grinding_completed.connect(_on_grinding_completed)
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -58,7 +57,10 @@ func upgradeElement() -> void:
 	station.set_sprite(SPRITES[level])
 
 func _on_station_interacted() -> void:
+	if is_instance_valid(minigame):
+		return
 	minigame = GrindMinigame.instantiate()
+	minigame.grinding_completed.connect(_on_grinding_completed)
 	ui_layer.add_child(minigame)
 
 func _on_grinding_completed() -> void:

@@ -19,6 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+rotation = -0.0006783443
 
 [node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=28169823]
 layout_mode = 2
@@ -50,10 +51,12 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=208580745]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "grind"
 
 [node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=53769974]
 layout_mode = 2
+size_flags_horizontal = 3
 text = "cancel"
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
