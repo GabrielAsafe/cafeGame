@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cv60j87l5uixu" path="res://scripts/BrewingManager.gd" id="2_k3xsx"]
 [ext_resource type="Script" uid="uid://c08hy7h2apjj2" path="res://scripts/InventoryManager.gd" id="3_h87hw"]
 [ext_resource type="Script" uid="uid://b5kn40f7dorer" path="res://scripts/OrderManager.gd" id="4_qt8ew"]
+[ext_resource type="PackedScene" uid="uid://cfb7boyw8hxb0" path="res://Rooms/CofeeRoom.tscn" id="6_h87hw"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_lddrg")
@@ -28,3 +29,7 @@ script = ExtResource("4_qt8ew")
 script = ExtResource("1_8omv7")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]
+
+[node name="Room" type="Node" parent="." unique_id=1261111610]
+
+[node name="CofeeRoom" parent="Room" unique_id=2100910093 instance=ExtResource("6_h87hw")]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://chhsvy1i4n4h4"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_4rls7"]
+[ext_resource type="Texture2D" uid="uid://cipd2hcrkoc77" path="res://images/cozy_cafe_assets/stations/espresso_machine.png" id="2_kruti"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_4rls7")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Extract"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_kruti")
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=968916400]
+layout_mode = 2
+size_flags_vertical = 3
+text = "One Dose"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=842655575]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Two doses"
+
+[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=623453323]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Cancel"

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://by34bv0lkt3k3"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_21ilu"]
+[ext_resource type="Texture2D" uid="uid://d2piyqtw81qml" path="res://images/cozy_cafe_assets/utensils/portafilter.png" id="2_mcm1h"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_21ilu")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Lets dose it, yeahhhh"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_mcm1h")
+stretch_mode = 3
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=626580336]
+layout_mode = 2
+size_flags_vertical = 6

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cifb3lsvt7bmp"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_isrtm"]
+[ext_resource type="Texture2D" uid="uid://dva51rbl22bml" path="res://images/cozy_cafe_assets/utensils/milk_pitcher.png" id="2_lllej"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_isrtm")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Steam Milk"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_lllej")
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=388993934]
+layout_mode = 2

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ttojpcsy33r0"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_0kiqm"]
+[ext_resource type="Texture2D" uid="uid://vige41o0jcck" path="res://images/cozy_cafe_assets/ingredients/milk.png" id="2_55isk"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_0kiqm")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Add Ingredients"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_55isk")
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=1643943998]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Milk"
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=1017609420]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Tonic water"

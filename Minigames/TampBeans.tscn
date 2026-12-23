@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d20b48v2b702v"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_j887n"]
+[ext_resource type="Texture2D" uid="uid://dxywfydubnlcw" path="res://images/cozy_cafe_assets/utensils/tamper.png" id="2_rko7w"]
+
+[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_j887n")]
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Tamp"
+
+[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
+texture = ExtResource("2_rko7w")
+stretch_mode = 3
+
+[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=931934833]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Tamp"
+
+[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=52201711]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Cancel"
