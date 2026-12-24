@@ -1,3 +1,4 @@
+class_name EntityManager
 extends Node
 
 @export_group("Players")
@@ -5,19 +6,26 @@ extends Node
 
 @export_group("Customers")
 @export var customerScene: PackedScene
+@export var customerSprites:Array[Sprite2D]
 
-
-var player
-
+var player: CharacterBody2D
 #acho que faz sentido ser um array de customers
-var customers
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	
-	if playerScene != null:
+const customer = preload("res://Entities/Customer.tscn")
+
+
+func spawn_entity(parent: Node,spawn_position: Vector2, type:String) -> void:
+	if type== "Player":
 		player = playerScene.instantiate()
-		add_child(player)
+		player.position = spawn_position
+		parent.add_child(player)
 	
-	if customerScene != null:
-			customers = customerScene.instantiate()
-			add_child(customers)
+	if type == "Customer":
+		var c = generateCustomer()
+		c.position =spawn_position
+		parent.add_child(c)
+
+func generateCustomer():
+	var c = customer.instantiate()
+	var rng = RandomNumberGenerator.new()
+	c.setSprite(rng.randf_range(0, customerSprites.size()))
+	return c

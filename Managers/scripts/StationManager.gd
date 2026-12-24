@@ -1,3 +1,4 @@
+class_name StationManager
 extends Node
 
 #Signals
