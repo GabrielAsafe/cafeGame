@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://uehndyunehk0"]
+
+[ext_resource type="Script" uid="uid://d113u1tfjfkpi" path="res://Managers/scripts/EntityManager.gd" id="1_74v4f"]
+[ext_resource type="PackedScene" uid="uid://ddgtlawm147b8" path="res://Player/Player.tscn" id="2_jxoix"]
+
+[node name="EntityManager" type="Node" unique_id=1795857737]
+script = ExtResource("1_74v4f")
+playerScene = ExtResource("2_jxoix")

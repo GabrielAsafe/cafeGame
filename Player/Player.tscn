@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ddgtlawm147b8"]
 
-[ext_resource type="Script" uid="uid://co0mvwgfed8oo" path="res://scripts/Player.gd" id="1_3qydi"]
+[ext_resource type="Script" uid="uid://co0mvwgfed8oo" path="res://Player/scripts/Player.gd" id="1_3qydi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2ndj"]
 size = Vector2(75, 130)
@@ -16,3 +16,5 @@ color = Color(0.92956656, 0.27579814, 0.7628728, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
 position = Vector2(36.5, 62)
 shape = SubResource("RectangleShape2D_l2ndj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1650757692]

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmlgwn362cmdc"]
+
+[ext_resource type="Script" uid="uid://cv60j87l5uixu" path="res://Managers/scripts/StationManager.gd" id="1_ctbce"]
+
+[node name="StationManager" type="Node" unique_id=132906991]
+script = ExtResource("1_ctbce")

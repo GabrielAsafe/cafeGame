@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b2okv8x66k8ny"]
+
+[ext_resource type="Script" uid="uid://c08hy7h2apjj2" path="res://Managers/scripts/InventoryManager.gd" id="1_a271g"]
+
+[node name="InventoryManager" type="Node" unique_id=848168352]
+script = ExtResource("1_a271g")

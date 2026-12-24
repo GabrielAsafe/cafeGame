@@ -8,4 +8,4 @@ resource_name = "Espresso"
 script = ExtResource("2_8nc6d")
 image = ExtResource("1_84c5l")
 ingredients = Array[String](["Coffee"])
-steps = Array[int]([0, 1, 2, 3, 4, 8, 0])
+steps = Array[int]([0, 1, 2, 3, 4, 8, 9])

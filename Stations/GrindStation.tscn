@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1vvcs0oo8xch"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_qn4xk"]
+[ext_resource type="Script" uid="uid://bamme0h8tj4ay" path="res://Stations/scripts/grindStation.gd" id="2_qmuda"]
+[ext_resource type="Texture2D" uid="uid://d24881nmmokvs" path="res://images/cozy_cafe_assets/stations/grind/grind1.png" id="3_msxsg"]
+[ext_resource type="Texture2D" uid="uid://ducgwwdiaei8n" path="res://images/cozy_cafe_assets/stations/grind/grind2.png" id="4_y23lv"]
+[ext_resource type="Texture2D" uid="uid://ptwn4ogrsmh7" path="res://images/cozy_cafe_assets/stations/grind/grind3.png" id="5_ajn3u"]
+[ext_resource type="PackedScene" uid="uid://bnljea71rotpi" path="res://Minigames/GrindeBeans.tscn" id="6_nj2ky"]
+
+[node name="Station" unique_id=146720296 instance=ExtResource("1_qn4xk")]
+script = ExtResource("2_qmuda")
+label_text = "Press E to Grind"
+step = 1
+sprites = Array[Texture2D]([ExtResource("3_msxsg"), ExtResource("4_y23lv"), ExtResource("5_ajn3u")])
+minigame_scene = ExtResource("6_nj2ky")

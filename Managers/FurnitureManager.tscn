@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cyvxsj2ek5rev"]
+
+[ext_resource type="Script" uid="uid://bl86wwdarvavb" path="res://Managers/scripts/FurnitureManager.gd" id="1_kshgg"]
+
+[node name="FurnitureManager" type="Node" unique_id=487514638]
+script = ExtResource("1_kshgg")

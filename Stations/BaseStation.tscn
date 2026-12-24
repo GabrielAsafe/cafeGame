@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dq2cw0erv04xs"]
 
-[ext_resource type="Script" uid="uid://cf3n8mirkk1l5" path="res://scripts/baseStation.gd" id="1_32lnb"]
+[ext_resource type="Script" uid="uid://cf3n8mirkk1l5" path="res://Stations/scripts/baseStation.gd" id="1_32lnb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7ky7c"]
 size = Vector2(212, 251)
@@ -22,6 +22,40 @@ position = Vector2(0.25, 83.75)
 shape = SubResource("RectangleShape2D_u1t3q")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
+
+[node name="Control" type="Control" parent="." unique_id=1111296904]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -343.0
+offset_right = -146.0
+offset_bottom = -343.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=1147678464]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 200.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/CenterContainer" unique_id=1587163707]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CenterContainer/PanelContainer" unique_id=1601875693]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=728649985]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=819473481]
+layout_mode = 2
+text = "asdasdasdasd"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]

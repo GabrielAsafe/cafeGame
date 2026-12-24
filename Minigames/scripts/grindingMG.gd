@@ -1,6 +1,9 @@
-extends Control
+extends BaseMiniGame
 
-@onready var progress = $CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/ProgressBar
+
+@onready var progress = %ProgressBar
+
+
 signal grinding_completed
 
 
