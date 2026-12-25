@@ -19,4 +19,4 @@ func _ready() -> void:
 
 func _on_item_list_item_clicked(index: int,	_at_position: Vector2,	mouse_button_index: int) -> void:
 	if mouse_button_index == MOUSE_BUTTON_LEFT:
-		item_selected.emit(items[index])
+		item_selected.emit(items[index -1])

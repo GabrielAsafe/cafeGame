@@ -13,7 +13,6 @@ config_version=5
 config/name="cozyCafeGame"
 run/main_scene="uid://c2261d6lfpiqa"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
 
 [display]
 

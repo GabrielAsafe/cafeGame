@@ -9,6 +9,7 @@ size = Vector2(203, 223)
 [sub_resource type="CircleShape2D" id="CircleShape2D_hbt4b"]
 
 [node name="Furniture" type="StaticBody2D" unique_id=736227707]
+position = Vector2(892, 397)
 input_pickable = true
 script = ExtResource("1_hbt4b")
 
@@ -24,5 +25,72 @@ shape = SubResource("RectangleShape2D_0ilmd")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1730719899]
 shape = SubResource("CircleShape2D_hbt4b")
 
+[node name="Control" type="Control" parent="." unique_id=1611728863]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 150.0
+offset_right = 6.0
+offset_bottom = 150.0
+
+[node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=683928244]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control/CenterContainer" unique_id=1248873723]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CenterContainer/PanelContainer" unique_id=2050231279]
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=1659450603]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3" unique_id=57078087]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer" unique_id=1940595489]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer" unique_id=1973844594]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "size"
+
+[node name="Scale" type="HSlider" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer" unique_id=400884833]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.7
+max_value = 1.5
+step = 0.1
+value = 1.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer" unique_id=524266231]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="FlipH" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2" unique_id=1106329299]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Hflip"
+
+[node name="FlipV" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2" unique_id=21914530]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Vflip"
+
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_exited" from="HitBox" to="." method="_on_hit_box_body_exited"]
+[connection signal="value_changed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer/Scale" to="." method="_on_scale_value_changed"]
+[connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipH" to="." method="_on_flip_h_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipV" to="." method="_on_flip_v_pressed"]

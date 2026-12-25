@@ -1,7 +1,5 @@
 extends Node2D
 
-#const GRIND_ELEMENT = preload("res://CounterElement/GrindElement.tscn")
-#const PLAYER = preload("res://Player/Player.tscn")
 @export_group("Managers")
 @export var _managers:Array[PackedScene] 
 
@@ -11,7 +9,6 @@ extends Node2D
 @onready var canvas   = $UI
 @onready var managers= $Managers
 @onready var furniture = $Furniture
-
 
 # Manager references
 var entity_manager: EntityManager
@@ -42,9 +39,12 @@ func _ready() -> void:
 			order_manager = instance
 		elif  instance is GameManager:
 			game_manager = instance
-			
+	
+	#spawn player
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
-		
+	
+	#trata da UI para os menus
 	game_manager.setup(canvas)
+	
 	furniture_manager.setup(game_manager.furniture_book, furniture)

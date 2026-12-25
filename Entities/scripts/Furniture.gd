@@ -13,22 +13,17 @@ var _nearby_bodies: Array[Node2D] = []
 # Node references
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hitbox: Area2D = $HitBox
+@onready var flipH: Button = %FlipH
+@onready var flipV: Button = %FlipV
 
 
 # Public methods
 func move_to(pos: Vector2) -> void:
 	global_position = pos
 
-
-func increase_scale() -> void:
-	var new_scale = minf(scale.x + SCALE_STEP, MAX_SCALE)
-	scale = Vector2.ONE * new_scale
-
-
-func decrease_scale() -> void:
-	var new_scale = maxf(scale.x - SCALE_STEP, MIN_SCALE)
-	scale = Vector2.ONE * new_scale
-
+func scale(x:float) -> void:
+	var new_scale = maxf(x - SCALE_STEP, MIN_SCALE)
+	sprite.scale = Vector2.ONE * new_scale
 
 func flip_horizontally() -> void:
 	sprite.flip_h = not sprite.flip_h
@@ -54,3 +49,15 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 func _on_hit_box_body_exited(body: Node2D) -> void:
 	_nearby_bodies.erase(body)
 	can_interact = not _nearby_bodies.is_empty()
+
+
+func _on_flip_h_pressed() -> void:
+	flip_horizontally()
+
+
+func _on_flip_v_pressed() -> void:
+	flip_vertically()
+
+
+func _on_scale_value_changed(value: float) -> void:
+	scale(value)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ddgtlawm147b8"]
 
 [ext_resource type="Script" uid="uid://co0mvwgfed8oo" path="res://Entities/scripts/Player.gd" id="1_3qydi"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/player/player_frames.tres" id="2_1iada"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2ndj"]
 size = Vector2(75, 130)
@@ -8,11 +9,10 @@ size = Vector2(75, 130)
 [node name="Player" type="CharacterBody2D" unique_id=1951534280 groups=["player"]]
 script = ExtResource("1_3qydi")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1221874932]
-offset_right = 74.0
-offset_bottom = 125.0
-color = Color(0.92956656, 0.27579814, 0.7628728, 1)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
 position = Vector2(36.5, 62)
 shape = SubResource("RectangleShape2D_l2ndj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1401777538]
+sprite_frames = ExtResource("2_1iada")
+animation = &"idle_down"

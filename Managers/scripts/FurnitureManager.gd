@@ -4,9 +4,10 @@ extends Node
 # Exports
 @export var furniture_scene: PackedScene
 const FURNITURE_SCENE = preload("res://Entities/Furniture.tscn")
+
 # References
 var furniture_book: FurnitureBook
-var furniture_container: Node2D
+var furniture_container: Node2D # local na cena principal onde ancoramos as furnitures
 var selected_furniture: Furniture
 
 
@@ -36,10 +37,10 @@ func setup(book: FurnitureBook, container: Node2D) -> void:
 func on_furniture_selected(img: Texture2D) -> void:
 	if not is_instance_valid(selected_furniture):
 		selected_furniture = FURNITURE_SCENE.instantiate() as Furniture
-
 		furniture_container.add_child(selected_furniture)
-
 	selected_furniture.set_sprite(img)
+
+
 func rotate_selected() -> void:
 	if is_instance_valid(selected_furniture):
 		selected_furniture.flip_horizontally()
