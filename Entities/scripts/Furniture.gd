@@ -25,7 +25,7 @@ var _nearby_bodies: Array[Node2D] = []
 func _ready() -> void:
 	
 	sprite.texture = sprite_ui
-	control.hide()
+
 
 # Public methods
 func move_to(pos: Vector2) -> void:
@@ -75,10 +75,6 @@ func _on_flip_v_pressed() -> void:
 
 func _on_scale_value_changed(value: float) -> void:
 	scale_item(value)
-
-func _on_remove_pressed() -> void:
-	pass # Replace with function body.
-
 
 func _on_placement_pressed() -> void:
 	control.hide()

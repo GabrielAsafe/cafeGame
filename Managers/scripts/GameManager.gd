@@ -7,6 +7,7 @@ const FURNITURE_BOOK = preload("res://UI/FurnitureBook.tscn")
 
 var recipe_book: Control
 var furniture_book: Control
+var current_state:bool
 
 
 enum GameState {
@@ -15,6 +16,7 @@ enum GameState {
 	DECORATING,
 	MENU
 }
+
 
 #instancia todos os menus
 func setup(ui_layer: CanvasLayer) -> void:
@@ -39,6 +41,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("furniture"):
 		if is_instance_valid(furniture_book):
 			furniture_book.visible = not furniture_book.visible
+			
+			if furniture_book.visibile:
+				current_state = GameState.DECORATING
+			else:
+				current_state = GameState.PLAYING
 			
 
 	if event.is_action_pressed("recipe"):
