@@ -13,3 +13,16 @@ label_text = "Press E to Grind"
 step = 1
 sprites = Array[Texture2D]([ExtResource("3_msxsg"), ExtResource("4_y23lv"), ExtResource("5_ajn3u")])
 minigame_scene = ExtResource("6_nj2ky")
+metadata/_edit_lock_ = true
+
+[node name="Sprite" parent="." index="2" unique_id=968411964]
+unique_name_in_owner = true
+
+[node name="Control" parent="." index="3" unique_id=1111296904]
+offset_left = -158.0
+offset_top = -290.0
+offset_right = -158.0
+offset_bottom = -290.0
+
+[node name="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer" parent_id_path=PackedInt32Array(1601875693) index="1" unique_id=819473481]
+unique_name_in_owner = true

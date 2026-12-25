@@ -3,6 +3,7 @@ extends StaticBody2D
 
 # Signals
 signal interacted
+signal step_completed(step: int)
 
 
 # Exports
@@ -31,13 +32,13 @@ var _minigame: BaseMiniGame
 # Lifecycle methods
 func _ready() -> void:
 	label.text = label_text
-	label.font_size = 20
+	label.add_theme_font_size_override("font_size", 20)
 	label.hide()
 
 	_update_sprite()
 
-	hitbox.body_entered.connect(_on_hitbox_body_entered)
-	hitbox.body_exited.connect(_on_hitbox_body_exited)
+	#hitbox.body_entered.connect(_on_hitbox_body_entered)
+	#hitbox.body_exited.connect(_on_hitbox_body_exited)
 	interacted.connect(_open_minigame)
 
 
@@ -55,12 +56,10 @@ func upgrade() -> void:
 	_update_sprite()
 
 
-
 # Private methods
 func _update_sprite() -> void:
 	if not sprites.is_empty():
 		sprite.texture = sprites[level]
-		_minigame.setTextureRect(sprites[level])
 
 
 func _open_minigame() -> void:
@@ -70,14 +69,7 @@ func _open_minigame() -> void:
 	if minigame_scene == null or ui_layer == null:
 		return
 
-	var instance := minigame_scene.instantiate()
-
-	if not (instance is BaseMiniGame):
-		instance.free()
-		push_error("Invalid minigame scene.")
-		return
-
-	_minigame = instance as BaseMiniGame
+	_minigame = minigame_scene.instantiate() as BaseMiniGame
 
 	_minigame.completed.connect(
 		_on_minigame_completed,
@@ -85,6 +77,8 @@ func _open_minigame() -> void:
 	)
 
 	ui_layer.add_child(_minigame)
+
+	_minigame.setTextureRect(sprite.texture)
 
 
 # Signal callbacks
@@ -102,4 +96,4 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 
 func _on_minigame_completed() -> void:
 	_minigame.queue_free()
-	
+	step_completed.emit(step)

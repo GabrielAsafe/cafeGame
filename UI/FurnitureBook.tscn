@@ -1,61 +1,21 @@
 [gd_scene format=3 uid="uid://cxefpbxs8fhf5"]
 
+[ext_resource type="PackedScene" uid="uid://bvxo2lfapa2kq" path="res://UI/BaseUi.tscn" id="1_a0h66"]
 [ext_resource type="Script" uid="uid://c1vqcdsacyt1m" path="res://UI/scripts/FurnitureBook.gd" id="1_rx7mb"]
-[ext_resource type="Texture2D" uid="uid://big8j60u34bo3" path="res://images/cozy_cafe_assets/furniture/chair.png" id="2_g10h3"]
-[ext_resource type="Texture2D" uid="uid://d2de5jtweb2vv" path="res://images/cozy_cafe_assets/furniture/chair_right.png" id="3_a0h66"]
-[ext_resource type="Texture2D" uid="uid://po1s7fqa4mbf" path="res://images/cozy_cafe_assets/furniture/counter_cabinet.png" id="4_ly7qp"]
-[ext_resource type="Texture2D" uid="uid://cprxjfnvwe1wf" path="res://images/cozy_cafe_assets/furniture/counter_drawers.png" id="5_bsyyy"]
-[ext_resource type="Texture2D" uid="uid://ch5e8xmetu5hs" path="res://images/cozy_cafe_assets/furniture/counter_glass_display.png" id="6_nj4dr"]
-[ext_resource type="Texture2D" uid="uid://c0ain23lolkn" path="res://images/cozy_cafe_assets/furniture/counter_wood_rectangular.png" id="7_hmpgy"]
-[ext_resource type="Texture2D" uid="uid://cy3mhhtmfp16t" path="res://images/cozy_cafe_assets/furniture/glass_display_counter.png" id="8_dtwgf"]
-[ext_resource type="Texture2D" uid="uid://c0kddywdrcllr" path="res://images/cozy_cafe_assets/furniture/large_wooden_counter.png" id="9_b7hnj"]
-[ext_resource type="Texture2D" uid="uid://c3pl4b7wqup2k" path="res://images/cozy_cafe_assets/furniture/plant.png" id="10_b6yoh"]
-[ext_resource type="Texture2D" uid="uid://cjoydh6mb08ah" path="res://images/cozy_cafe_assets/furniture/potted_plant.png" id="11_k7f8i"]
-[ext_resource type="Texture2D" uid="uid://ca0odcaco8har" path="res://images/cozy_cafe_assets/furniture/round_table.png" id="12_0k1ts"]
-[ext_resource type="Texture2D" uid="uid://etsdyyh781eg" path="res://images/cozy_cafe_assets/furniture/shelf_open.png" id="13_pm2um"]
-[ext_resource type="Texture2D" uid="uid://rvi4n8srl6bl" path="res://images/cozy_cafe_assets/furniture/shelf_stocked.png" id="14_ypnlp"]
-[ext_resource type="Texture2D" uid="uid://bj2t5xg40t17o" path="res://images/cozy_cafe_assets/furniture/shelf_wall.png" id="15_p1fpm"]
-[ext_resource type="Texture2D" uid="uid://bhc0mskq824io" path="res://images/cozy_cafe_assets/furniture/table_round.png" id="16_7wexv"]
-[ext_resource type="Texture2D" uid="uid://cnsra28qt8e1g" path="res://images/cozy_cafe_assets/furniture/table_square.png" id="17_vfq30"]
 
-[node name="FurnitureBook" type="Control" unique_id=1557533688]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="BaseUi" unique_id=66513749 instance=ExtResource("1_a0h66")]
+offset_left = -257.0
+offset_top = -34.0
+offset_right = -257.0
+offset_bottom = -34.0
 script = ExtResource("1_rx7mb")
-items = Array[Texture2D]([ExtResource("2_g10h3"), ExtResource("3_a0h66"), ExtResource("4_ly7qp"), ExtResource("5_bsyyy"), ExtResource("6_nj4dr"), ExtResource("7_hmpgy"), ExtResource("8_dtwgf"), ExtResource("9_b7hnj"), ExtResource("10_b6yoh"), ExtResource("11_k7f8i"), ExtResource("12_0k1ts"), ExtResource("13_pm2um"), ExtResource("14_ypnlp"), ExtResource("15_p1fpm"), ExtResource("16_7wexv"), ExtResource("17_vfq30")])
+items_folder = "res://images/cozy_cafe_assets/furniture"
+metadata/_edit_use_anchors_ = true
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=503620236]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=180862397]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="0" unique_id=1258113848]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=1798288353]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=634620775]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1315229283]
-layout_mode = 2
-
-[node name="ItemList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1739483660]
+[node name="TabContainer" type="TabContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="0" unique_id=228615486]
 unique_name_in_owner = true
 layout_mode = 2
-auto_width = true
-auto_height = true
-wraparound_items = false
-item_count = 1
-
-[connection signal="item_clicked" from="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/ItemList" to="." method="_on_item_list_item_clicked"]

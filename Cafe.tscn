@@ -28,7 +28,7 @@ _managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), 
 [node name="Rooms" type="Node" parent="." unique_id=1261111610]
 
 [node name="SalaDeFotos" parent="Rooms" unique_id=1061450007 instance=ExtResource("8_4no61")]
-position = Vector2(-27, -1076)
+position = Vector2(15, -1092)
 
 [node name="C2" parent="Rooms" unique_id=1745730780 instance=ExtResource("6_h87hw")]
 z_index = -1

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://8dyxwvohv181"]
 
 [ext_resource type="Script" uid="uid://daq6rd1cn5f5k" path="res://Entities/scripts/Furniture.gd" id="1_hbt4b"]
-[ext_resource type="Texture2D" uid="uid://big8j60u34bo3" path="res://images/cozy_cafe_assets/furniture/chair.png" id="2_c22pt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0ilmd"]
 size = Vector2(203, 223)
@@ -9,29 +8,28 @@ size = Vector2(203, 223)
 [sub_resource type="CircleShape2D" id="CircleShape2D_hbt4b"]
 
 [node name="Furniture" type="StaticBody2D" unique_id=736227707]
-position = Vector2(892, 397)
 input_pickable = true
 script = ExtResource("1_hbt4b")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=919703063]
-texture = ExtResource("2_c22pt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=443982344]
+[node name="HurtsBox" type="CollisionShape2D" parent="." unique_id=443982344]
 position = Vector2(11.5, -4.5)
 shape = SubResource("RectangleShape2D_0ilmd")
 
 [node name="HitBox" type="Area2D" parent="." unique_id=943657335 groups=["Furniture"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1730719899]
+scale = Vector2(12, 12)
 shape = SubResource("CircleShape2D_hbt4b")
 
 [node name="Control" type="Control" parent="." unique_id=1611728863]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 6.0
-offset_top = 150.0
-offset_right = 6.0
-offset_bottom = 150.0
+offset_left = 9.0
+offset_top = 162.0
+offset_right = 9.0
+offset_bottom = 162.0
 
 [node name="CenterContainer" type="CenterContainer" parent="Control" unique_id=683928244]
 layout_mode = 1
@@ -89,8 +87,25 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 text = "Vflip"
 
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer" unique_id=1802506936]
+layout_mode = 2
+
+[node name="ConfirmarPlacement" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer3" unique_id=450944562]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "confirm "
+
+[node name="Remove" type="Button" parent="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer3" unique_id=1191850497]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "remove item "
+
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
 [connection signal="body_exited" from="HitBox" to="." method="_on_hit_box_body_exited"]
 [connection signal="value_changed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer/Scale" to="." method="_on_scale_value_changed"]
 [connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipH" to="." method="_on_flip_h_pressed"]
 [connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipV" to="." method="_on_flip_v_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer3/ConfirmarPlacement" to="." method="_on_placement_pressed"]
+[connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer3/Remove" to="." method="_on_remove_pressed"]

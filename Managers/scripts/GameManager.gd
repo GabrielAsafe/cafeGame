@@ -16,6 +16,7 @@ enum GameState {
 	MENU
 }
 
+#instancia todos os menus
 func setup(ui_layer: CanvasLayer) -> void:
 	recipe_book = RECIPE_BOOK.instantiate()
 	ui_layer.add_child(recipe_book)
@@ -26,17 +27,19 @@ func setup(ui_layer: CanvasLayer) -> void:
 	furniture_book.hide()
 	
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("order"):	
-		print("order")
-	
-	if event.is_action_pressed("inventary"):
-		print("inventary")
-	if event.is_action_pressed("client"):
-		print("client")
+	#if event.is_action_pressed("order"):	
+		#print("order")
+	#
+	#if event.is_action_pressed("inventary"):
+		#print("inventary")
+	#if event.is_action_pressed("client"):
+		#print("client")
+
 
 	if event.is_action_pressed("furniture"):
 		if is_instance_valid(furniture_book):
 			furniture_book.visible = not furniture_book.visible
+			
 
 	if event.is_action_pressed("recipe"):
 		if is_instance_valid(recipe_book):

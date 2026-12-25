@@ -1,66 +1,45 @@
-[gd_scene format=3 uid="uid://ct58bk6rbkejk"]
+[gd_scene format=3 uid="uid://ngwipxggwe1n"]
 
 [ext_resource type="Script" uid="uid://diq2om6qe0kt7" path="res://UI/scripts/RecipeBook.gd" id="1_7naco"]
+[ext_resource type="PackedScene" uid="uid://bvxo2lfapa2kq" path="res://UI/BaseUi.tscn" id="1_yevkw"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_heeo7"]
 [ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="2_hqd30"]
 [ext_resource type="Resource" uid="uid://xa4h8p7rghky" path="res://Recipes/teste.tres" id="4_yevkw"]
 
-[sub_resource type="Theme" id="Theme_hqd30"]
+[sub_resource type="Theme" id="Theme_6odl3"]
 
-[node name="RecipeBook" type="Control" unique_id=1016110057]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+[node name="BaseUi" unique_id=66513749 instance=ExtResource("1_yevkw")]
+offset_left = -731.0
+offset_top = -104.0
+offset_right = -731.0
+offset_bottom = -104.0
 script = ExtResource("1_7naco")
 recipes = Array[ExtResource("2_heeo7")]([ExtResource("2_hqd30"), ExtResource("4_yevkw")])
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2052435539]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1681897063]
-custom_minimum_size = Vector2(500, 500)
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=283080904]
-layout_mode = 2
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=815805503]
-layout_mode = 2
-
-[node name="Recipes" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=290019847]
+[node name="Recipes" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="0" unique_id=50650302]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
-theme = SubResource("Theme_hqd30")
+theme = SubResource("Theme_6odl3")
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2011434010]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="1" unique_id=2145368080]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1081980443]
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="0" unique_id=2077107363]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="Titulo" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1107689503]
+[node name="Titulo" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="0" unique_id=1265354867]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 6
 text = "titulo"
 
-[node name="Price" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1191992248]
+[node name="Price" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer2" index="1" unique_id=1996619834]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
@@ -68,15 +47,15 @@ size_flags_horizontal = 3
 text = "preço"
 horizontal_alignment = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1183188888]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="1" unique_id=1041359327]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1882525524]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="0" unique_id=1898989230]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TextEdit" type="TextEdit" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=775942121]
+[node name="TextEdit" type="TextEdit" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" index="1" unique_id=2001127299]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
@@ -86,12 +65,12 @@ wrap_mode = 1
 indent_wrapped_lines = true
 virtual_keyboard_enabled = false
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=650317429]
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" index="2" unique_id=460306294]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ItemList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1037794248]
+[node name="ItemList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer3" index="0" unique_id=1871691694]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2

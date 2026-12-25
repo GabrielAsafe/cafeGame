@@ -1,6 +1,8 @@
 class_name Furniture
 extends StaticBody2D
 
+@export var sprite_ui:Texture2D
+
 # Constants
 const MIN_SCALE: float = 0.2
 const MAX_SCALE: float = 3.0
@@ -15,28 +17,44 @@ var _nearby_bodies: Array[Node2D] = []
 @onready var hitbox: Area2D = $HitBox
 @onready var flipH: Button = %FlipH
 @onready var flipV: Button = %FlipV
+@onready var control:Control = $Control
+@onready var confirmar:Button = %ConfirmarPlacement
+@onready var collision_shape_hurtbox = $HurtsBox
+@onready var collisionShapeHitbox = $HitBox/CollisionShape2D
 
+func _ready() -> void:
+	
+	sprite.texture = sprite_ui
+	control.hide()
 
 # Public methods
 func move_to(pos: Vector2) -> void:
 	global_position = pos
 
-func scale(x:float) -> void:
+func scale_item(x:float) -> void:
 	var new_scale = maxf(x - SCALE_STEP, MIN_SCALE)
-	sprite.scale = Vector2.ONE * new_scale
+	self.scale = Vector2.ONE * new_scale
 
 func flip_horizontally() -> void:
 	sprite.flip_h = not sprite.flip_h
 
-
 func flip_vertically() -> void:
 	sprite.flip_v = not sprite.flip_v
 
-
 func set_sprite(texture: Texture2D) -> void:
 	sprite.texture = texture
+	setHitboxesSize()
 
+func setHitboxesSize():
+	var size = sprite.get_rect().size * sprite.scale.abs()
 
+	for node in [collisionShapeHitbox, collision_shape_hurtbox]:
+		var shape = RectangleShape2D.new()
+		shape.size = size
+
+		node.shape = shape
+		node.scale = Vector2.ONE
+	
 # Signal callbacks
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") or body.is_in_group("customer"):
@@ -45,19 +63,22 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 
 		can_interact = true
 
-
 func _on_hit_box_body_exited(body: Node2D) -> void:
 	_nearby_bodies.erase(body)
 	can_interact = not _nearby_bodies.is_empty()
 
-
 func _on_flip_h_pressed() -> void:
 	flip_horizontally()
-
 
 func _on_flip_v_pressed() -> void:
 	flip_vertically()
 
-
 func _on_scale_value_changed(value: float) -> void:
-	scale(value)
+	scale_item(value)
+
+func _on_remove_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_placement_pressed() -> void:
+	control.hide()
