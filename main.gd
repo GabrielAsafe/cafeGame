@@ -26,7 +26,6 @@ func _ready() -> void:
 	for manager in _managers:
 		var instance = manager.instantiate()
 		managers.add_child(instance)
-
 		if instance is EntityManager:
 			entity_manager = instance
 		elif instance is FurnitureManager:
@@ -47,5 +46,8 @@ func _ready() -> void:
 	#Instancia todas as UI para os outros gestores poderem trabalhar
 	game_manager.setup(canvas)
 	
+	
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
+
+	station_manager.setup(canvas)

@@ -8,7 +8,7 @@ size = Vector2(212, 251)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u1t3q"]
 size = Vector2(219.5, 414.5)
 
-[node name="Station" type="StaticBody2D" unique_id=146720296]
+[node name="Station" type="StaticBody2D" unique_id=146720296 groups=["stations"]]
 script = ExtResource("1_32lnb")
 
 [node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=685697568]
@@ -16,12 +16,14 @@ position = Vector2(-2, -0.5)
 shape = SubResource("RectangleShape2D_7ky7c")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=93348772]
+unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1595759462]
 position = Vector2(0.25, 83.75)
 shape = SubResource("RectangleShape2D_u1t3q")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
+unique_name_in_owner = true
 
 [node name="Control" type="Control" parent="." unique_id=1111296904]
 layout_mode = 3
@@ -53,6 +55,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Control/CenterContainer/PanelContainer/MarginContainer" unique_id=819473481]
+unique_name_in_owner = true
 layout_mode = 2
 text = "asdasdasdasd"
 horizontal_alignment = 1
