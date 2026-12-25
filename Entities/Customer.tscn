@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://bifpt8ctry1n"]
 
+[ext_resource type="Script" uid="uid://d1b0cuymojpvd" path="res://Entities/scripts/Customer.gd" id="1_igw8x"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1yeu"]
 
 [node name="Customer" type="CharacterBody2D" unique_id=1684798955 groups=["customer"]]
+script = ExtResource("1_igw8x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1427311715 groups=["customer"]]
 

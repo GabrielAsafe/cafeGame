@@ -10,6 +10,7 @@ extends Node2D
 @onready var entities = $Entities
 @onready var canvas   = $UI
 @onready var managers= $Managers
+@onready var furniture = $Furniture
 
 
 # Manager references
@@ -18,6 +19,8 @@ var furniture_manager: FurnitureManager
 var station_manager: StationManager
 var inventory_manager: InventoryManager
 var order_manager: OrderManager
+var game_manager:GameManager
+
 
 
 
@@ -37,6 +40,11 @@ func _ready() -> void:
 			inventory_manager = instance	
 		elif instance is OrderManager:
 			order_manager = instance
+		elif  instance is GameManager:
+			game_manager = instance
 			
 	if is_instance_valid(entity_manager):
-		entity_manager.spawn_entity(entities, Vector2(300, 300),"Player")
+		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
+		
+	game_manager.setup(canvas)
+	furniture_manager.setup(game_manager.furniture_book, furniture)

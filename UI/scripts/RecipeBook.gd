@@ -1,4 +1,4 @@
-extends Node
+extends Control
 
 @export_category("Receitas")
 @export var recipes: Array[Recipe] = []

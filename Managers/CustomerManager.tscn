@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bmbc8pl4mrigt"]
-
-[ext_resource type="Script" uid="uid://d113u1tfjfkpi" path="res://Managers/scripts/EntityManager.gd" id="1_2g6tu"]
-
-[node name="CustomerManager" type="Node" unique_id=17091364]
-script = ExtResource("1_2g6tu")

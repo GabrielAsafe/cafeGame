@@ -1,35 +1,23 @@
 [gd_scene format=3 uid="uid://c2261d6lfpiqa"]
 
 [ext_resource type="Script" uid="uid://c4jtpxjwwt51q" path="res://main.gd" id="1_lddrg"]
-[ext_resource type="Script" uid="uid://d113u1tfjfkpi" path="res://Managers/scripts/EntityManager.gd" id="2_qt8ew"]
 [ext_resource type="PackedScene" uid="uid://cyvxsj2ek5rev" path="res://Managers/FurnitureManager.tscn" id="3_2kfh8"]
 [ext_resource type="PackedScene" uid="uid://b2okv8x66k8ny" path="res://Managers/InventoryManager.tscn" id="4_4no61"]
 [ext_resource type="PackedScene" uid="uid://svoegm1wgqvj" path="res://Managers/OrderManager.tscn" id="5_qy1wl"]
 [ext_resource type="PackedScene" uid="uid://uehndyunehk0" path="res://Managers/EntityManager.tscn" id="6_f2f8e"]
 [ext_resource type="PackedScene" uid="uid://b7foa6rw4ah2o" path="res://Rooms/Cafateria.tscn" id="6_h87hw"]
 [ext_resource type="PackedScene" uid="uid://bp8avdcqqyj6k" path="res://Managers/GameManager.tscn" id="7_2kfh8"]
+[ext_resource type="PackedScene" uid="uid://cmlgwn362cmdc" path="res://Managers/StationManager.tscn" id="7_qy1wl"]
 [ext_resource type="PackedScene" uid="uid://w6ugbxfcei22" path="res://Rooms/SalaDeFotos.tscn" id="8_4no61"]
-
-[sub_resource type="PackedScene" id="PackedScene_2kfh8"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [],
-"names": PackedStringArray("CustomerManager", "Node", "script"),
-"node_count": 1,
-"node_ids": PackedInt32Array(17091364),
-"node_paths": [],
-"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 1, 2, 0, 0),
-"variants": [ExtResource("2_qt8ew")],
-"version": 3
-}
+[ext_resource type="Texture2D" uid="uid://ck53c28tqech6" path="res://images/cozy_cafe_assets/walls/door.png" id="10_qy1wl"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_lddrg")
-_managers = Array[PackedScene]([SubResource("PackedScene_2kfh8"), ExtResource("3_2kfh8"), ExtResource("4_4no61"), ExtResource("5_qy1wl"), ExtResource("6_f2f8e"), ExtResource("7_2kfh8")])
+_managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), ExtResource("7_2kfh8"), ExtResource("4_4no61"), ExtResource("5_qy1wl"), ExtResource("7_qy1wl")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]
+
+[node name="Furniture" type="Node2D" parent="." unique_id=218437671]
 
 [node name="Stations" type="Node" parent="." unique_id=922577183]
 
@@ -45,3 +33,7 @@ position = Vector2(-27, -1076)
 [node name="C2" parent="Rooms" unique_id=1745730780 instance=ExtResource("6_h87hw")]
 z_index = -1
 position = Vector2(2, 1)
+
+[node name="Door" type="Sprite2D" parent="Rooms" unique_id=1768652184]
+position = Vector2(1812, 141)
+texture = ExtResource("10_qy1wl")

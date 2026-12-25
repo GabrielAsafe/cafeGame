@@ -1,8 +1,6 @@
-extends Node
+extends CharacterBody2D
 
+@onready var sprite: Sprite2D = $Sprite2D
 
-@onready var sprite = $Sprite2D
-
-
-func setSprite(in_sprite:Sprite2D):
-	sprite = in_sprite
+func setSprite(texture: Texture2D) -> void:
+	sprite.texture = texture
