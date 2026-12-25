@@ -6,7 +6,7 @@ extends Node
 
 @export_group("Customers")
 @export var customerScene: PackedScene
-@export var customerSprites:Array[Sprite2D]
+@export var customerSprites:Array[Texture2D]
 
 
 var player: CharacterBody2D
@@ -30,8 +30,6 @@ func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void
 			c.position =spawn_position
 			parent.add_child(c)
 
+
 func generateCustomer():
-	var c = customer.instantiate()
-	var texture = customerSprites.pick_random()
-	c.setSprite(texture)
-	return c
+	return customer.instantiate()

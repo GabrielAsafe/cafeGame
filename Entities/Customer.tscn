@@ -1,13 +1,38 @@
 [gd_scene format=3 uid="uid://bifpt8ctry1n"]
 
 [ext_resource type="Script" uid="uid://d1b0cuymojpvd" path="res://Entities/scripts/Customer.gd" id="1_igw8x"]
+[ext_resource type="SpriteFrames" uid="uid://c87uo2xsyn4mu" path="res://images/cozy_cafe_assets/customer_01/sprite_frames.tres" id="2_lsem5"]
+[ext_resource type="SpriteFrames" uid="uid://cysbmjr5md2l7" path="res://images/cozy_cafe_assets/customer_02/sprite_frames.tres" id="3_yow8i"]
+[ext_resource type="SpriteFrames" uid="uid://ps6s8y4kmb7j" path="res://images/cozy_cafe_assets/customer_03/sprite_frames.tres" id="4_rvmdx"]
+[ext_resource type="SpriteFrames" uid="uid://uitv42nvc0ne" path="res://images/cozy_cafe_assets/customer_04/sprite_frames.tres" id="5_amwa7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1yeu"]
 
 [node name="Customer" type="CharacterBody2D" unique_id=1684798955 groups=["customer"]]
 script = ExtResource("1_igw8x")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1427311715 groups=["customer"]]
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356334444]
 shape = SubResource("RectangleShape2D_s1yeu")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=1026506591]
+
+[node name="customer1" type="AnimatedSprite2D" parent="Visuals" unique_id=1516719268]
+visible = false
+sprite_frames = ExtResource("2_lsem5")
+animation = &"idle_down"
+frame_progress = 0.70630795
+
+[node name="customer2" type="AnimatedSprite2D" parent="Visuals" unique_id=1648674039]
+visible = false
+sprite_frames = ExtResource("3_yow8i")
+animation = &"walk_up"
+
+[node name="customer3" type="AnimatedSprite2D" parent="Visuals" unique_id=1527177416]
+visible = false
+sprite_frames = ExtResource("4_rvmdx")
+animation = &"walk_up"
+
+[node name="customer4" type="AnimatedSprite2D" parent="Visuals" unique_id=664590954]
+visible = false
+sprite_frames = ExtResource("5_amwa7")
+animation = &"walk_up"

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-enum State {IDLE, WALK, INTERACTING }
+enum State {IDLE, WALK, INTERACT }
 enum Direction { UP, DOWN,  LEFT, RIGHT }
 
 @export var speed: float = 150.0
@@ -38,9 +38,10 @@ func update_animation() -> void:
 		sprite.play(animation_name)
 
 func _physics_process(_delta: float) -> void:
-	if current_state == State.INTERACTING:
+	
+	if current_state == State.INTERACT:
 		velocity = Vector2.ZERO
-		return
+		
 		
 	var direction = Input.get_vector("left","right","up","down")
 	
