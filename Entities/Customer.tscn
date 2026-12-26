@@ -19,8 +19,8 @@ shape = SubResource("RectangleShape2D_s1yeu")
 [node name="customer1" type="AnimatedSprite2D" parent="Visuals" unique_id=1516719268]
 visible = false
 sprite_frames = ExtResource("2_lsem5")
-animation = &"idle_down"
-frame_progress = 0.70630795
+animation = &"walk_right"
+frame_progress = 0.14049274
 
 [node name="customer2" type="AnimatedSprite2D" parent="Visuals" unique_id=1648674039]
 visible = false
@@ -28,11 +28,9 @@ sprite_frames = ExtResource("3_yow8i")
 animation = &"walk_up"
 
 [node name="customer3" type="AnimatedSprite2D" parent="Visuals" unique_id=1527177416]
-visible = false
 sprite_frames = ExtResource("4_rvmdx")
 animation = &"walk_up"
 
 [node name="customer4" type="AnimatedSprite2D" parent="Visuals" unique_id=664590954]
-visible = false
 sprite_frames = ExtResource("5_amwa7")
 animation = &"walk_up"

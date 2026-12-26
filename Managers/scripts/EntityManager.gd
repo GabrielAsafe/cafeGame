@@ -5,29 +5,49 @@ extends Node
 
 signal  customer_created(customer:Customer)
 
+const customer = preload("res://Entities/Customer.tscn")
+
+enum EntityType {	PLAYER,	CUSTOMER}
+
 @export_group("Players")
 @export var playerScene: PackedScene
 
 @export_group("Customers")
 @export var customerScene: PackedScene
 @export var customerSprites:Array[Texture2D]
-
-
-var player: CharacterBody2D
-#acho que faz sentido ser um array de customers
-const customer = preload("res://Entities/Customer.tscn")
-
-enum EntityType {
-	PLAYER,
-	CUSTOMER
-}
+@export var max_customers: int = 5
+@onready var spawn_timer: Timer =$Timer
 
 var customers:Array[Customer]
+var player: Player
+var entity_container: Node
+var spawn_position: Vector2
+
+
+func setup(container: Node, position: Vector2) -> void:
+	entity_container = container
+	spawn_position = position
+
+func _on_customer_spawn_timer_timeout() -> void:
+	if customers.size() >= max_customers:
+		return
+
+	spawn_entity(
+		entity_container,
+		spawn_position,
+		EntityType.CUSTOMER
+	)
+func start_spawning() -> void:
+	spawn_timer.start()
+
+
+func stop_spawning() -> void:
+	spawn_timer.stop()
 
 func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void:
 	match type:
 		EntityType.PLAYER:
-			player = playerScene.instantiate()
+			player = playerScene.instantiate() as Player
 			player.position = spawn_position
 			parent.add_child(player)
 		
@@ -37,12 +57,14 @@ func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void
 			parent.add_child(c)
 			customers.append(c)
 			customer_created.emit(c)
-			
+			c.left_cafe.connect(remove_customer.bind(c))
 
-func remove_entity(parent: Node, index:int):
-	var child = parent.get_child(index)
-	parent.remove_child(child)
-	customers.remove_at(index)
+func remove_customer(customer: Customer) -> void:
+	if not customers.has(customer):
+		return
+
+	customers.erase(customer)
+	customer.queue_free()
 
 func moveCustomer():
 	pass

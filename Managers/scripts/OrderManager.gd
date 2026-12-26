@@ -41,6 +41,10 @@ func finish_order(order: Order) -> void:
 func cancel_order(order: Order) -> void:
 	order.current_state = Order.OrderState.CANCELD
 	
+func append_order_on_customer(customer: Customer) -> void:
+	var order = createOrder(
+		order_book.recipes.pick_random()
+	)
 
-func append_order_on_customer(customer:Customer)-> void:
-	customer.order = createOrder(order_book.recipes.pick_random())
+	order.customer = customer
+	customer.setOrder(order)

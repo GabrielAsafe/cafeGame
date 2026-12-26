@@ -17,6 +17,7 @@ var station_manager: StationManager
 var inventory_manager: InventoryManager
 var order_manager: OrderManager
 var game_manager:GameManager
+var scene_manager:SceneManager
 
 
 
@@ -38,18 +39,22 @@ func _ready() -> void:
 			order_manager = instance
 		elif  instance is GameManager:
 			game_manager = instance
-	
-	#spawn player
+		elif  instance is SceneManager:
+			scene_manager = instance
+
+	#spawn entities
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
-	
-	#Instancia todas as UI para os outros gestores poderem trabalhar
+		station_manager.interaction_started.connect(entity_manager.player.play_interaction)
+		entity_manager.setup(entities, Vector2(350, 350))
+		entity_manager.start_spawning()
+		
+	#Canvas
 	game_manager.setup(canvas)
+	station_manager.setup(canvas)
 	
-	
-	
+	#signals
 	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
-	station_manager.step_changed.connect(order_manager.complete_step)
 	station_manager.step_completed.connect(order_manager.complete_step)
 	station_manager.preparation_finished.connect(order_manager.finish_order)
 	entity_manager.customer_created.connect(order_manager.append_order_on_customer)
@@ -57,8 +62,10 @@ func _ready() -> void:
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
 	order_manager.setup(game_manager.recipe_book)
+	scene_manager.setup(self,entity_manager.player)
+	
 
-	station_manager.setup(canvas)
+	
 	
 func appendOrderToCustomer()->void:
 	pass

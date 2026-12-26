@@ -3,6 +3,7 @@ extends StaticBody2D
 
 # Signals
 signal interacted
+signal minigame_opened
 signal step_completed(step: int)
 
 
@@ -80,6 +81,7 @@ func _open_minigame() -> void:
 	ui_layer.add_child(_minigame)
 
 	_minigame.setTextureRect(sprite.texture)
+	minigame_opened.emit()
 
 
 # Signal callbacks

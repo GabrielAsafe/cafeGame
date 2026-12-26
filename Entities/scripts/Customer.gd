@@ -1,6 +1,6 @@
 class_name  Customer
 extends CharacterBody2D
-
+signal left_cafe
 
 @onready var visuals: Node2D = $Visuals
 
@@ -9,9 +9,6 @@ var order:Order
 
 func _ready() -> void:
 	randomize_sprite()
-
-func setSprite(texture: Texture2D) -> void:
-	sprite.texture = texture
 
 func randomize_sprite() -> void:
 	var sprites = visuals.get_children()

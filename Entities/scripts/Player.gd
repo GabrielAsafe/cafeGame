@@ -1,10 +1,11 @@
+class_name Player
 extends CharacterBody2D
 
 
 enum State {IDLE, WALK, INTERACT }
 enum Direction { UP, DOWN,  LEFT, RIGHT }
 
-@export var speed: float = 150.0
+@export var speed: float = 300.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -58,7 +59,7 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 	
-func _on_player_interaction() -> void:
+func play_interaction() -> void:
 
 	if current_state == State.INTERACT:
 		return

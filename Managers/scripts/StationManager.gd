@@ -6,6 +6,7 @@ extends Node
 signal step_changed(step: int)
 signal step_completed(order: Order, step: int)
 signal preparation_finished(order: Order)
+signal interaction_started
 
 
 #Variables
@@ -27,6 +28,8 @@ func register_station(station: BaseStation) -> void:
 
 	if not station.step_completed.is_connected(complete_step):
 		station.step_completed.connect(complete_step)
+	if not station.minigame_opened.is_connected(_on_station_interaction):
+		station.minigame_opened.connect(_on_station_interaction)
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:
@@ -44,22 +47,27 @@ func start_preparation(order: Order) -> void:
 	step_changed.emit(active_order.element.steps[0])
 
 func complete_step(step: int):
-
-	
 	if active_order == null:
 		return
 		
-	var recipe = active_order.element
+	var steps = active_order.element.steps
 	
-	if recipe.steps[step_index] != step:
+	if step_index >= steps.size():
+		return
+		
+	if steps[step_index] != step:
 		return
 
 	step_index += 1
+	step_completed.emit(active_order, step)
 
-	if step_index >= recipe.steps.size():
-		recipe = null
+	if step_index >= steps.size():
+		var finished_order = active_order
+		active_order = null
+		step_index = 0
 		preparation_finished.emit()
-		print("Fim da preparação")
 	else:
-		step_changed.emit(recipe.steps[step_index])
-		print("passando para o proximo passo")
+		step_changed.emit(steps[step_index])
+
+func _on_station_interaction() -> void:
+	interaction_started.emit()

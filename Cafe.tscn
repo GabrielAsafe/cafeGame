@@ -8,12 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://b7foa6rw4ah2o" path="res://Rooms/Cafateria.tscn" id="6_h87hw"]
 [ext_resource type="PackedScene" uid="uid://bp8avdcqqyj6k" path="res://Managers/GameManager.tscn" id="7_2kfh8"]
 [ext_resource type="PackedScene" uid="uid://cmlgwn362cmdc" path="res://Managers/StationManager.tscn" id="7_qy1wl"]
-[ext_resource type="PackedScene" uid="uid://w6ugbxfcei22" path="res://Rooms/SalaDeFotos.tscn" id="8_4no61"]
-[ext_resource type="Texture2D" uid="uid://ck53c28tqech6" path="res://images/cozy_cafe_assets/walls/door.png" id="10_qy1wl"]
+[ext_resource type="PackedScene" uid="uid://cdb06b61vccx2" path="res://Managers/SceneManager.tscn" id="8_qy1wl"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_lddrg")
-_managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), ExtResource("7_2kfh8"), ExtResource("4_4no61"), ExtResource("5_qy1wl"), ExtResource("7_qy1wl")])
+_managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), ExtResource("7_2kfh8"), ExtResource("4_4no61"), ExtResource("5_qy1wl"), ExtResource("7_qy1wl"), ExtResource("8_qy1wl")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]
 
@@ -27,13 +26,6 @@ _managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), 
 
 [node name="Rooms" type="Node" parent="." unique_id=1261111610]
 
-[node name="SalaDeFotos" parent="Rooms" unique_id=1061450007 instance=ExtResource("8_4no61")]
-position = Vector2(15, -1092)
-
 [node name="C2" parent="Rooms" unique_id=1745730780 instance=ExtResource("6_h87hw")]
 z_index = -1
 position = Vector2(2, 1)
-
-[node name="Door" type="Sprite2D" parent="Rooms" unique_id=1768652184]
-position = Vector2(1812, 141)
-texture = ExtResource("10_qy1wl")

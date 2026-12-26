@@ -2,7 +2,7 @@ class_name Order
 extends Node
 
 var element:Recipe
-
+var customer: Customer
 enum OrderState {
 	PENDING,
 	COMPLETE,
