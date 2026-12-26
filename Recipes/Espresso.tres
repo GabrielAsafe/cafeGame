@@ -7,7 +7,9 @@
 resource_name = "Espresso"
 script = ExtResource("2_84c5l")
 recipe_name = "Espresso"
-description = "Hummmmm, cafézinho gotoso"
+description = "Café, água"
 image = ExtResource("1_84c5l")
 ingredients = Array[String](["Coffee"])
 steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
+price = 2
+level = 1

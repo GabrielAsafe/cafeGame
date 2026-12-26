@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://ybx1al5elhfx"]
+
+[ext_resource type="Texture2D" uid="uid://v6psd1efo87m" path="res://images/cozy_cafe_assets/drinks/hot_chocolate.png" id="1_rhwoa"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_875m2"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_875m2")
+recipe_name = "Hot Chocolate"
+description = "	Leite, cacau, açúcar, chantilly opcional"
+image = ExtResource("1_rhwoa")
+ingredients = Array[String](["Milk", "Cocoa", "Sugar", "Chantilly"])
+steps = Array[int]([5, 7, 7, 7, 8, 9])
+price = 5
+level = 2

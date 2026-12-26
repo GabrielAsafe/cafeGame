@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://beby0iq6tvb0j"]
+
+[ext_resource type="Texture2D" uid="uid://c4oex83h1ykbq" path="res://images/cozy_cafe_assets/food/tacos.png" id="1_as7cb"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_sfp5e"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_sfp5e")
+recipe_name = "Tacos"
+description = "Hummmmm, cafézinho gotoso"
+image = ExtResource("1_as7cb")
+ingredients = Array[String](["Tortilla", "Toppings"])
+price = 2
+level = 6

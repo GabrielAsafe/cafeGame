@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://cyphag63vmg2f"]
+
+[ext_resource type="Texture2D" uid="uid://clo1ekt2novxp" path="res://images/cozy_cafe_assets/drinks/espresso_tonic.png" id="1_e27dv"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_24qoa"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_24qoa")
+recipe_name = "Espresso Tonic"
+description = "Espresso, água tónica, gelo, lima"
+image = ExtResource("1_e27dv")
+ingredients = Array[String](["Coffee", "Tonic", "Ice", "Lime"])
+steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
+price = 2
+level = 5

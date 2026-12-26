@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://b5t6avgtt4373"]
+
+[ext_resource type="Texture2D" uid="uid://cbcp7l27wirjb" path="res://images/cozy_cafe_assets/drinks/affogato.png" id="1_xwjm2"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_ce1ft"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_ce1ft")
+recipe_name = "Espresso"
+description = "Hummmmm, cafézinho gotoso"
+image = ExtResource("1_xwjm2")
+ingredients = Array[String](["Coffee", "Ice Cream"])
+steps = Array[int]([0, 1, 2, 3, 4, 5, 8, 9])
+price = 2
+level = 5

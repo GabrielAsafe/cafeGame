@@ -1,3 +1,5 @@
+#Spawn, despawn e lista de clientes	A lógica de movimento individual
+
 class_name EntityManager
 extends Node
 
@@ -30,6 +32,11 @@ func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void
 			c.position =spawn_position
 			parent.add_child(c)
 
+func remove_entity():
+	pass
+
+func moveCustomer():
+	pass
 
 func generateCustomer():
 	return customer.instantiate()

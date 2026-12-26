@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://batf7w8jp3we4"]
+
+[ext_resource type="Texture2D" uid="uid://c288t3gaddmet" path="res://images/cozy_cafe_assets/food/burrito.png" id="1_6sbfp"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_xt0pg"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_xt0pg")
+recipe_name = "Burrito"
+image = ExtResource("1_6sbfp")
+price = 2
+level = 10

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://phoipgelvxae"]
+
+[ext_resource type="Texture2D" uid="uid://bxywh24fggfty" path="res://images/cozy_cafe_assets/drinks/Macchiato.png" id="1_kl8bb"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_x64pi"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_x64pi")
+recipe_name = "Macchiato"
+description = "	Espresso, espuma de leite"
+image = ExtResource("1_kl8bb")
+ingredients = Array[String](["Coffee"])
+steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
+price = 3
+level = 2

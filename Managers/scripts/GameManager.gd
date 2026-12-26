@@ -1,3 +1,4 @@
+#Modo de jogo, pausa, início e fim do dia	Detalhes de cada pedido ou móvel
 class_name GameManager
 extends Node
 

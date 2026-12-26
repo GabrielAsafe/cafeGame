@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bvln7cfi7hxs6"]
+
+[ext_resource type="Texture2D" uid="uid://548ax8f613er" path="res://images/cozy_cafe_assets/drinks/cappuccino.png" id="1_irr3u"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_75cuk"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_75cuk")
+recipe_name = "Cappuccino"
+description = "	Espresso, leite vaporizado, espuma de leite"
+image = ExtResource("1_irr3u")
+ingredients = Array[String](["Coffee"])
+steps = Array[int]([0, 1, 2, 3, 4, 5, 8, 9])
+price = 4
+level = 3

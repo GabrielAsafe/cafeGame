@@ -1,12 +1,21 @@
+#	Pedidos pendentes, entregues e cancelados	Etapas dos minijogos
 class_name OrderManager
 extends Node
 
+var pedidos:Array[Order]
+var pedido:Order
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var minigameState:int
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func createOrder():
+	var newOrder = pedido.instantiate() as Order
+	newOrder.current_state = pedido.OrderState.PENDING
+	pedidos.append(newOrder)
+	
+
+func verifyCompleteness()-> void:
+	pass
+
+func complete_step(step:int)->void:
 	pass

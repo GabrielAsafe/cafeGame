@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b77pp5cvltfoy"]
+
+[ext_resource type="Script" uid="uid://26qwaalx26pw" path="res://Entities/scripts/Order.gd" id="1_1f0hd"]
+
+[node name="Order" type="Node" unique_id=594059061]
+script = ExtResource("1_1f0hd")

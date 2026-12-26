@@ -1,3 +1,4 @@
+#seleção, colocação, remoção e validação	Construção dos menus
 class_name FurnitureManager
 extends Node
 

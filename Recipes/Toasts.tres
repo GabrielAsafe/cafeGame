@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://csdsp2sys3m7c"]
+
+[ext_resource type="Texture2D" uid="uid://cag4idfdoqvbn" path="res://images/cozy_cafe_assets/food/buttered_toast.png" id="1_1oti4"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_gv78n"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_gv78n")
+recipe_name = "Toasts"
+image = ExtResource("1_1oti4")
+ingredients = Array[String](["Bread", "Butter"])
+price = 3
+level = 1

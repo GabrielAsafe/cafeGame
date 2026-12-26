@@ -1,3 +1,4 @@
+#Receita em preparação e validação das etapas	Comportamento dos clientes
 class_name StationManager
 extends Node
 
@@ -25,14 +26,14 @@ func register_station(station: BaseStation) -> void:
 	if not station.step_completed.is_connected(complete_step):
 		station.step_completed.connect(complete_step)
 
-		
-func start_preparation(new_recipe: Recipe):
-	if recipe != null or new_recipe.steps.is_empty():
-		return
-
-	recipe = new_recipe
-	step_index = 0
-	step_changed.emit(recipe.steps[0])
+##test function
+#func start_preparation(new_recipe: Recipe):
+	#if recipe != null or new_recipe.steps.is_empty():
+		#return
+#
+	#recipe = new_recipe
+	#step_index = 0
+	#step_changed.emit(recipe.steps[0])
 
 func complete_step(step: int):
 	print("Etapa recebida: ", step)

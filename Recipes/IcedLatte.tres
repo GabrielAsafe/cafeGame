@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://colamhle3c6aw"]
+
+[ext_resource type="Texture2D" uid="uid://cq0vvd5c50sbe" path="res://images/cozy_cafe_assets/drinks/iced_latte.png" id="1_cv24u"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_oycwa"]
+
+[resource]
+resource_name = "Espresso"
+script = ExtResource("2_oycwa")
+recipe_name = "Iced Latte"
+description = "Espresso, leite, gelo"
+image = ExtResource("1_cv24u")
+ingredients = Array[String](["Expresso", "Milk", "Ice"])
+steps = Array[int]([0, 1, 2, 3, 4, 6, 7, 8, 9])
+price = 2
+level = 4

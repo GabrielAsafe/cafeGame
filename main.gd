@@ -46,8 +46,10 @@ func _ready() -> void:
 	
 	#Instancia todas as UI para os outros gestores poderem trabalhar
 	game_manager.setup(canvas)
-	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
 	
+	
+	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
+	station_manager.step_changed.connect(order_manager.complete_step)
 	
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
