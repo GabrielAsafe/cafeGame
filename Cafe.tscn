@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://b2okv8x66k8ny" path="res://Managers/InventoryManager.tscn" id="4_4no61"]
 [ext_resource type="PackedScene" uid="uid://svoegm1wgqvj" path="res://Managers/OrderManager.tscn" id="5_qy1wl"]
 [ext_resource type="PackedScene" uid="uid://uehndyunehk0" path="res://Managers/EntityManager.tscn" id="6_f2f8e"]
-[ext_resource type="PackedScene" uid="uid://b7foa6rw4ah2o" path="res://Rooms/Cafateria.tscn" id="6_h87hw"]
 [ext_resource type="PackedScene" uid="uid://bp8avdcqqyj6k" path="res://Managers/GameManager.tscn" id="7_2kfh8"]
 [ext_resource type="PackedScene" uid="uid://cmlgwn362cmdc" path="res://Managers/StationManager.tscn" id="7_qy1wl"]
 [ext_resource type="PackedScene" uid="uid://cdb06b61vccx2" path="res://Managers/SceneManager.tscn" id="8_qy1wl"]
@@ -24,8 +23,4 @@ _managers = Array[PackedScene]([ExtResource("6_f2f8e"), ExtResource("3_2kfh8"), 
 
 [node name="Managers" type="Node" parent="." unique_id=328273000]
 
-[node name="Rooms" type="Node" parent="." unique_id=1261111610]
-
-[node name="C2" parent="Rooms" unique_id=1745730780 instance=ExtResource("6_h87hw")]
-z_index = -1
-position = Vector2(2, 1)
+[node name="Rooms" type="Node2D" parent="." unique_id=1840634702]

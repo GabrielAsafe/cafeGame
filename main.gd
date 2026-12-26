@@ -9,6 +9,7 @@ extends Node2D
 @onready var canvas   = $UI
 @onready var managers= $Managers
 @onready var furniture = $Furniture
+@onready var rooms: Node2D = $Rooms
 
 # Manager references
 var entity_manager: EntityManager
@@ -62,13 +63,5 @@ func _ready() -> void:
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
 	order_manager.setup(game_manager.recipe_book)
-	scene_manager.setup(self,entity_manager.player)
+	scene_manager.setup(rooms, entity_manager.player)
 	
-
-	
-	
-func appendOrderToCustomer()->void:
-	pass
-
-func createCustomer(position:Vector2) -> void:
-	entity_manager.spawn_entity(entities, position,EntityManager.EntityType.CUSTOMER)

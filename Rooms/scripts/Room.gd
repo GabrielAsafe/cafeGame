@@ -1,7 +1,11 @@
-extends Node
+class_name Room
+extends Node2D
 
+signal transition_requested(destination: PackedScene)
 
-@export var destination: PackedScene
-
-func change_scene() -> void:
-	get_tree().change_scene_to_packed(destination)
+func request_transition(
+	body: Node2D,
+	destination: PackedScene
+) -> void:
+	if body is Player and destination != null:
+		transition_requested.emit(destination)

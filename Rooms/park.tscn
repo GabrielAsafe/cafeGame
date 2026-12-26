@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://131djm5p3ouf"]
 
 [ext_resource type="Texture2D" uid="uid://buevt6g8cbywt" path="res://images/cozy_cafe_assets/atlases/park_props.png" id="1_7l741"]
+[ext_resource type="Script" uid="uid://tu8crtpxc2kk" path="res://Rooms/scripts/Park.gd" id="1_58eil"]
+[ext_resource type="PackedScene" uid="uid://b7foa6rw4ah2o" path="res://Rooms/Cafateria.tscn" id="2_mr3mk"]
 [ext_resource type="Texture2D" uid="uid://baw5srj624xou" path="res://images/cozy_cafe_assets/atlases/park_terrain.png" id="2_u3ln0"]
 [ext_resource type="Texture2D" uid="uid://m3s33174dglt" path="res://images/cozy_cafe_assets/atlases/doors.png" id="3_7l741"]
 [ext_resource type="Texture2D" uid="uid://bvr1v8f7grk2j" path="res://images/cozy_cafe_assets/park/props/bike_rack.png" id="6_ogrf3"]
@@ -204,7 +206,12 @@ sources/6 = SubResource("TileSetAtlasSource_7l741")
 sources/8 = SubResource("TileSetAtlasSource_u3ln0")
 sources/9 = SubResource("TileSetAtlasSource_71tdn")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ogrf3"]
+size = Vector2(474, 376)
+
 [node name="Park" type="Node2D" unique_id=2137914956]
+script = ExtResource("1_58eil")
+cafe = ExtResource("2_mr3mk")
 metadata/_edit_horizontal_guides_ = [39514.0]
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1010929006]
@@ -339,3 +346,12 @@ metadata/_edit_group_ = true
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=742411239]
 position = Vector2(998, 50)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=436966563]
+position = Vector2(998, -367)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=528709402]
+position = Vector2(21, 178)
+shape = SubResource("RectangleShape2D_ogrf3")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
