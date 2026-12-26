@@ -15,7 +15,8 @@ var last_direction: Direction = Direction.DOWN
 func _ready() -> void:
 	sprite.play("idle_down")
 	self.scale = Vector2(0.7,0.7)
-	interacted.connect(_on_player_interaction())
+	interacted.connect(_on_player_interaction)
+	sprite.animation_finished.connect( _on_animation_finished)
 
 func update_direction(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
@@ -39,13 +40,11 @@ func update_animation() -> void:
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
 
-func _on_player_interaction():
-	current_state = State.INTERACT
-	
 func _physics_process(_delta: float) -> void:
 	
 	if current_state == State.INTERACT:
 		velocity = Vector2.ZERO
+		return
 		
 	var direction = Input.get_vector("left","right","up","down")
 	
@@ -59,3 +58,16 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 	
+func _on_player_interaction() -> void:
+	if current_state == State.INTERACT:
+		return
+
+	current_state = State.INTERACT
+	velocity = Vector2.ZERO
+	update_animation()
+
+
+func _on_animation_finished() -> void:
+	if current_state == State.INTERACT:
+		current_state = State.IDLE
+		update_animation()

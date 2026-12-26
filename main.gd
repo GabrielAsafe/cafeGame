@@ -42,14 +42,16 @@ func _ready() -> void:
 	#spawn player
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
-		
 		entity_manager.spawn_entity(entities, Vector2(350, 350),EntityManager.EntityType.CUSTOMER)
 	
 	#Instancia todas as UI para os outros gestores poderem trabalhar
 	game_manager.setup(canvas)
+	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
 	
 	
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
 
 	station_manager.setup(canvas)
+	
+	

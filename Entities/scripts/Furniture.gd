@@ -1,6 +1,8 @@
 class_name Furniture
 extends StaticBody2D
 
+signal RequestRemoval
+
 @export var sprite_ui:Texture2D
 
 # Constants
@@ -19,6 +21,7 @@ var _nearby_bodies: Array[Node2D] = []
 @onready var flipV: Button = %FlipV
 @onready var control:Control = $Control
 @onready var confirmar:Button = %ConfirmarPlacement
+@onready var remover:Button = %RemoverPlacement
 @onready var collision_shape_hurtbox = $HurtsBox
 @onready var collisionShapeHitbox = $HitBox/CollisionShape2D
 
@@ -78,3 +81,11 @@ func _on_scale_value_changed(value: float) -> void:
 
 func _on_placement_pressed() -> void:
 	control.hide()
+
+
+func _on_confirmar_placement_pressed() -> void:
+	control.hide()
+
+
+func _on_remover_placement_pressed() -> void:
+	RequestRemoval.emit()

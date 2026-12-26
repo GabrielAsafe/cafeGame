@@ -8,6 +8,7 @@ size = Vector2(56.000004, 108.66667)
 
 [node name="Player" type="CharacterBody2D" unique_id=1951534280 groups=["player"]]
 script = ExtResource("1_3qydi")
+speed = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
 position = Vector2(-0.9999962, 4.999998)

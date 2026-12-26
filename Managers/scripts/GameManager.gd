@@ -1,13 +1,15 @@
 class_name GameManager
 extends Node
 
+signal decorating_changed(enabled: bool)
+
 const RECIPE_BOOK = preload("res://UI/RecipeBook.tscn")
 const FURNITURE_BOOK = preload("res://UI/FurnitureBook.tscn")
 
 
 var recipe_book: Control
 var furniture_book: Control
-var current_state:bool
+var current_state: GameState = GameState.PLAYING
 
 
 enum GameState {
@@ -42,10 +44,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_instance_valid(furniture_book):
 			furniture_book.visible = not furniture_book.visible
 			
-			if furniture_book.visibile:
+			if furniture_book.visible:
 				current_state = GameState.DECORATING
 			else:
 				current_state = GameState.PLAYING
+				
+			decorating_changed.emit(current_state == GameState.DECORATING)
 			
 
 	if event.is_action_pressed("recipe"):
