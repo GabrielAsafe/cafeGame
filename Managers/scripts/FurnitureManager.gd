@@ -79,7 +79,6 @@ func remove_selected() -> void:
 	if is_instance_valid(selected_furniture):
 		selected_furniture.queue_free()
 		selected_furniture = null
-		
 
 func place_selected() -> void:
 	if is_instance_valid(selected_furniture):

@@ -7,18 +7,18 @@ signal decorating_changed(enabled: bool)
 const RECIPE_BOOK = preload("res://UI/RecipeBook.tscn")
 const FURNITURE_BOOK = preload("res://UI/FurnitureBook.tscn")
 
-
-var recipe_book: Control
-var furniture_book: Control
-var current_state: GameState = GameState.PLAYING
-
-
 enum GameState {
 	PLAYING,
 	MINIGAME,
 	DECORATING,
 	MENU
 }
+
+var recipe_book: Control
+var furniture_book: Control
+var current_state: GameState = GameState.PLAYING
+
+
 
 
 #instancia todos os menus

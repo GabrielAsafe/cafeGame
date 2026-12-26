@@ -11,10 +11,10 @@ enum OrderState {
 
 var current_state:OrderState
 
-var completed_steps:Array[Recipe.Step]
+var completed_steps:Array[int]
 
 func setRecipe(rec:Recipe):
 	element = rec 
 
-func addStep(step:Recipe.Step):
+func addStep(step:int):
 	completed_steps.append(step)

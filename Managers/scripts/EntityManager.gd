@@ -3,6 +3,8 @@
 class_name EntityManager
 extends Node
 
+signal  customer_created(customer:Customer)
+
 @export_group("Players")
 @export var playerScene: PackedScene
 
@@ -20,6 +22,8 @@ enum EntityType {
 	CUSTOMER
 }
 
+var customers:Array[Customer]
+
 func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void:
 	match type:
 		EntityType.PLAYER:
@@ -31,9 +35,14 @@ func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void
 			var c = generateCustomer()
 			c.position =spawn_position
 			parent.add_child(c)
+			customers.append(c)
+			customer_created.emit(c)
+			
 
-func remove_entity():
-	pass
+func remove_entity(parent: Node, index:int):
+	var child = parent.get_child(index)
+	parent.remove_child(child)
+	customers.remove_at(index)
 
 func moveCustomer():
 	pass

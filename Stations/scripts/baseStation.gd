@@ -47,6 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		interacted.emit()
 
 
+
 # Public methods
 func upgrade() -> void:
 	if level >= sprites.size() - 1:

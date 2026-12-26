@@ -4,7 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://bvxo2lfapa2kq" path="res://UI/BaseUi.tscn" id="1_yevkw"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_heeo7"]
 [ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="2_hqd30"]
-[ext_resource type="Resource" uid="uid://xa4h8p7rghky" path="res://Recipes/teste.tres" id="4_yevkw"]
+[ext_resource type="Resource" uid="uid://b5t6avgtt4373" path="res://Recipes/Affogato.tres" id="4_ijn6q"]
+[ext_resource type="Resource" uid="uid://batf7w8jp3we4" path="res://Recipes/Burrito.tres" id="5_86ssc"]
+[ext_resource type="Resource" uid="uid://bvln7cfi7hxs6" path="res://Recipes/Cappuccino.tres" id="6_xo62m"]
+[ext_resource type="Resource" uid="uid://cnrh3140ondpf" path="res://Recipes/Croquete.tres" id="7_bqu45"]
+[ext_resource type="Resource" uid="uid://bx3lrj1fwbrsn" path="res://Recipes/DuckPastry.tres" id="8_rvlis"]
+[ext_resource type="Resource" uid="uid://cyphag63vmg2f" path="res://Recipes/EspressoTonic.tres" id="10_tk324"]
+[ext_resource type="Resource" uid="uid://cxu38qk0lq6x7" path="res://Recipes/GreenSeawead.tres" id="11_8bik1"]
+[ext_resource type="Resource" uid="uid://ybx1al5elhfx" path="res://Recipes/HotChocolate.tres" id="12_ar6eq"]
+[ext_resource type="Resource" uid="uid://b6h5wcf50ewmr" path="res://Recipes/HotDogs.tres" id="13_5emj2"]
+[ext_resource type="Resource" uid="uid://colamhle3c6aw" path="res://Recipes/IcedLatte.tres" id="14_d0o6i"]
+[ext_resource type="Resource" uid="uid://dwqtmmi8i4wa2" path="res://Recipes/Latte.tres" id="15_yhsbl"]
+[ext_resource type="Resource" uid="uid://phoipgelvxae" path="res://Recipes/Macchiato.tres" id="16_ye2ne"]
+[ext_resource type="Resource" uid="uid://d10t3haxbwfah" path="res://Recipes/Mocha.tres" id="17_yx2qt"]
+[ext_resource type="Resource" uid="uid://biw37ghin7c88" path="res://Recipes/PastaAlPesto.tres" id="18_es13l"]
+[ext_resource type="Resource" uid="uid://bqpifnxtntxds" path="res://Recipes/PestoToasts.tres" id="19_wpr3b"]
+[ext_resource type="Resource" uid="uid://dq4w4vxvx1rbp" path="res://Recipes/RiceSalad.tres" id="20_e8b5u"]
+[ext_resource type="Resource" uid="uid://beby0iq6tvb0j" path="res://Recipes/Tacos.tres" id="21_v6184"]
+[ext_resource type="Resource" uid="uid://cpfjgeaqead83" path="res://Recipes/TacosBow.tres" id="22_bih36"]
+[ext_resource type="Resource" uid="uid://csdsp2sys3m7c" path="res://Recipes/Toasts.tres" id="23_momlv"]
+[ext_resource type="Resource" uid="uid://dptm0vx1gafel" path="res://Recipes/VanillaIce.tres" id="24_2kp48"]
+[ext_resource type="Resource" uid="uid://dmpiwt1veec52" path="res://Recipes/VanillaIceCoup.tres" id="25_ygnuj"]
 
 [sub_resource type="Theme" id="Theme_6odl3"]
 
@@ -14,7 +34,7 @@ offset_top = -104.0
 offset_right = -731.0
 offset_bottom = -104.0
 script = ExtResource("1_7naco")
-recipes = Array[ExtResource("2_heeo7")]([ExtResource("2_hqd30"), ExtResource("4_yevkw")])
+recipes = Array[ExtResource("2_heeo7")]([ExtResource("4_ijn6q"), ExtResource("5_86ssc"), ExtResource("6_xo62m"), ExtResource("7_bqu45"), ExtResource("8_rvlis"), ExtResource("2_hqd30"), ExtResource("10_tk324"), ExtResource("11_8bik1"), ExtResource("12_ar6eq"), ExtResource("13_5emj2"), ExtResource("14_d0o6i"), ExtResource("15_yhsbl"), ExtResource("16_ye2ne"), ExtResource("17_yx2qt"), ExtResource("18_es13l"), ExtResource("19_wpr3b"), ExtResource("20_e8b5u"), ExtResource("21_v6184"), ExtResource("22_bih36"), ExtResource("23_momlv"), ExtResource("24_2kp48"), ExtResource("25_ygnuj")])
 
 [node name="Recipes" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="0" unique_id=50650302]
 unique_name_in_owner = true

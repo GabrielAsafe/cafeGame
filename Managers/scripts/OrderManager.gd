@@ -2,20 +2,45 @@
 class_name OrderManager
 extends Node
 
-var pedidos:Array[Order]
-var pedido:Order
+@export_category("Recipes")
 
+
+const ORDER_SCENE = preload("res://Entities/Order.tscn")
 var minigameState:int
+var order_book
+var recipe_book
+var pedidos: Array[Order] = []
+
+func setup(book: RecipeBook) -> void:
+	order_book = book 
 
 
-func createOrder():
-	var newOrder = pedido.instantiate() as Order
-	newOrder.current_state = pedido.OrderState.PENDING
-	pedidos.append(newOrder)
+func createOrder(recipe: Recipe) -> Order:
+	var new_order = ORDER_SCENE.instantiate() as Order
+
+	new_order.setRecipe(recipe)
+	new_order.current_state = Order.OrderState.PENDING
+
+	add_child(new_order)
+	pedidos.append(new_order)
 	
 
-func verifyCompleteness()-> void:
-	pass
+	return new_order
 
-func complete_step(step:int)->void:
-	pass
+
+
+func complete_step(order: Order, step: int) -> void:
+	if not pedidos.has(order):
+		return
+
+	order.addStep(step)
+	
+func finish_order(order: Order) -> void:
+	order.current_state = Order.OrderState.COMPLETE
+	
+func cancel_order(order: Order) -> void:
+	order.current_state = Order.OrderState.CANCELD
+	
+
+func append_order_on_customer(customer:Customer)-> void:
+	customer.order = createOrder(order_book.recipes.pick_random())

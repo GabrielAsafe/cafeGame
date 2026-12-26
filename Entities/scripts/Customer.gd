@@ -5,6 +5,7 @@ extends CharacterBody2D
 @onready var visuals: Node2D = $Visuals
 
 var sprite: AnimatedSprite2D
+var order:Order
 
 func _ready() -> void:
 	randomize_sprite()
@@ -23,3 +24,6 @@ func randomize_sprite() -> void:
 
 	sprite.show()
 	sprite.play("idle_down")
+
+func setOrder(ord:Order)-> void:
+	self.order = ord

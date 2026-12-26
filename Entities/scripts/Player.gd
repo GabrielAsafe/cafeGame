@@ -1,5 +1,5 @@
 extends CharacterBody2D
-signal interacted
+
 
 enum State {IDLE, WALK, INTERACT }
 enum Direction { UP, DOWN,  LEFT, RIGHT }
@@ -15,8 +15,8 @@ var last_direction: Direction = Direction.DOWN
 func _ready() -> void:
 	sprite.play("idle_down")
 	self.scale = Vector2(0.7,0.7)
-	interacted.connect(_on_player_interaction)
 	sprite.animation_finished.connect( _on_animation_finished)
+	
 
 func update_direction(direction: Vector2) -> void:
 	if direction == Vector2.ZERO:
@@ -59,9 +59,10 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	
 func _on_player_interaction() -> void:
+
 	if current_state == State.INTERACT:
 		return
-
+	
 	current_state = State.INTERACT
 	velocity = Vector2.ZERO
 	update_animation()

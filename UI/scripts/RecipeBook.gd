@@ -1,4 +1,6 @@
+class_name RecipeBook
 extends Control
+
 
 @export_category("Receitas")
 @export var recipes: Array[Recipe] = []
@@ -28,11 +30,8 @@ func _ready() -> void:
 func create_recipe_buttons() -> void:
 	for recipe in recipes:
 		var button = Button.new()
-
 		button.text = recipe.recipe_name
-
 		button.pressed.connect(show_recipe.bind(recipe))
-
 		recipe_area.add_child(button)
 
 
