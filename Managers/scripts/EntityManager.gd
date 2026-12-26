@@ -44,27 +44,27 @@ func start_spawning() -> void:
 func stop_spawning() -> void:
 	spawn_timer.stop()
 
-func spawn_entity(parent: Node,spawn_position: Vector2, type:EntityType) -> void:
+func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> void:
 	match type:
 		EntityType.PLAYER:
 			player = playerScene.instantiate() as Player
-			player.position = spawn_position
+			player.position = _spawn_position
 			parent.add_child(player)
 		
 		EntityType.CUSTOMER:
 			var c = generateCustomer()
-			c.position =spawn_position
+			c.position =_spawn_position
 			parent.add_child(c)
 			customers.append(c)
 			customer_created.emit(c)
 			c.left_cafe.connect(remove_customer.bind(c))
 
-func remove_customer(customer: Customer) -> void:
-	if not customers.has(customer):
+func remove_customer(_customer: Customer) -> void:
+	if not customers.has(_customer):
 		return
 
-	customers.erase(customer)
-	customer.queue_free()
+	customers.erase(_customer)
+	_customer.queue_free()
 
 func moveCustomer():
 	pass

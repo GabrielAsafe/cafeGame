@@ -16933,14 +16933,14 @@ position = Vector2(-2.614502, 35.32306)
 shape = SubResource("RectangleShape2D_fejjc")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=537363]
-position = Vector2(895, 986)
+position = Vector2(895, 1043)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2063392030]
 position = Vector2(34, 55.5)
 shape = SubResource("RectangleShape2D_dcar4")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=1404474986]
-position = Vector2(913, 887)
+position = Vector2(929, 651)
 
 [connection signal="body_entered" from="OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

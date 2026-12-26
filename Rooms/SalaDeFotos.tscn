@@ -3565,11 +3565,10 @@ position = Vector2(1382, 330)
 texture = ExtResource("10_nngh6")
 
 [node name="SpawnPoint" type="Marker2D" parent="." unique_id=533366852]
-position = Vector2(1751, 921)
+position = Vector2(1730, 762)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=520502654]
-position = Vector2(1779, 1029)
-script = ExtResource("11_jyups")
+position = Vector2(1775, 1033)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1578349215]
 position = Vector2(-18, 29.5)

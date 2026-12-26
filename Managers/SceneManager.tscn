@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cdb06b61vccx2"]
 
 [ext_resource type="Script" uid="uid://dyjl405aurys1" path="res://Managers/scripts/sceneManager.gd" id="1_n5phv"]
+[ext_resource type="PackedScene" uid="uid://b7foa6rw4ah2o" path="res://Rooms/Cafateria.tscn" id="2_ewr2t"]
 
 [node name="SceneManager" type="Node" unique_id=1281559289]
 script = ExtResource("1_n5phv")
+initial_room = ExtResource("2_ewr2t")

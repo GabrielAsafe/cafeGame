@@ -1,19 +1,17 @@
 class_name SceneManager
 extends Node
-
+var transitioning: bool = false
 var world: Node2D
 var player: Node2D
-
+@export var initial_room: PackedScene
 
 func setup(container: Node2D, player_node: Node2D) -> void:
 	world = container
 	player = player_node
 
-	for child in world.get_children():
-		if child is Room:
-			register_room(child)
+	change_world(initial_room)
 
-var transitioning: bool = false
+
 
 func change_world(destination: PackedScene) -> void:
 	if transitioning or destination == null:

@@ -22,5 +22,5 @@ func randomize_sprite() -> void:
 	sprite.show()
 	sprite.play("idle_down")
 
-func setOrder(ord:Order)-> void:
+func _setOrder(ord:Order)-> void:
 	self.order = ord
