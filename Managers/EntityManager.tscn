@@ -13,3 +13,5 @@ customerSprites = Array[Texture2D]([null, null, null, null])
 [node name="Timer" type="Timer" parent="." unique_id=1539152434]
 wait_time = 30.0
 autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

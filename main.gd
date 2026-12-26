@@ -47,8 +47,8 @@ func _ready() -> void:
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
 		station_manager.interaction_started.connect(entity_manager.player.play_interaction)
-		entity_manager.setup(entities, Vector2(350, 350))
-		entity_manager.start_spawning()
+		entity_manager.setup(entities, Vector2(300, 300))
+
 		
 	#Canvas
 	game_manager.setup(canvas)
@@ -64,4 +64,7 @@ func _ready() -> void:
 	furniture_manager.setup(game_manager.furniture_book, furniture)
 	order_manager.setup(game_manager.recipe_book)
 	scene_manager.setup(rooms, entity_manager.player)
+	
+	
+	entity_manager.start_spawning()
 	

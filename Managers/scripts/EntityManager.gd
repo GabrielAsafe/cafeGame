@@ -24,6 +24,8 @@ var entity_container: Node
 var spawn_position: Vector2
 
 
+
+
 func setup(container: Node, position: Vector2) -> void:
 	entity_container = container
 	spawn_position = position
@@ -39,7 +41,6 @@ func _on_customer_spawn_timer_timeout() -> void:
 	)
 func start_spawning() -> void:
 	spawn_timer.start()
-
 
 func stop_spawning() -> void:
 	spawn_timer.stop()
@@ -71,3 +72,7 @@ func moveCustomer():
 
 func generateCustomer():
 	return customer.instantiate()
+
+
+func _on_timer_timeout() -> void:
+	spawn_entity(entity_container,spawn_position,EntityType.CUSTOMER)

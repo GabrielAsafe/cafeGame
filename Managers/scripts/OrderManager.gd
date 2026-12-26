@@ -47,4 +47,4 @@ func append_order_on_customer(customer: Customer) -> void:
 	)
 
 	order.customer = customer
-	customer.setOrder(order)
+	customer._setOrder(order)

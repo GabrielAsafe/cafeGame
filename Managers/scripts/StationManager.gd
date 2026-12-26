@@ -65,7 +65,7 @@ func complete_step(step: int):
 		var finished_order = active_order
 		active_order = null
 		step_index = 0
-		preparation_finished.emit()
+		preparation_finished.emit(finished_order)
 	else:
 		step_changed.emit(steps[step_index])
 
