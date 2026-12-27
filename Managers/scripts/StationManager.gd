@@ -9,11 +9,12 @@ signal preparation_finished(order: Order)
 signal interaction_started
 
 
+
 #Variables
 var active_order: Order
 var step_index: int = 0
 var ui_layer: CanvasLayer
-
+var station:BaseStation
 
 
 func setup(canvas: CanvasLayer) -> void:
@@ -22,14 +23,12 @@ func setup(canvas: CanvasLayer) -> void:
 	for node in get_tree().get_nodes_in_group("stations"):
 		if node is BaseStation:
 			register_station(node)
-
+			node.interacted.connect(_minigame_handdler.bind(node))
 
 func register_room(room: Room) -> void:
 	for node in get_tree().get_nodes_in_group("stations"):
 		if node is BaseStation and room.is_ancestor_of(node):
 			register_station(node)
-
-			
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
 
@@ -78,3 +77,12 @@ func complete_step(step: int):
 
 func _on_station_interaction() -> void:
 	interaction_started.emit()
+
+func can_use_station(station: BaseStation) -> bool:
+	if active_order == null:
+		return false
+
+	return active_order.element.steps[step_index] == station.step
+
+func _minigame_handdler(station:BaseStation):
+	station._open_minigame()

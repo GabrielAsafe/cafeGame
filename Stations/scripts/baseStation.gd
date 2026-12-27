@@ -38,10 +38,6 @@ func _ready() -> void:
 
 	_update_sprite()
 
-	#hitbox.body_entered.connect(_on_hitbox_body_entered)
-	#hitbox.body_exited.connect(_on_hitbox_body_exited)
-	interacted.connect(_open_minigame)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if can_interact and event.is_action_pressed("interact"):

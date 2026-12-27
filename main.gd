@@ -61,6 +61,7 @@ func _ready() -> void:
 	entity_manager.customer_created.connect(order_manager.append_order_on_customer)
 	entity_manager.customer_created.connect(scene_manager.append_route_to_customer)
 	scene_manager.room_changed.connect(station_manager.register_room)
+	_open_minigame
 	
 	
 	#passa a UI de menu e o node host
