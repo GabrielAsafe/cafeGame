@@ -6,6 +6,8 @@ signal decorating_changed(enabled: bool)
 
 const RECIPE_BOOK = preload("res://UI/RecipeBook.tscn")
 const FURNITURE_BOOK = preload("res://UI/FurnitureBook.tscn")
+const ORDER_UI = preload("res://UI/HudOrders.tscn")
+
 
 enum GameState {
 	PLAYING,
@@ -16,6 +18,7 @@ enum GameState {
 
 var recipe_book: Control
 var furniture_book: Control
+var order_ui:Control
 var current_state: GameState = GameState.PLAYING
 
 
@@ -30,6 +33,12 @@ func setup(ui_layer: CanvasLayer) -> void:
 	furniture_book = FURNITURE_BOOK.instantiate()
 	ui_layer.add_child(furniture_book)
 	furniture_book.hide()
+	
+	order_ui = ORDER_UI.instantiate()
+	ui_layer.add_child(order_ui)
+	order_ui.hide()
+	
+	
 	
 func _unhandled_input(event: InputEvent) -> void:
 	#if event.is_action_pressed("order"):	

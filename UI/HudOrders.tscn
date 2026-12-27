@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bhuv4fkd3lsjb"]
+
+[ext_resource type="PackedScene" uid="uid://bvxo2lfapa2kq" path="res://UI/BaseUi.tscn" id="1_b0sf4"]
+[ext_resource type="Script" uid="uid://cavs13i87162i" path="res://UI/scripts/HudOrders.gd" id="2_1ml3t"]
+
+[node name="BaseUi" unique_id=66513749 instance=ExtResource("1_b0sf4")]
+script = ExtResource("2_1ml3t")
+
+[node name="CenterContainer" parent="." index="0" unique_id=518307628]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -250.0
+offset_bottom = 250.0
+grow_horizontal = 0
+
+[node name="Orders" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="0" unique_id=743806798]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="steps" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="1" unique_id=1276674314]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OrderSteps" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/steps" index="0" unique_id=650053609]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="ItemList" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/steps/OrderSteps" index="0" unique_id=597652141]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+max_text_lines = 4
+auto_width = true

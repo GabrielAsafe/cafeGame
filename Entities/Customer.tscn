@@ -8,7 +8,9 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1yeu"]
 
-[node name="Customer" type="CharacterBody2D" unique_id=1684798955 groups=["customer"]]
+[sub_resource type="Curve2D" id="Curve2D_yow8i"]
+
+[node name="Customer" type="Area2D" unique_id=1342301198 groups=["customer"]]
 script = ExtResource("1_igw8x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356334444]
@@ -28,9 +30,14 @@ sprite_frames = ExtResource("3_yow8i")
 animation = &"walk_up"
 
 [node name="customer3" type="AnimatedSprite2D" parent="Visuals" unique_id=1527177416]
+visible = false
 sprite_frames = ExtResource("4_rvmdx")
 animation = &"walk_up"
 
 [node name="customer4" type="AnimatedSprite2D" parent="Visuals" unique_id=664590954]
+visible = false
 sprite_frames = ExtResource("5_amwa7")
 animation = &"walk_up"
+
+[node name="CustomerPath" type="Path2D" parent="." unique_id=1957369800]
+curve = SubResource("Curve2D_yow8i")

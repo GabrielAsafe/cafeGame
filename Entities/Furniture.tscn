@@ -13,13 +13,13 @@ script = ExtResource("1_hbt4b")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=919703063]
 
-[node name="HurtsBox" type="CollisionShape2D" parent="." unique_id=443982344]
+[node name="HurtBox" type="CollisionShape2D" parent="." unique_id=443982344]
 position = Vector2(11.5, -4.5)
 shape = SubResource("RectangleShape2D_0ilmd")
 
-[node name="HitBox" type="Area2D" parent="." unique_id=943657335 groups=["Furniture"]]
+[node name="InteractionZone" type="Area2D" parent="." unique_id=943657335 groups=["Furniture"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1730719899]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=1730719899]
 scale = Vector2(12, 12)
 shape = SubResource("CircleShape2D_hbt4b")
 
@@ -102,8 +102,8 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Remover"
 
-[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
-[connection signal="body_exited" from="HitBox" to="." method="_on_hit_box_body_exited"]
+[connection signal="body_entered" from="InteractionZone" to="." method="_on_hit_box_body_entered"]
+[connection signal="body_exited" from="InteractionZone" to="." method="_on_hit_box_body_exited"]
 [connection signal="value_changed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer/Scale" to="." method="_on_scale_value_changed"]
 [connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipH" to="." method="_on_flip_h_pressed"]
 [connection signal="pressed" from="Control/CenterContainer/PanelContainer/MarginContainer/HBoxContainer3/VBoxContainer/HBoxContainer2/FlipV" to="." method="_on_flip_v_pressed"]

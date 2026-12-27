@@ -4,6 +4,7 @@ extends StaticBody2D
 signal RequestRemoval
 
 @export var sprite_ui:Texture2D
+@export var controlVisible:bool
 
 # Constants
 const MIN_SCALE: float = 0.2
@@ -16,17 +17,18 @@ var _nearby_bodies: Array[Node2D] = []
 
 # Node references
 @onready var sprite: Sprite2D = $Sprite2D
-@onready var hitbox: Area2D = $HitBox
+
 @onready var flipH: Button = %FlipH
 @onready var flipV: Button = %FlipV
 @onready var control:Control = $Control
 @onready var confirmar:Button = %ConfirmarPlacement
 @onready var remover:Button = %RemoverPlacement
-@onready var collision_shape_hurtbox = $HurtsBox
-@onready var collisionShapeHitbox = $HitBox/CollisionShape2D
+@onready var collisionShapeinteracion = $InteractionZone/CollisionShape2D
+@onready var collisionShapeHurbox = $HurtBox
 
 func _ready() -> void:
-	
+	if not controlVisible:
+		_hideControl()
 	sprite.texture = sprite_ui
 
 
@@ -51,7 +53,7 @@ func set_sprite(texture: Texture2D) -> void:
 func setHitboxesSize():
 	var size = sprite.get_rect().size * sprite.scale.abs()
 
-	for node in [collisionShapeHitbox, collision_shape_hurtbox]:
+	for node in [collisionShapeinteracion, collisionShapeHurbox]:
 		var shape = RectangleShape2D.new()
 		shape.size = size
 
@@ -79,12 +81,14 @@ func _on_flip_v_pressed() -> void:
 func _on_scale_value_changed(value: float) -> void:
 	scale_item(value)
 
-func _on_placement_pressed() -> void:
+func _hideControl()-> void:
 	control.hide()
-
+	
+func _on_placement_pressed() -> void:
+	_hideControl()
 
 func _on_confirmar_placement_pressed() -> void:
-	control.hide()
+	_hideControl()
 
 
 func _on_remover_placement_pressed() -> void:

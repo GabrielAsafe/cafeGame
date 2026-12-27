@@ -9,10 +9,15 @@ const ORDER_SCENE = preload("res://Entities/Order.tscn")
 var minigameState:int
 var order_book
 var recipe_book
+var ui_layer
 var pedidos: Array[Order] = []
 
-func setup(book: RecipeBook) -> void:
+
+
+func setup(book: RecipeBook,canvas: Control) -> void:
 	order_book = book 
+	ui_layer = canvas
+
 
 
 func createOrder(recipe: Recipe) -> Order:
@@ -23,11 +28,10 @@ func createOrder(recipe: Recipe) -> Order:
 
 	add_child(new_order)
 	pedidos.append(new_order)
+	ui_layer._setOrders(pedidos)
 	
 
 	return new_order
-
-
 
 func complete_step(order: Order, step: int) -> void:
 	if not pedidos.has(order):

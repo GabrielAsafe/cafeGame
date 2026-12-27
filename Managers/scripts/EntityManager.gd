@@ -7,11 +7,11 @@ signal  customer_created(customer:Customer)
 
 const customer = preload("res://Entities/Customer.tscn")
 
-enum EntityType {	PLAYER,	CUSTOMER}
+enum EntityType {PLAYER,CUSTOMER}
+enum EntityState {WANDERING, BUYING, LEAVING}
 
 @export_group("Players")
 @export var playerScene: PackedScene
-
 @export_group("Customers")
 @export var customerScene: PackedScene
 @export var customerSprites:Array[Texture2D]
@@ -30,15 +30,7 @@ func setup(container: Node, position: Vector2) -> void:
 	entity_container = container
 	spawn_position = position
 
-func _on_customer_spawn_timer_timeout() -> void:
-	if customers.size() >= max_customers:
-		return
 
-	spawn_entity(
-		entity_container,
-		spawn_position,
-		EntityType.CUSTOMER
-	)
 func start_spawning() -> void:
 	spawn_timer.start()
 
@@ -73,6 +65,12 @@ func moveCustomer():
 func generateCustomer():
 	return customer.instantiate()
 
-
 func _on_timer_timeout() -> void:
-	spawn_entity(entity_container,spawn_position,EntityType.CUSTOMER)
+	if customers.size() >= max_customers:
+		return
+
+	spawn_entity(
+		entity_container,
+		spawn_position,
+		EntityType.CUSTOMER
+	)

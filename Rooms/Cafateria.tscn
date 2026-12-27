@@ -15,6 +15,11 @@
 [ext_resource type="Texture2D" uid="uid://cv8t2iqilnwgq" path="res://images/cozy_cafe_assets/Eletronics/speaker_white_right.png" id="10_fo50x"]
 [ext_resource type="Texture2D" uid="uid://bfm3dptlpaj6" path="res://images/cozy_cafe_assets/doors/oak_frame.png" id="11_q6bmb"]
 [ext_resource type="Texture2D" uid="uid://cpap0s2oxhjro" path="res://images/cozy_cafe_assets/doors/oak_glass_leaf.png" id="12_eitme"]
+[ext_resource type="PackedScene" uid="uid://8dyxwvohv181" path="res://Entities/Furniture.tscn" id="16_q7ak6"]
+[ext_resource type="Texture2D" uid="uid://po1s7fqa4mbf" path="res://images/cozy_cafe_assets/furniture/counters/counter_cabinet.png" id="17_8a102"]
+[ext_resource type="Texture2D" uid="uid://cprxjfnvwe1wf" path="res://images/cozy_cafe_assets/furniture/counters/counter_drawers.png" id="19_kpgjg"]
+[ext_resource type="Texture2D" uid="uid://c0ain23lolkn" path="res://images/cozy_cafe_assets/furniture/counters/counter_wood_rectangular.png" id="19_ngews"]
+[ext_resource type="Texture2D" uid="uid://cy3mhhtmfp16t" path="res://images/cozy_cafe_assets/furniture/counters/glass_display_counter.png" id="20_ngews"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_caoj5"]
 texture = ExtResource("1_mf3uw")
@@ -16887,6 +16892,18 @@ sources/6 = SubResource("TileSetAtlasSource_53frt")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fejjc"]
 size = Vector2(285.8831, 554.8307)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktecs"]
+size = Vector2(315.9375, 44.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a102"]
+size = Vector2(195.25, 152.375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb5q5"]
+size = Vector2(526.2502, 188.31244)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_834xq"]
+radius = 19.284342
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcar4"]
 size = Vector2(282, 131)
 
@@ -16902,6 +16919,24 @@ a = Vector2(2169, -4)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_8a102"]
 a = Vector2(2323, 9)
 
+[sub_resource type="Curve2D" id="Curve2D_ktecs"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1233, 109, 0, 0, 0, 0, 124, 44, 0, 0, 0, 0, -264, 323)
+}
+point_count = 3
+
+[sub_resource type="Curve2D" id="Curve2D_kpgjg"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1160, 134, 0, 0, 0, 0, -731, 134, 0, 0, 0, 0, -380, 188, 0, 0, 0, 0, -318, 338)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_ngews"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1289, 48, 0, 0, 0, 0, -356, 312)
+}
+point_count = 2
+
 [node name="Cafe" type="Node2D" unique_id=1745730780]
 script = ExtResource("1_fejjc")
 hiddenRoom = ExtResource("2_q6bmb")
@@ -16913,38 +16948,86 @@ tile_map_data = PackedByteArray("AAAAABEABgAEABEAAAAAABIABgAEABIAAAABABEABgAFABE
 tile_set = SubResource("TileSet_ewo7w")
 metadata/_edit_lock_ = true
 
-[node name="Furniture" type="Node" parent="." unique_id=1313922294]
+[node name="ImovableFurniture" type="Node2D" parent="." unique_id=1200806068]
 
-[node name="WallTv" type="Sprite2D" parent="Furniture" unique_id=1551321264]
+[node name="WallTv" type="Sprite2D" parent="ImovableFurniture" unique_id=1551321264]
 position = Vector2(780, 71)
 scale = Vector2(0.48254982, 0.67317706)
 texture = ExtResource("8_dcar4")
 
-[node name="SpeakerWhiteLeft" type="Sprite2D" parent="Furniture" unique_id=722942951]
+[node name="SpeakerWhiteLeft" type="Sprite2D" parent="ImovableFurniture" unique_id=722942951]
 position = Vector2(61.999996, 35)
 scale = Vector2(0.42687032, 0.4351852)
 texture = ExtResource("9_fejjc")
 
-[node name="SpeakerWhiteRight" type="Sprite2D" parent="Furniture" unique_id=80523588]
+[node name="SpeakerWhiteRight" type="Sprite2D" parent="ImovableFurniture" unique_id=80523588]
 position = Vector2(1580, 55)
 scale = Vector2(0.41333455, 0.43895355)
 texture = ExtResource("10_fo50x")
 
-[node name="OakFrame" type="Sprite2D" parent="Furniture" unique_id=1696747236]
+[node name="OakFrame" type="Sprite2D" parent="ImovableFurniture" unique_id=1696747236]
 position = Vector2(1763.7501, 146.25006)
 scale = Vector2(0.5145087, 0.5223216)
 texture = ExtResource("11_q6bmb")
 
-[node name="OakGlassLeaf" type="Sprite2D" parent="Furniture" unique_id=873652914]
+[node name="OakGlassLeaf" type="Sprite2D" parent="ImovableFurniture" unique_id=873652914]
 position = Vector2(1760.5, 145.50002)
 scale = Vector2(0.5736607, 0.5803572)
 texture = ExtResource("12_eitme")
 
-[node name="Door" type="Area2D" parent="Furniture/OakGlassLeaf" unique_id=1607976226]
+[node name="Door" type="Area2D" parent="ImovableFurniture/OakGlassLeaf" unique_id=1607976226]
 
-[node name="colision" type="CollisionShape2D" parent="Furniture/OakGlassLeaf/Door" unique_id=1454000488]
+[node name="colision" type="CollisionShape2D" parent="ImovableFurniture/OakGlassLeaf/Door" unique_id=1454000488]
 position = Vector2(-2.614502, 35.32306)
 shape = SubResource("RectangleShape2D_fejjc")
+
+[node name="MovableFurniture" type="Node2D" parent="." unique_id=1896795815]
+
+[node name="balcao" parent="MovableFurniture" unique_id=938425175 instance=ExtResource("16_q7ak6")]
+position = Vector2(157, 263)
+sprite_ui = ExtResource("19_ngews")
+
+[node name="Sprite2D" parent="MovableFurniture/balcao" index="0" unique_id=919703063]
+texture = ExtResource("19_kpgjg")
+
+[node name="HurtBox" parent="MovableFurniture/balcao" index="1" unique_id=443982344]
+position = Vector2(8.03125, -64.25)
+shape = SubResource("RectangleShape2D_ktecs")
+
+[node name="CollisionShape2D" parent="MovableFurniture/balcao/InteractionZone" parent_id_path=PackedInt32Array(938425175, 943657335) index="0" unique_id=1730719899]
+position = Vector2(0, -33)
+
+[node name="Payment" parent="MovableFurniture" unique_id=736227707 instance=ExtResource("16_q7ak6")]
+z_index = 1
+position = Vector2(107, 552)
+sprite_ui = ExtResource("17_8a102")
+
+[node name="Sprite2D" parent="MovableFurniture/Payment" index="0" unique_id=919703063]
+texture = ExtResource("17_8a102")
+
+[node name="HurtBox" parent="MovableFurniture/Payment" index="1" unique_id=443982344]
+position = Vector2(-5, 63.8125)
+shape = SubResource("RectangleShape2D_8a102")
+
+[node name="CollisionShape2D" parent="MovableFurniture/Payment/InteractionZone" parent_id_path=PackedInt32Array(736227707, 943657335) index="0" unique_id=1730719899]
+position = Vector2(-3, -23)
+
+[node name="doces" parent="MovableFurniture" unique_id=428769783 instance=ExtResource("16_q7ak6")]
+z_index = 1
+position = Vector2(453, 555)
+scale = Vector2(0.8, 0.8)
+sprite_ui = ExtResource("20_ngews")
+
+[node name="Sprite2D" parent="MovableFurniture/doces" index="0" unique_id=919703063]
+texture = ExtResource("20_ngews")
+
+[node name="HurtBox" parent="MovableFurniture/doces" index="1" unique_id=443982344]
+position = Vector2(-1.875061, 40.84381)
+scale = Vector2(0.99999946, 0.99999946)
+shape = SubResource("RectangleShape2D_hb5q5")
+
+[node name="CollisionShape2D" parent="MovableFurniture/doces/InteractionZone" parent_id_path=PackedInt32Array(428769783, 943657335) index="0" unique_id=1730719899]
+shape = SubResource("CircleShape2D_834xq")
 
 [node name="OutsideDoor" type="Area2D" parent="." unique_id=537363]
 position = Vector2(895, 1043)
@@ -17006,5 +17089,32 @@ position = Vector2(1920, 1093)
 
 [node name="CameraBottomRight" type="Marker2D" parent="Markers" unique_id=495702619]
 
-[connection signal="body_entered" from="Furniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
+[node name="CustomerPath" type="Node2D" parent="." unique_id=1870454699]
+position = Vector2(1289, 653)
+
+[node name="Sit" type="Path2D" parent="CustomerPath" unique_id=1206399852]
+curve = SubResource("Curve2D_ktecs")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Sit" unique_id=1996806186]
+position = Vector2(-1233, 109)
+rotation = -0.047863197
+
+[node name="Leave" type="Path2D" parent="CustomerPath" unique_id=2103600944]
+curve = SubResource("Curve2D_kpgjg")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Leave" unique_id=1964375282]
+position = Vector2(-1160, 134)
+
+[node name="Buy" type="Path2D" parent="CustomerPath" unique_id=427882265]
+curve = SubResource("Curve2D_ngews")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Buy" unique_id=1223477030]
+position = Vector2(-1289, 48)
+rotation = 0.2757497
+
+[connection signal="body_entered" from="ImovableFurniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
 [connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]
+
+[editable path="MovableFurniture/balcao"]
+[editable path="MovableFurniture/Payment"]
+[editable path="MovableFurniture/doces"]

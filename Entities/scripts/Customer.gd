@@ -1,11 +1,12 @@
 class_name  Customer
-extends CharacterBody2D
+extends Area2D
 signal left_cafe
 
 @onready var visuals: Node2D = $Visuals
 
 var sprite: AnimatedSprite2D
 var order:Order
+@onready var CustomerPath = $CustomerPath
 
 func _ready() -> void:
 	randomize_sprite()

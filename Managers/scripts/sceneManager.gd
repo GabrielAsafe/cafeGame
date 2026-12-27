@@ -3,6 +3,7 @@ extends Node
 var transitioning: bool = false
 var world: Node2D
 var player: Node2D
+var scene: Room
 
 @export var initial_room: PackedScene
 
@@ -19,7 +20,7 @@ func change_world(destination: PackedScene) -> void:
 	_load_room.call_deferred(destination)
 
 func _load_room(destination: PackedScene) -> void:
-	var scene = destination.instantiate()
+	scene = destination.instantiate()
 
 	if not scene is Room:
 		scene.free()
@@ -58,3 +59,7 @@ func update_camera_limits(room: Node2D) -> void:
 
 func register_room(room: Room) -> void:
 	room.transition_requested.connect(change_world)
+
+func append_route_to_customer(c:Customer):
+	c.CustomerPath = scene.get_node("CustomerPath")
+	
