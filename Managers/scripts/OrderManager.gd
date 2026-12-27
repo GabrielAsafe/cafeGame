@@ -3,7 +3,7 @@ class_name OrderManager
 extends Node
 
 @export_category("Recipes")
-
+signal order_created(order: Order)
 
 const ORDER_SCENE = preload("res://Entities/Order.tscn")
 var minigameState:int
@@ -52,3 +52,5 @@ func append_order_on_customer(customer: Customer) -> void:
 
 	order.customer = customer
 	customer._setOrder(order)
+	order.customer = customer
+	order_created.emit(order)

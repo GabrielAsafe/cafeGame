@@ -2,13 +2,21 @@ class_name BaseMiniGame
 extends Control
 
 signal completed
+signal cancelled
 
-@onready var sprite: TextureRect = %TextureRect
-
-
-func setTextureRect(in_texture: Texture2D) -> void:
-	sprite.texture = in_texture
-
+var finished: bool = false
 
 func finish() -> void:
+	if finished:
+		return
+
+	finished = true
 	completed.emit()
+
+
+func cancel() -> void:
+	if finished:
+		return
+
+	finished = true
+	cancelled.emit()

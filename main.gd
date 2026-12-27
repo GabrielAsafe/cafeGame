@@ -60,7 +60,7 @@ func _ready() -> void:
 	station_manager.preparation_finished.connect(order_manager.finish_order)
 	entity_manager.customer_created.connect(order_manager.append_order_on_customer)
 	entity_manager.customer_created.connect(scene_manager.append_route_to_customer)
-	
+	scene_manager.room_changed.connect(station_manager.register_room)
 	
 	
 	#passa a UI de menu e o node host

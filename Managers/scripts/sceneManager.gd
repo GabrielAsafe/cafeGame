@@ -1,5 +1,8 @@
 class_name SceneManager
 extends Node
+
+signal room_changed(room: Room)
+
 var transitioning: bool = false
 var world: Node2D
 var player: Node2D
@@ -41,6 +44,7 @@ func _load_room(destination: PackedScene) -> void:
 		player.global_position = spawn.global_position
 	
 	transitioning = false
+	room_changed.emit(scene)
 
 func update_camera_limits(room: Node2D) -> void:
 	var camera: Camera2D = player.get_node("Camera2D")

@@ -11,7 +11,8 @@ enum Step {
 	ADD_INGREDIENTS,#6
 	TOPPINGS,#7
 	SERVE,#8
-	CLEAN#9
+	CLEAN,#9
+	NONE
 }
 
 @export var recipe_name: String

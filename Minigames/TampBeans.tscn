@@ -10,7 +10,6 @@ text = "Tamp"
 
 [node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
 texture = ExtResource("2_rko7w")
-stretch_mode = 3
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=931934833]
 layout_mode = 2

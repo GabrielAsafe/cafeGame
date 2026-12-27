@@ -16997,7 +16997,35 @@ shape = SubResource("RectangleShape2D_ktecs")
 [node name="CollisionShape2D" parent="MovableFurniture/balcao/InteractionZone" parent_id_path=PackedInt32Array(938425175, 943657335) index="0" unique_id=1730719899]
 position = Vector2(0, -33)
 
-[node name="Payment" parent="MovableFurniture" unique_id=736227707 instance=ExtResource("16_q7ak6")]
+[node name="balcao2" parent="MovableFurniture" unique_id=736227707 instance=ExtResource("16_q7ak6")]
+position = Vector2(494, 259)
+sprite_ui = ExtResource("19_ngews")
+
+[node name="Sprite2D" parent="MovableFurniture/balcao2" index="0" unique_id=919703063]
+texture = ExtResource("19_kpgjg")
+
+[node name="HurtBox" parent="MovableFurniture/balcao2" index="1" unique_id=443982344]
+position = Vector2(8.03125, -64.25)
+shape = SubResource("RectangleShape2D_ktecs")
+
+[node name="CollisionShape2D" parent="MovableFurniture/balcao2/InteractionZone" parent_id_path=PackedInt32Array(736227707, 943657335) index="0" unique_id=1730719899]
+position = Vector2(0, -33)
+
+[node name="balcao3" parent="MovableFurniture" unique_id=1767036069 instance=ExtResource("16_q7ak6")]
+position = Vector2(829, 259)
+sprite_ui = ExtResource("19_ngews")
+
+[node name="Sprite2D" parent="MovableFurniture/balcao3" index="0" unique_id=919703063]
+texture = ExtResource("19_kpgjg")
+
+[node name="HurtBox" parent="MovableFurniture/balcao3" index="1" unique_id=443982344]
+position = Vector2(8.03125, -64.25)
+shape = SubResource("RectangleShape2D_ktecs")
+
+[node name="CollisionShape2D" parent="MovableFurniture/balcao3/InteractionZone" parent_id_path=PackedInt32Array(1767036069, 943657335) index="0" unique_id=1730719899]
+position = Vector2(0, -33)
+
+[node name="Payment" parent="MovableFurniture" unique_id=8223805 instance=ExtResource("16_q7ak6")]
 z_index = 1
 position = Vector2(107, 552)
 sprite_ui = ExtResource("17_8a102")
@@ -17009,7 +17037,7 @@ texture = ExtResource("17_8a102")
 position = Vector2(-5, 63.8125)
 shape = SubResource("RectangleShape2D_8a102")
 
-[node name="CollisionShape2D" parent="MovableFurniture/Payment/InteractionZone" parent_id_path=PackedInt32Array(736227707, 943657335) index="0" unique_id=1730719899]
+[node name="CollisionShape2D" parent="MovableFurniture/Payment/InteractionZone" parent_id_path=PackedInt32Array(8223805, 943657335) index="0" unique_id=1730719899]
 position = Vector2(-3, -23)
 
 [node name="doces" parent="MovableFurniture" unique_id=428769783 instance=ExtResource("16_q7ak6")]
@@ -17089,7 +17117,38 @@ position = Vector2(1920, 1093)
 
 [node name="CameraBottomRight" type="Marker2D" parent="Markers" unique_id=495702619]
 
+[node name="Station1" type="Marker2D" parent="Markers" unique_id=1910795914]
+position = Vector2(27, 188)
+
+[node name="Station2" type="Marker2D" parent="Markers" unique_id=691479070]
+position = Vector2(119, 186)
+
+[node name="Station3" type="Marker2D" parent="Markers" unique_id=463826651]
+position = Vector2(233, 179)
+
+[node name="Station4" type="Marker2D" parent="Markers" unique_id=272049277]
+position = Vector2(367, 187)
+
+[node name="Station5" type="Marker2D" parent="Markers" unique_id=246034585]
+position = Vector2(483, 193)
+
+[node name="Station6" type="Marker2D" parent="Markers" unique_id=718527571]
+position = Vector2(593, 182)
+
+[node name="Station7" type="Marker2D" parent="Markers" unique_id=2051811678]
+position = Vector2(702, 182)
+
+[node name="Station8" type="Marker2D" parent="Markers" unique_id=305084991]
+position = Vector2(801, 192)
+
+[node name="Station9" type="Marker2D" parent="Markers" unique_id=781596733]
+position = Vector2(907, 181)
+
+[node name="Station10" type="Marker2D" parent="Markers" unique_id=1835413768]
+position = Vector2(108, 502)
+
 [node name="CustomerPath" type="Node2D" parent="." unique_id=1870454699]
+visible = false
 position = Vector2(1289, 653)
 
 [node name="Sit" type="Path2D" parent="CustomerPath" unique_id=1206399852]
@@ -17116,5 +17175,7 @@ rotation = 0.2757497
 [connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]
 
 [editable path="MovableFurniture/balcao"]
+[editable path="MovableFurniture/balcao2"]
+[editable path="MovableFurniture/balcao3"]
 [editable path="MovableFurniture/Payment"]
 [editable path="MovableFurniture/doces"]

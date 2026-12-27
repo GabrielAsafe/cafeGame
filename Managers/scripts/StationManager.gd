@@ -23,6 +23,13 @@ func setup(canvas: CanvasLayer) -> void:
 		if node is BaseStation:
 			register_station(node)
 
+
+func register_room(room: Room) -> void:
+	for node in get_tree().get_nodes_in_group("stations"):
+		if node is BaseStation and room.is_ancestor_of(node):
+			register_station(node)
+
+			
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
 

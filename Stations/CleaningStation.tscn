@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://be2uprgnbbcbl"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_nhq4i"]
+[ext_resource type="Texture2D" uid="uid://dgslq7tl64w1x" path="res://images/cozy_cafe_assets/stations/wash/wash1.png" id="2_vad23"]
+[ext_resource type="Texture2D" uid="uid://c4ad7msqt5hru" path="res://images/cozy_cafe_assets/stations/wash/wash2.png" id="3_j2sia"]
+[ext_resource type="Texture2D" uid="uid://cwg7pt72hg5vc" path="res://images/cozy_cafe_assets/stations/wash/wash3.png" id="4_gfg68"]
+
+[node name="Station" unique_id=146720296 instance=ExtResource("1_nhq4i")]
+label_text = "Press E to clean"
+step = 9
+sprites = Array[Texture2D]([ExtResource("2_vad23"), ExtResource("3_j2sia"), ExtResource("4_gfg68")])

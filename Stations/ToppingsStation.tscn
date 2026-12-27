@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://biap830r1xv0p"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_k57sn"]
+[ext_resource type="Texture2D" uid="uid://0c2k6udg8w76" path="res://images/cozy_cafe_assets/stations/toppings/toppings1.png" id="2_80lbs"]
+[ext_resource type="Texture2D" uid="uid://c7irvsirdtore" path="res://images/cozy_cafe_assets/stations/toppings/toppings2.png" id="3_2330s"]
+[ext_resource type="Texture2D" uid="uid://tdlqfd7g44y2" path="res://images/cozy_cafe_assets/stations/toppings/toppings3.png" id="4_g2yfq"]
+[ext_resource type="PackedScene" uid="uid://b1yh1l8t10rjp" path="res://Minigames/Toppings.tscn" id="5_2330s"]
+
+[node name="Station" unique_id=146720296 instance=ExtResource("1_k57sn")]
+label_text = "Press E to add Toppings"
+step = 7
+sprites = Array[Texture2D]([ExtResource("2_80lbs"), ExtResource("3_2330s"), ExtResource("4_g2yfq")])
+minigame_scene = ExtResource("5_2330s")

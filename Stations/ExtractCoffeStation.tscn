@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://tl8gvdug3qvh"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_ebayc"]
+[ext_resource type="PackedScene" uid="uid://chhsvy1i4n4h4" path="res://Minigames/ExtractCofee.tscn" id="2_i7kam"]
+[ext_resource type="Texture2D" uid="uid://c4food50klfm2" path="res://images/cozy_cafe_assets/stations/brew/brew1.png" id="2_wfudj"]
+[ext_resource type="Texture2D" uid="uid://cok2sgcy0wlaq" path="res://images/cozy_cafe_assets/stations/brew/brew2.png" id="3_jvqoa"]
+[ext_resource type="Texture2D" uid="uid://dh0d1p3x1fa7a" path="res://images/cozy_cafe_assets/stations/brew/brew3.png" id="4_64att"]
+
+[node name="Station" unique_id=146720296 instance=ExtResource("1_ebayc")]
+label_text = "Press E to Extract"
+step = 4
+sprites = Array[Texture2D]([ExtResource("2_wfudj"), ExtResource("3_jvqoa"), ExtResource("4_64att")])
+minigame_scene = ExtResource("2_i7kam")

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://wkk6pxgws8qa"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_l8qbt"]
+[ext_resource type="Texture2D" uid="uid://dq0td2y7ymxya" path="res://images/cozy_cafe_assets/ingredients/ground_coffee.png" id="2_55vao"]
+[ext_resource type="PackedScene" uid="uid://by34bv0lkt3k3" path="res://Minigames/DoseBeans.tscn" id="2_appcy"]
+
+[node name="Station" unique_id=146720296 instance=ExtResource("1_l8qbt")]
+label_text = "Press E to Dose"
+step = 2
+sprites = Array[Texture2D]([ExtResource("2_55vao")])
+minigame_scene = ExtResource("2_appcy")

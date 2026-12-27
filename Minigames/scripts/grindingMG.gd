@@ -9,4 +9,4 @@ func _on_button_pressed() -> void:
 		finish()
 
 func _on_button_2_pressed() -> void:
-	queue_free()
+	cancel()
