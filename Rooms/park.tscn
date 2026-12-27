@@ -126,16 +126,6 @@ texture_region_size = Vector2i(266, 268)
 2:0/0/terrains_peering_bit/top_side = 0
 2:0/0/terrains_peering_bit/top_right_corner = 0
 3:1/0 = 0
-3:1/0/terrain_set = 1
-3:1/0/terrain = 0
-3:1/0/terrains_peering_bit/right_side = 0
-3:1/0/terrains_peering_bit/bottom_right_corner = 0
-3:1/0/terrains_peering_bit/bottom_side = 0
-3:1/0/terrains_peering_bit/bottom_left_corner = 0
-3:1/0/terrains_peering_bit/left_side = 0
-3:1/0/terrains_peering_bit/top_left_corner = 0
-3:1/0/terrains_peering_bit/top_side = 0
-3:1/0/terrains_peering_bit/top_right_corner = 0
 3:0/0 = 0
 3:0/0/terrain_set = 1
 3:0/0/terrain = 0
@@ -155,9 +145,6 @@ texture_region_size = Vector2i(266, 268)
 2:1/0/terrains_peering_bit/bottom_side = 0
 2:1/0/terrains_peering_bit/bottom_left_corner = 0
 2:1/0/terrains_peering_bit/left_side = 0
-2:1/0/terrains_peering_bit/top_left_corner = 0
-2:1/0/terrains_peering_bit/top_side = 0
-2:1/0/terrains_peering_bit/top_right_corner = 0
 1:1/0 = 0
 1:1/0/terrain_set = 1
 1:1/0/terrain = 0
@@ -206,150 +193,217 @@ sources/8 = SubResource("TileSetAtlasSource_u3ln0")
 sources/9 = SubResource("TileSetAtlasSource_71tdn")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ogrf3"]
-size = Vector2(474, 376)
+size = Vector2(237, 358)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_58eil"]
+a = Vector2(-8, 4872)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_mr3mk"]
+a = Vector2(11, 4815)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_wi8vc"]
+a = Vector2(3665, 9)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_27mac"]
+a = Vector2(3070, -23)
 
 [node name="Park" type="Node2D" unique_id=2137914956]
 script = ExtResource("1_58eil")
 metadata/_edit_horizontal_guides_ = [39514.0]
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1010929006]
-tile_map_data = PackedByteArray("AAAAAAEACAABAAEAAAABAAEACAABAAEAAAADAAEACAABAAEAAAAEAAEACAABAAEAAAAFAAEACAABAAEAAAAGAAEACAACAAEAAAAHAAEACAABAAEAAAAHAAIACAABAAEAAAAGAAIACAACAAEAAAAFAAIACAABAAEAAAAEAAIACAABAAEAAAADAAIACAABAAEAAAACAAIACAABAAEAAAABAAIACAABAAEAAAAAAAIACAABAAEAAAACAAEACAABAAEAAAAHAAAACAADAAEAAAAGAAAACAADAAEAAAAFAAAACAADAAEAAAAEAAAACAADAAEAAAADAAAACAADAAEAAAACAAAACAADAAEAAAAAAAAACAADAAEAAAABAAAACAADAAEAAAAGAAMACAADAAEAADAHAAMACAADAAEAADAFAAMACAADAAEAADAEAAMACAADAAEAADADAAMACAADAAEAADACAAMACAADAAEAADABAAMACAADAAEAADAAAAMACAADAAEAADAAAAQACAAAAAEAAAABAAQACAAAAAEAAAACAAQACAAAAAEAAAADAAQACAAAAAEAAAAEAAQACAAAAAEAAAAFAAQACAAAAAEAAAAGAAQACAAAAAEAAAAHAAQACAAAAAEAAAAHAP//CAAAAAEAAAAGAP//CAAAAAEAAAAFAP//CAAAAAEAAAAEAP//CAAAAAEAAAADAP//CAAAAAEAAAACAP//CAAAAAEAAAABAP//CAAAAAEAAAAAAP//CAAAAAEAAAAAAAUACAAAAAAAAAABAAUACAAAAAAAAAACAAUACAAAAAAAAAADAAUACAAAAAAAAAAEAAUACAAAAAAAAAAFAAUACAAAAAAAAAAGAAUACAAAAAAAAAAHAAUACAAAAAAAAAAHAAYACAAAAAAAAAAHAAcACAAAAAAAAAAGAAcACAAAAAAAAAAFAAcACAAAAAAAAAAEAAcACAAAAAAAAAADAAcACAAAAAAAAAACAAcACAAAAAAAAAABAAcACAAAAAAAAAAAAAcACAAAAAAAAAAAAAYACAAAAAAAAAABAAYACAAAAAAAAAACAAYACAAAAAAAAAADAAYACAAAAAAAAAAEAAYACAAAAAAAAAAFAAYACAAAAAAAAAAGAAYACAAAAAAAAAAAAAgACAAAAAAAAAABAAgACAAAAAAAAAACAAgACAAAAAAAAAADAAgACAAAAAAAAAAEAAgACAAAAAAAAAAFAAgACAAAAAAAAAAGAAgACAAAAAAAAAAHAAgACAAAAAAAAAAHAAkACAAAAAAAAAAGAAkACAAAAAAAAAAFAAkACAAAAAAAAAAEAAkACAAAAAAAAAADAAkACAAAAAAAAAACAAkACAAAAAAAAAABAAkACAAAAAAAAAABAAoACAAAAAAAAAAAAAoACAAAAAAAAAAAAAkACAAAAAAAAAACAAoACAAAAAAAAAADAAoACAAAAAAAAAAEAAoACAAAAAAAAAAFAAoACAAAAAAAAAAGAAoACAAAAAAAAAAHAAoACAAAAAAAAAA=")
+position = Vector2(0, 612)
+tile_map_data = PackedByteArray("AAAAAAEACAABAAEAAAABAAEACAABAAEAAAADAAEACAABAAEAAAAEAAEACAABAAEAAAAFAAEACAABAAEAAAAGAAEACAACAAEAAAAHAAEACAABAAEAAAAHAAIACAABAAEAAAAGAAIACAACAAEAAAAFAAIACAABAAEAAAAEAAIACAABAAEAAAADAAIACAABAAEAAAACAAIACAABAAEAAAABAAIACAABAAEAAAAAAAIACAABAAEAAAACAAEACAABAAEAAAAHAAAACAADAAEAAAAGAAAACAADAAEAAAAFAAAACAADAAEAAAAEAAAACAADAAEAAAADAAAACAADAAEAAAACAAAACAADAAEAAAAAAAAACAADAAEAAAABAAAACAADAAEAAAAGAAMACAADAAEAADAHAAMACAADAAEAADAFAAMACAADAAEAADAEAAMACAADAAEAADADAAMACAADAAEAADACAAMACAADAAEAADABAAMACAADAAEAADAAAAMACAADAAEAADAAAAQACAAAAAEAAAABAAQACAAAAAEAAAACAAQACAAAAAEAAAADAAQACAAAAAEAAAAEAAQACAAAAAEAAAAFAAQACAAAAAEAAAAGAAQACAAAAAEAAAAHAAQACAAAAAEAAAAAAAUACAAAAAAAAAABAAUACAAAAAAAAAACAAUACAAAAAAAAAADAAUACAAAAAAAAAAEAAUACAACAAAAAAAFAAUACAAAAAAAAAAGAAUACAAAAAAAAAAHAAUACAAAAAAAAAAHAAYACAAAAAAAAAAHAAcACAAAAAAAAAAGAAcACAAAAAAAAAAFAAcACAAAAAAAAAAEAAcACAACAAAAAAADAAcACAAAAAAAAAACAAcACAAAAAAAAAABAAcACAAAAAAAAAAAAAcACAAAAAAAAAAAAAYACAAAAAAAAAABAAYACAAAAAAAAAACAAYACAAAAAAAAAADAAYACAAAAAAAAAAEAAYACAACAAAAAAAFAAYACAAAAAAAAAAGAAYACAAAAAAAAAAAAAgACAACAAAAAAABAAgACAACAAAAAAACAAgACAACAAAAAAADAAgACAACAAAAAAAEAAgACAACAAAAAAAFAAgACAACAAAAAAAGAAgACAACAAAAAAAHAAgACAACAAAAAAAHAAkACAAAAAAAAAAGAAkACAAAAAAAAAAFAAkACAAAAAAAAAAEAAkACAAAAAAAAAADAAkACAACAAAAAAACAAkACAAAAAAAAAABAAkACAAAAAAAAAABAAoACAAAAAAAAAAAAAoACAAAAAAAAAAAAAkACAAAAAAAAAACAAoACAAAAAAAAAADAAoACAACAAAAAAAEAAoACAAAAAAAAAAFAAoACAAAAAAAAAAGAAoACAAAAAAAAAAHAAoACAAAAAAAAAAAAP3/CAAAAAEAAAAAAP7/CAAAAAEAAAAAAP//CAAAAAEAAAABAP//CAAAAAEAAAACAP//CAAAAAEAAAADAP//CAAAAAEAAAAEAP//CAAAAAEAAAAFAP//CAAAAAEAAAAGAP//CAAAAAEAAAAHAP//CAAAAAEAAAAHAP7/CAAAAAEAAAAGAP7/CAAAAAEAAAAFAP7/CAAAAAEAAAAEAP7/CAAAAAEAAAADAP7/CAAAAAEAAAACAP7/CAAAAAEAAAABAP7/CAAAAAEAAAABAP3/CAAAAAEAAAACAP3/CAAAAAEAAAADAP3/CAAAAAEAAAAEAP3/CAAAAAEAAAAFAP3/CAAAAAEAAAAGAP3/CAAAAAEAAAAHAP3/CAAAAAEAAAADAAsACAACAAAAAAA=")
 tile_set = SubResource("TileSet_u3ln0")
 
-[node name="Node" type="Node" parent="." unique_id=474894221]
+[node name="furniture" type="Node2D" parent="." unique_id=1335204112]
+position = Vector2(0, 612)
 
-[node name="BikeRack" type="Sprite2D" parent="Node" unique_id=1533737038]
-position = Vector2(188, 1182)
-texture = ExtResource("6_ogrf3")
+[node name="cafe" type="Node2D" parent="furniture" unique_id=789531541]
+position = Vector2(-1831, 190)
+metadata/_edit_lock_ = true
+
+[node name="CafeFacade" type="Sprite2D" parent="furniture/cafe" unique_id=1687400331]
+position = Vector2(3120, -557.00006)
+scale = Vector2(0.87209475, 0.9142441)
+texture = ExtResource("12_ogrf3")
 metadata/_edit_group_ = true
 
-[node name="Cypress" type="Sprite2D" parent="Node" unique_id=417287805]
+[node name="RoundWallSign" type="Sprite2D" parent="furniture/cafe" unique_id=1977911058]
+position = Vector2(2388, -526.00006)
+scale = Vector2(0.40330186, 0.38526553)
+texture = ExtResource("13_58eil")
+metadata/_edit_group_ = true
+
+[node name="OpenSign" type="Sprite2D" parent="furniture/cafe" unique_id=1984934105]
+position = Vector2(3570.25, -477)
+scale = Vector2(0.40697697, 0.3773585)
+texture = ExtResource("14_mr3mk")
+metadata/_edit_group_ = true
+
+[node name="ClosedSign" type="Sprite2D" parent="furniture/cafe" unique_id=965092671]
+position = Vector2(3568, -476.9375)
+scale = Vector2(0.41326517, 0.3770637)
+texture = ExtResource("15_wi8vc")
+metadata/_edit_group_ = true
+
+[node name="Area2D" type="Area2D" parent="furniture/cafe" unique_id=436966563]
+position = Vector2(3120, -370)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="furniture/cafe/Area2D" unique_id=528709402]
+shape = SubResource("RectangleShape2D_ogrf3")
+
+[node name="TrashBin2" type="Sprite2D" parent="furniture/cafe" unique_id=1457383587]
+position = Vector2(1895, -670)
+texture = ExtResource("11_itvmu")
+
+[node name="BikeRack2" type="Sprite2D" parent="furniture/cafe" unique_id=1672940368]
+position = Vector2(2029, -369)
+texture = ExtResource("6_ogrf3")
+
+[node name="natureza" type="Node2D" parent="furniture" unique_id=473718692]
+
+[node name="Cypress" type="Sprite2D" parent="furniture/natureza" unique_id=417287805]
 position = Vector2(449, 1172)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Flowerbed" type="Sprite2D" parent="Node" unique_id=1812546650]
-position = Vector2(1561, 1765)
-texture = ExtResource("8_mr3mk")
-metadata/_edit_group_ = true
-
-[node name="VintageLamp" type="Sprite2D" parent="Node" unique_id=201302358]
-position = Vector2(232, 822)
-texture = ExtResource("9_wi8vc")
-metadata/_edit_group_ = true
-
-[node name="Flowerbed2" type="Sprite2D" parent="Node" unique_id=1886365764]
-position = Vector2(415, 1766)
-texture = ExtResource("8_mr3mk")
-metadata/_edit_group_ = true
-
-[node name="WoodBench" type="Sprite2D" parent="Node" unique_id=2052727392]
-position = Vector2(399, 1929)
-texture = ExtResource("10_27mac")
-metadata/_edit_group_ = true
-
-[node name="WoodBench2" type="Sprite2D" parent="Node" unique_id=1345193327]
-position = Vector2(1566, 1887)
-texture = ExtResource("10_27mac")
-metadata/_edit_group_ = true
-
-[node name="TrashBin" type="Sprite2D" parent="Node" unique_id=1164811111]
-position = Vector2(816, 1151)
-texture = ExtResource("11_itvmu")
-metadata/_edit_group_ = true
-
-[node name="Hedge" type="Sprite2D" parent="Node" unique_id=749798998]
+[node name="Hedge" type="Sprite2D" parent="furniture/natureza" unique_id=749798998]
 position = Vector2(188, 2713)
 texture = ExtResource("12_jl0ib")
 metadata/_edit_group_ = true
 
-[node name="Cypress2" type="Sprite2D" parent="Node" unique_id=1239847394]
+[node name="Cypress2" type="Sprite2D" parent="furniture/natureza" unique_id=1239847394]
 position = Vector2(586, 1239)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress3" type="Sprite2D" parent="Node" unique_id=476347560]
+[node name="Cypress3" type="Sprite2D" parent="furniture/natureza" unique_id=476347560]
 position = Vector2(1621, 1211)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress5" type="Sprite2D" parent="Node" unique_id=1352990455]
+[node name="Cypress5" type="Sprite2D" parent="furniture/natureza" unique_id=1352990455]
 position = Vector2(1828, 1176)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress4" type="Sprite2D" parent="Node" unique_id=521668656]
+[node name="Cypress4" type="Sprite2D" parent="furniture/natureza" unique_id=521668656]
 position = Vector2(1737, 1242)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="WhiteLamp" type="Sprite2D" parent="Node" unique_id=1707273358]
-position = Vector2(686, 1819)
-texture = ExtResource("13_78a58")
-metadata/_edit_group_ = true
-
-[node name="WhiteLamp2" type="Sprite2D" parent="Node" unique_id=1467362487]
-position = Vector2(1338, 1832)
-texture = ExtResource("13_78a58")
-metadata/_edit_group_ = true
-
-[node name="Hedge2" type="Sprite2D" parent="Node" unique_id=866546332]
-position = Vector2(1531, 2705)
-texture = ExtResource("12_jl0ib")
-metadata/_edit_group_ = true
-
-[node name="Cypress6" type="Sprite2D" parent="Node" unique_id=926206024]
+[node name="Cypress6" type="Sprite2D" parent="furniture/natureza" unique_id=926206024]
 position = Vector2(145, 1744)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress8" type="Sprite2D" parent="Node" unique_id=147378521]
+[node name="Cypress8" type="Sprite2D" parent="furniture/natureza" unique_id=147378521]
 position = Vector2(1619, 1365)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress9" type="Sprite2D" parent="Node" unique_id=527410626]
+[node name="Cypress9" type="Sprite2D" parent="furniture/natureza" unique_id=527410626]
 position = Vector2(1937, 1359)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="Cypress10" type="Sprite2D" parent="Node" unique_id=1044025518]
+[node name="Cypress10" type="Sprite2D" parent="furniture/natureza" unique_id=1044025518]
 position = Vector2(1797, 1481)
 texture = ExtResource("7_58eil")
 metadata/_edit_group_ = true
 
-[node name="CafeFacade" type="Sprite2D" parent="Node" unique_id=1687400331]
-position = Vector2(1024, -604)
-scale = Vector2(1.2690703, 1.3055556)
-texture = ExtResource("12_ogrf3")
+[node name="Hedge2" type="Sprite2D" parent="furniture/natureza" unique_id=866546332]
+position = Vector2(1531, 2705)
+texture = ExtResource("12_jl0ib")
 metadata/_edit_group_ = true
 
-[node name="RoundWallSign" type="Sprite2D" parent="Node" unique_id=1977911058]
-position = Vector2(-49, -572.00006)
-scale = Vector2(0.5377358, 0.5772947)
-texture = ExtResource("13_58eil")
+[node name="Flowerbed" type="Sprite2D" parent="furniture/natureza" unique_id=1812546650]
+position = Vector2(1561, 1765)
+texture = ExtResource("8_mr3mk")
 metadata/_edit_group_ = true
 
-[node name="OpenSign" type="Sprite2D" parent="Node" unique_id=1984934105]
-position = Vector2(1875, -570)
-scale = Vector2(0.48191214, 0.4976415)
-texture = ExtResource("14_mr3mk")
+[node name="Flowerbed2" type="Sprite2D" parent="furniture/natureza" unique_id=1886365764]
+position = Vector2(415, 1766)
+texture = ExtResource("8_mr3mk")
 metadata/_edit_group_ = true
 
-[node name="ClosedSign" type="Sprite2D" parent="Node" unique_id=965092671]
-position = Vector2(1877.0001, -570.6875)
-scale = Vector2(0.5089286, 0.49380895)
-texture = ExtResource("15_wi8vc")
+[node name="objetos" type="Node2D" parent="furniture" unique_id=762874575]
+
+[node name="BikeRack" type="Sprite2D" parent="furniture/objetos" unique_id=1533737038]
+position = Vector2(188, 1182)
+texture = ExtResource("6_ogrf3")
 metadata/_edit_group_ = true
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=742411239]
-position = Vector2(998, 167)
+[node name="VintageLamp" type="Sprite2D" parent="furniture/objetos" unique_id=201302358]
+position = Vector2(232, 822)
+texture = ExtResource("9_wi8vc")
+metadata/_edit_group_ = true
 
-[node name="Area2D" type="Area2D" parent="." unique_id=436966563]
-position = Vector2(998, -367)
+[node name="WoodBench" type="Sprite2D" parent="furniture/objetos" unique_id=2052727392]
+position = Vector2(399, 1929)
+texture = ExtResource("10_27mac")
+metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=528709402]
-position = Vector2(38, 116)
-shape = SubResource("RectangleShape2D_ogrf3")
+[node name="WoodBench2" type="Sprite2D" parent="furniture/objetos" unique_id=1345193327]
+position = Vector2(1566, 1887)
+texture = ExtResource("10_27mac")
+metadata/_edit_group_ = true
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="TrashBin" type="Sprite2D" parent="furniture/objetos" unique_id=1164811111]
+position = Vector2(816, 1151)
+texture = ExtResource("11_itvmu")
+metadata/_edit_group_ = true
+
+[node name="WhiteLamp" type="Sprite2D" parent="furniture/objetos" unique_id=1707273358]
+position = Vector2(686, 1819)
+texture = ExtResource("13_78a58")
+metadata/_edit_group_ = true
+
+[node name="WhiteLamp2" type="Sprite2D" parent="furniture/objetos" unique_id=1467362487]
+position = Vector2(1338, 1832)
+texture = ExtResource("13_78a58")
+metadata/_edit_group_ = true
+
+[node name="MapBorder" type="Node" parent="." unique_id=2062416573]
+
+[node name="leftWall" type="StaticBody2D" parent="MapBorder" unique_id=191177819]
+position = Vector2(0, -1343)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/leftWall" unique_id=1072321434]
+shape = SubResource("SegmentShape2D_58eil")
+metadata/_edit_lock_ = true
+
+[node name="rightWall" type="StaticBody2D" parent="MapBorder" unique_id=79315054]
+position = Vector2(2046, -1343)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/rightWall" unique_id=2027712429]
+shape = SubResource("SegmentShape2D_mr3mk")
+metadata/_edit_lock_ = true
+
+[node name="topWall3" type="StaticBody2D" parent="MapBorder" unique_id=1464617955]
+position = Vector2(-602, 405)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/topWall3" unique_id=590420370]
+position = Vector2(3, 31)
+shape = SubResource("SegmentShape2D_wi8vc")
+
+[node name="bottomWall" type="StaticBody2D" parent="MapBorder" unique_id=220153695]
+position = Vector2(-404, 3429)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/bottomWall" unique_id=86718724]
+shape = SubResource("SegmentShape2D_27mac")
+
+[node name="Markers" type="Node" parent="." unique_id=1389280310]
+
+[node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=742411239]
+position = Vector2(1036, 881)
+
+[node name="CameraTopLeft" type="Marker2D" parent="Markers" unique_id=349798516]
+visible = false
+
+[node name="CameraBottomRight" type="Marker2D" parent="Markers" unique_id=1771043973]
+position = Vector2(2046, 3429)
+
+[connection signal="body_entered" from="furniture/cafe/Area2D" to="." method="_on_area_2d_body_entered"]

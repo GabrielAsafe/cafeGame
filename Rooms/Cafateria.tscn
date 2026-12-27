@@ -16890,7 +16890,19 @@ size = Vector2(285.8831, 554.8307)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcar4"]
 size = Vector2(282, 131)
 
-[node name="C2" type="Node2D" unique_id=1745730780]
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_q6bmb"]
+a = Vector2(-5, 1106)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_eitme"]
+a = Vector2(9, 1280)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_q7ak6"]
+a = Vector2(2169, -4)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_8a102"]
+a = Vector2(2323, 9)
+
+[node name="Cafe" type="Node2D" unique_id=1745730780]
 script = ExtResource("1_fejjc")
 hiddenRoom = ExtResource("2_q6bmb")
 park = ExtResource("3_eitme")
@@ -16901,46 +16913,98 @@ tile_map_data = PackedByteArray("AAAAABEABgAEABEAAAAAABIABgAEABIAAAABABEABgAFABE
 tile_set = SubResource("TileSet_ewo7w")
 metadata/_edit_lock_ = true
 
-[node name="WallTv" type="Sprite2D" parent="." unique_id=1551321264]
+[node name="Furniture" type="Node" parent="." unique_id=1313922294]
+
+[node name="WallTv" type="Sprite2D" parent="Furniture" unique_id=1551321264]
 position = Vector2(780, 71)
 scale = Vector2(0.48254982, 0.67317706)
 texture = ExtResource("8_dcar4")
 
-[node name="SpeakerWhiteLeft" type="Sprite2D" parent="." unique_id=722942951]
+[node name="SpeakerWhiteLeft" type="Sprite2D" parent="Furniture" unique_id=722942951]
 position = Vector2(61.999996, 35)
 scale = Vector2(0.42687032, 0.4351852)
 texture = ExtResource("9_fejjc")
 
-[node name="SpeakerWhiteRight" type="Sprite2D" parent="." unique_id=80523588]
+[node name="SpeakerWhiteRight" type="Sprite2D" parent="Furniture" unique_id=80523588]
 position = Vector2(1580, 55)
 scale = Vector2(0.41333455, 0.43895355)
 texture = ExtResource("10_fo50x")
 
-[node name="OakFrame" type="Sprite2D" parent="." unique_id=1696747236]
+[node name="OakFrame" type="Sprite2D" parent="Furniture" unique_id=1696747236]
 position = Vector2(1763.7501, 146.25006)
 scale = Vector2(0.5145087, 0.5223216)
 texture = ExtResource("11_q6bmb")
 
-[node name="OakGlassLeaf" type="Sprite2D" parent="." unique_id=873652914]
+[node name="OakGlassLeaf" type="Sprite2D" parent="Furniture" unique_id=873652914]
 position = Vector2(1760.5, 145.50002)
 scale = Vector2(0.5736607, 0.5803572)
 texture = ExtResource("12_eitme")
 
-[node name="Door" type="Area2D" parent="OakGlassLeaf" unique_id=1607976226]
+[node name="Door" type="Area2D" parent="Furniture/OakGlassLeaf" unique_id=1607976226]
 
-[node name="colision" type="CollisionShape2D" parent="OakGlassLeaf/Door" unique_id=1454000488]
+[node name="colision" type="CollisionShape2D" parent="Furniture/OakGlassLeaf/Door" unique_id=1454000488]
 position = Vector2(-2.614502, 35.32306)
 shape = SubResource("RectangleShape2D_fejjc")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=537363]
+[node name="OutsideDoor" type="Area2D" parent="." unique_id=537363]
 position = Vector2(895, 1043)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2063392030]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OutsideDoor" unique_id=2063392030]
 position = Vector2(34, 55.5)
 shape = SubResource("RectangleShape2D_dcar4")
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1404474986]
+[node name="ColorRect" type="ColorRect" parent="OutsideDoor" unique_id=1530470567]
+custom_minimum_size = Vector2(50, 50)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -98.0
+offset_top = -42.0
+offset_right = 169.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 0.38431373)
+
+[node name="MapBorder" type="Node" parent="." unique_id=492602043]
+
+[node name="leftWall" type="StaticBody2D" parent="MapBorder" unique_id=1883434101]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/leftWall" unique_id=752491011]
+shape = SubResource("SegmentShape2D_q6bmb")
+
+[node name="rightWall" type="StaticBody2D" parent="MapBorder" unique_id=2135541]
+position = Vector2(1915, -69)
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/rightWall" unique_id=1511739361]
+shape = SubResource("SegmentShape2D_eitme")
+
+[node name="topWall3" type="StaticBody2D" parent="MapBorder" unique_id=1984411181]
+position = Vector2(-97, 106)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/topWall3" unique_id=251415821]
+position = Vector2(3, 31)
+shape = SubResource("SegmentShape2D_q7ak6")
+
+[node name="bottomWall" type="StaticBody2D" parent="MapBorder" unique_id=512717779]
+position = Vector2(-91, 1073)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapBorder/bottomWall" unique_id=1652286116]
+shape = SubResource("SegmentShape2D_8a102")
+
+[node name="Markers" type="Node" parent="." unique_id=1771822373]
+
+[node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=1404474986]
 position = Vector2(929, 651)
 
-[connection signal="body_entered" from="OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[node name="CameraTopLeft" type="Marker2D" parent="Markers" unique_id=323782116]
+position = Vector2(1920, 1093)
+
+[node name="CameraBottomRight" type="Marker2D" parent="Markers" unique_id=495702619]
+
+[connection signal="body_entered" from="Furniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
+[connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]

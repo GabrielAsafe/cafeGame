@@ -3,15 +3,13 @@ extends Node
 var transitioning: bool = false
 var world: Node2D
 var player: Node2D
+
 @export var initial_room: PackedScene
 
 func setup(container: Node2D, player_node: Node2D) -> void:
 	world = container
 	player = player_node
-
 	change_world(initial_room)
-
-
 
 func change_world(destination: PackedScene) -> void:
 	if transitioning or destination == null:
@@ -19,7 +17,6 @@ func change_world(destination: PackedScene) -> void:
 
 	transitioning = true
 	_load_room.call_deferred(destination)
-
 
 func _load_room(destination: PackedScene) -> void:
 	var scene = destination.instantiate()
@@ -35,13 +32,29 @@ func _load_room(destination: PackedScene) -> void:
 
 	world.add_child(scene)
 	register_room(scene)
-
-	var spawn = scene.get_node_or_null("SpawnPoint") as Marker2D
+	update_camera_limits(scene)
+	
+	var spawn = scene.get_node_or_null("Markers/SpawnPoint") as Marker2D
 
 	if spawn != null:
 		player.global_position = spawn.global_position
-
+	
 	transitioning = false
+
+func update_camera_limits(room: Node2D) -> void:
+	var camera: Camera2D = player.get_node("Camera2D")
+
+	var start = room.get_node("Markers/CameraTopLeft").global_position
+	var end = room.get_node("Markers/CameraBottomRight").global_position
+
+	var margin: int = 100
+
+	camera.limit_left = roundi(start.x) - margin
+	camera.limit_top = roundi(start.y) - margin
+	camera.limit_right = roundi(end.x) + margin
+	camera.limit_bottom = roundi(end.y) + margin
+
+	camera.reset_smoothing()
 
 func register_room(room: Room) -> void:
 	room.transition_requested.connect(change_world)
