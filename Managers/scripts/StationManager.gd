@@ -8,7 +8,7 @@ signal step_completed(order: Order, step: int)
 signal preparation_finished(order: Order)
 signal interaction_started
 
-
+@export var station_scenes: Array[PackedScene]
 
 #Variables
 var active_order: Order
@@ -23,12 +23,8 @@ func setup(canvas: CanvasLayer) -> void:
 	for node in get_tree().get_nodes_in_group("stations"):
 		if node is BaseStation:
 			register_station(node)
-			node.interacted.connect(_minigame_handdler.bind(node))
 
-func register_room(room: Room) -> void:
-	for node in get_tree().get_nodes_in_group("stations"):
-		if node is BaseStation and room.is_ancestor_of(node):
-			register_station(node)
+
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
 
@@ -36,6 +32,10 @@ func register_station(station: BaseStation) -> void:
 		station.step_completed.connect(complete_step)
 	if not station.minigame_opened.is_connected(_on_station_interaction):
 		station.minigame_opened.connect(_on_station_interaction)
+	var callback = _minigame_handdler.bind(station)
+
+	if not station.interacted.is_connected(callback):
+		station.interacted.connect(callback)
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:
@@ -85,4 +85,33 @@ func can_use_station(station: BaseStation) -> bool:
 	return active_order.element.steps[step_index] == station.step
 
 func _minigame_handdler(station:BaseStation):
+	if not can_use_station(station):
+		return
 	station._open_minigame()
+
+func register_room(room: Room) -> void:
+	if not room.has_node("Markers/Station1"):
+		return
+
+	var container = Node2D.new()
+	container.name = "Stations"
+
+	room.add_child(container)
+
+	for i in range(station_scenes.size()):
+		var marker = room.get_node_or_null(
+			"Markers/Station%d" % (i + 1)
+		) as Marker2D
+
+		if marker == null or station_scenes[i] == null:
+			continue
+
+		var instance = station_scenes[i].instantiate() as BaseStation
+
+		instance.scale = Vector2(0.5, 0.5)
+
+		container.add_child(instance)
+
+		instance.global_position = marker.global_position
+
+		register_station(instance)

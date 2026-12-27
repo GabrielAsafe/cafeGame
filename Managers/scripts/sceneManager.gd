@@ -64,6 +64,17 @@ func update_camera_limits(room: Node2D) -> void:
 func register_room(room: Room) -> void:
 	room.transition_requested.connect(change_world)
 
-func append_route_to_customer(c:Customer):
-	c.CustomerPath = scene.get_node("CustomerPath")
+func append_route_to_customer(c: Customer) -> void:
+	var buy = scene.get_node_or_null(
+        "CustomerPath/Buy"
+	) as Path2D
+
+	var leave = scene.get_node_or_null(
+        "CustomerPath/Leave"
+	) as Path2D
+
+	if buy == null or leave == null:
+		return
+
+	c.setup_paths(buy, leave)
 	

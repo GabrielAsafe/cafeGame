@@ -8,7 +8,7 @@ signal  customer_created(customer:Customer)
 const customer = preload("res://Entities/Customer.tscn")
 
 enum EntityType {PLAYER,CUSTOMER}
-enum EntityState {WANDERING, BUYING, LEAVING}
+
 
 @export_group("Players")
 @export var playerScene: PackedScene

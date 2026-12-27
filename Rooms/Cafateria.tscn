@@ -16933,7 +16933,7 @@ point_count = 4
 
 [sub_resource type="Curve2D" id="Curve2D_ngews"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1289, 48, 0, 0, 0, 0, -356, 312)
+"points": PackedVector2Array(0, 0, 0, 0, -349, 333, 0, 0, 0, 0, -1154, 128)
 }
 point_count = 2
 
@@ -17148,10 +17148,10 @@ position = Vector2(907, 181)
 position = Vector2(108, 502)
 
 [node name="CustomerPath" type="Node2D" parent="." unique_id=1870454699]
-visible = false
 position = Vector2(1289, 653)
 
 [node name="Sit" type="Path2D" parent="CustomerPath" unique_id=1206399852]
+visible = false
 curve = SubResource("Curve2D_ktecs")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Sit" unique_id=1996806186]
@@ -17159,6 +17159,7 @@ position = Vector2(-1233, 109)
 rotation = -0.047863197
 
 [node name="Leave" type="Path2D" parent="CustomerPath" unique_id=2103600944]
+visible = false
 curve = SubResource("Curve2D_kpgjg")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Leave" unique_id=1964375282]
@@ -17168,8 +17169,8 @@ position = Vector2(-1160, 134)
 curve = SubResource("Curve2D_ngews")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Buy" unique_id=1223477030]
-position = Vector2(-1289, 48)
-rotation = 0.2757497
+position = Vector2(-349, 333)
+rotation = -2.8922346
 
 [connection signal="body_entered" from="ImovableFurniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
 [connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]

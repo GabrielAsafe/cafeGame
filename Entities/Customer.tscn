@@ -8,8 +8,6 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s1yeu"]
 
-[sub_resource type="Curve2D" id="Curve2D_yow8i"]
-
 [node name="Customer" type="Area2D" unique_id=1342301198 groups=["customer"]]
 script = ExtResource("1_igw8x")
 
@@ -38,6 +36,3 @@ animation = &"walk_up"
 visible = false
 sprite_frames = ExtResource("5_amwa7")
 animation = &"walk_up"
-
-[node name="CustomerPath" type="Path2D" parent="." unique_id=1957369800]
-curve = SubResource("Curve2D_yow8i")

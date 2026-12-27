@@ -6,28 +6,42 @@ extends Control
 @onready var ui_steps =%ItemList
 
 var orders:Array[Order]
+var trackedOrders:Array[Order]
+
 
 
 func _ready() -> void:	
-	create_order_buttons()
-
-	if not ui_steps.is_empty():
-		show_order(orders[0])
+	
+	if not orders.is_empty():
+		show_order(trackedOrders[0])
 
 
 func create_order_buttons() -> void:
 	for order in orders:
+		if trackedOrders.has(order) :
+			continue
+			
 		var button = Button.new()
-		button.text = order.recipe_name
+		button.text = order.element.recipe_name
 		button.pressed.connect(show_order.bind(order))
 		ui_order.add_child(button)
+		trackedOrders.append(order)
 
 
 func show_order(order: Order) -> void:
-	for step in order.completed_steps:
+	ui_steps.clear()
+
+	for i in range(order.element.steps.size()):
+		var step = order.element.steps[i]
+		var step_name = Recipe.Step.find_key(step)
+		var completed = i < order.completed_steps.size()
+
+		var prefix = "✓ " if completed else "○ "
+
 		ui_steps.add_item(
-			str(step).capitalize()
+			prefix + str(step_name).capitalize()
 		)
-		
+
 func _setOrders(ord:Array[Order]):
-	orders=ord
+	orders= ord
+	create_order_buttons()

@@ -10,6 +10,5 @@ recipe_name = "Ice"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_xcmhg")
 ingredients = Array[String](["Ice Cream", "Cone"])
-steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
 price = 2
 level = 4

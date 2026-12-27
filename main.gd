@@ -58,10 +58,9 @@ func _ready() -> void:
 	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
 	station_manager.step_completed.connect(order_manager.complete_step)
 	station_manager.preparation_finished.connect(order_manager.finish_order)
-	entity_manager.customer_created.connect(order_manager.append_order_on_customer)
-	entity_manager.customer_created.connect(scene_manager.append_route_to_customer)
+	entity_manager.customer_created.connect(_on_customer_created)
 	scene_manager.room_changed.connect(station_manager.register_room)
-	_open_minigame
+	order_manager.order_created.connect(station_manager.start_preparation)
 	
 	
 	#passa a UI de menu e o node host
@@ -72,3 +71,11 @@ func _ready() -> void:
 	
 	entity_manager.start_spawning()
 	
+	
+func _on_customer_created(customer: Customer) -> void:
+	customer.arrived_at_counter.connect(
+		order_manager.append_order_on_customer,
+		CONNECT_ONE_SHOT
+	)
+
+	scene_manager.append_route_to_customer(customer)

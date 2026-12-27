@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bs4bwdv518tkh" path="res://images/cozy_cafe_assets/decor/surf_trophy.png" id="6_xvt1o"]
 [ext_resource type="Texture2D" uid="uid://cad76lqfgqy0i" path="res://images/cozy_cafe_assets/decor/world_map.png" id="7_5dc1r"]
 [ext_resource type="Texture2D" uid="uid://cd7gsd6ptyev" path="res://images/cozy_cafe_assets/furniture/counters/oak_cabinet.png" id="8_1mr1b"]
+[ext_resource type="Texture2D" uid="uid://0wbj7woei5v6" path="res://images/cozy_cafe_assets/books/silber.png" id="9_5dc1r"]
 [ext_resource type="Texture2D" uid="uid://dp61juurkfww1" path="res://images/cozy_cafe_assets/decor/photo_frame_blank.png" id="9_ju2o2"]
+[ext_resource type="Texture2D" uid="uid://crxys0jprubru" path="res://images/cozy_cafe_assets/books/the_love_hypothesis.png" id="10_1mr1b"]
 [ext_resource type="Texture2D" uid="uid://c56g20l6wmbrv" path="res://images/cozy_cafe_assets/furniture/shelfs/wall_single.png" id="10_nngh6"]
 [ext_resource type="Script" uid="uid://b8uns05r62qth" path="res://Rooms/scripts/Hidden.gd" id="11_jyups"]
 
@@ -3588,7 +3590,7 @@ scale = Vector2(0.31944436, 0.3445946)
 texture = ExtResource("5_jyups")
 
 [node name="SurfTrophy" type="Sprite2D" parent="furniture" unique_id=1092111287]
-position = Vector2(1393, 135)
+position = Vector2(1393, 141)
 scale = Vector2(0.48437563, 0.5254717)
 texture = ExtResource("6_xvt1o")
 
@@ -3596,6 +3598,16 @@ texture = ExtResource("6_xvt1o")
 position = Vector2(884.9999, 175.00002)
 scale = Vector2(1.5870646, 1.4051725)
 texture = ExtResource("7_5dc1r")
+
+[node name="Silber" type="Sprite2D" parent="furniture" unique_id=1033395746]
+position = Vector2(936, 317)
+scale = Vector2(0.34931508, 0.3853755)
+texture = ExtResource("9_5dc1r")
+
+[node name="TheLoveHypothesis" type="Sprite2D" parent="furniture" unique_id=1235259113]
+position = Vector2(1010, 320)
+scale = Vector2(0.34189564, 0.37202382)
+texture = ExtResource("10_1mr1b")
 
 [node name="OakCabinet" type="Sprite2D" parent="furniture" unique_id=608071608]
 position = Vector2(969, 448)

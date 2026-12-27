@@ -23,6 +23,7 @@ var level: int = 0
 var _minigame: BaseMiniGame
 
 
+
 # Node references
 @onready var hitbox: Area2D = $Hitbox
 @onready var sprite: Sprite2D = $Sprite
@@ -35,6 +36,7 @@ func _ready() -> void:
 	label.text = label_text
 	label.add_theme_font_size_override("font_size", 20)
 	label.hide()
+	_minigame.cancelled.connect(_cancel_minigame.bind(self))
 
 	_update_sprite()
 
@@ -59,6 +61,8 @@ func _update_sprite() -> void:
 	if not sprites.is_empty():
 		sprite.texture = sprites[level]
 
+func _cancel_minigame():
+	pass
 
 func _open_minigame() -> void:
 	if is_instance_valid(_minigame):
@@ -76,7 +80,7 @@ func _open_minigame() -> void:
 
 	ui_layer.add_child(_minigame)
 
-	_minigame.setTextureRect(sprite.texture)
+	
 	minigame_opened.emit()
 
 

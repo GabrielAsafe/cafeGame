@@ -3,14 +3,52 @@ extends Area2D
 signal left_cafe
 
 @onready var visuals: Node2D = $Visuals
+enum State {
+	BUYING,
+	WAITING,
+	LEAVING
+}
 
+var current_state: State = State.WAITING
+var follower: PathFollow2D
+var leave_path: Path2D
 var sprite: AnimatedSprite2D
 var order:Order
-@onready var CustomerPath = $CustomerPath
+
 
 func _ready() -> void:
 	randomize_sprite()
 
+func _physics_process(delta: float) -> void:
+	if current_state == State.WAITING:
+		return
+
+	if not is_instance_valid(follower):
+		return
+
+	follower.progress += speed * delta
+
+	global_position = follower.global_position
+
+	if follower.progress_ratio >= 1.0:
+		if current_state == State.BUYING:
+			current_state = State.WAITING
+			sprite.play("idle_down")
+			arrived_at_counter.emit(self)
+
+		elif current_state == State.LEAVING:
+			current_state = State.WAITING
+			left_cafe.emit()
+
+
+func leave_cafe() -> void:
+	follow_path(leave_path, State.LEAVING)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(follower):
+		follower.queue_free()
+		
 func randomize_sprite() -> void:
 	var sprites = visuals.get_children()
 
@@ -25,3 +63,29 @@ func randomize_sprite() -> void:
 
 func _setOrder(_ord:Order)-> void:
 	self.order = _ord
+
+signal arrived_at_counter(customer: Customer)
+
+@export var speed: float = 120.0
+
+
+
+func setup_paths(buy: Path2D, leave: Path2D) -> void:
+	leave_path = leave
+	follow_path(buy, State.BUYING)
+
+
+func follow_path(path: Path2D, state: State) -> void:
+	if is_instance_valid(follower):
+		follower.queue_free()
+
+	follower = PathFollow2D.new()
+	follower.loop = false
+	follower.rotates = false
+
+	path.add_child(follower)
+
+	follower.progress = 0.0
+	global_position = follower.global_position
+
+	current_state = state

@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://cmlgwn362cmdc"]
 
 [ext_resource type="Script" uid="uid://cv60j87l5uixu" path="res://Managers/scripts/StationManager.gd" id="1_ctbce"]
+[ext_resource type="PackedScene" uid="uid://be2uprgnbbcbl" path="res://Stations/CleaningStation.tscn" id="2_d6rhu"]
+[ext_resource type="PackedScene" uid="uid://wkk6pxgws8qa" path="res://Stations/DoseStation.tscn" id="3_on84r"]
+[ext_resource type="PackedScene" uid="uid://tl8gvdug3qvh" path="res://Stations/ExtractCoffeStation.tscn" id="4_y10id"]
+[ext_resource type="PackedScene" uid="uid://d1vvcs0oo8xch" path="res://Stations/GrindStation.tscn" id="5_fyai1"]
+[ext_resource type="PackedScene" uid="uid://csy70jb8jg1l4" path="res://Stations/IngredientStation.tscn" id="6_lr7xu"]
+[ext_resource type="PackedScene" uid="uid://d2ogwov57desd" path="res://Stations/PaymentStation.tscn" id="7_jhh2u"]
+[ext_resource type="PackedScene" uid="uid://cpium7imhkisp" path="res://Stations/SelectBeansStation.tscn" id="8_g8mpd"]
+[ext_resource type="PackedScene" uid="uid://kcvae4nw8ecm" path="res://Stations/SteamStation.tscn" id="9_fex1f"]
+[ext_resource type="PackedScene" uid="uid://03m8gpiw7qwh" path="res://Stations/TampBeansStation.tscn" id="10_mnd8k"]
+[ext_resource type="PackedScene" uid="uid://biap830r1xv0p" path="res://Stations/ToppingsStation.tscn" id="11_txn2h"]
 
 [node name="StationManager" type="Node" unique_id=132906991]
 script = ExtResource("1_ctbce")
+station_scenes = Array[PackedScene]([ExtResource("8_g8mpd"), ExtResource("5_fyai1"), ExtResource("3_on84r"), ExtResource("10_mnd8k"), ExtResource("4_y10id"), ExtResource("9_fex1f"), ExtResource("6_lr7xu"), ExtResource("11_txn2h"), ExtResource("2_d6rhu"), ExtResource("7_jhh2u")])

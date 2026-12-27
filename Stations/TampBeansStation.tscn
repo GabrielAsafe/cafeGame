@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d20b48v2b702v" path="res://Minigames/TampBeans.tscn" id="5_ly5pn"]
 
 [node name="Station" unique_id=146720296 instance=ExtResource("1_6i1lb")]
-label_text = "Press E to Dose"
+label_text = "Press E to Tamp"
 step = 3
 sprites = Array[Texture2D]([ExtResource("2_1mytt"), ExtResource("3_lyj62"), ExtResource("4_k0yya")])
 minigame_scene = ExtResource("5_ly5pn")

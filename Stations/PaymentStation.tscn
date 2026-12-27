@@ -7,5 +7,5 @@
 
 [node name="Station" unique_id=146720296 instance=ExtResource("1_0whr4")]
 label_text = "Press E to pay"
-step = 10
+step = 8
 sprites = Array[Texture2D]([ExtResource("2_3utii"), ExtResource("3_1nwth"), ExtResource("4_jkq3m")])

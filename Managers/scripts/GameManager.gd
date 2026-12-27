@@ -41,9 +41,9 @@ func setup(ui_layer: CanvasLayer) -> void:
 	
 	
 func _unhandled_input(event: InputEvent) -> void:
-	#if event.is_action_pressed("order"):	
-		#print("order")
-	#
+	if event.is_action_pressed("order"):	
+		order_ui.visible = not order_ui.visible
+	
 	#if event.is_action_pressed("inventary"):
 		#print("inventary")
 	#if event.is_action_pressed("client"):
