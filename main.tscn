@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://svoegm1wgqvj" path="res://Managers/OrderManager.tscn" id="6_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cmlgwn362cmdc" path="res://Managers/StationManager.tscn" id="7_w48qg"]
 [ext_resource type="PackedScene" uid="uid://cdb06b61vccx2" path="res://Managers/SceneManager.tscn" id="8_vivmo"]
+[ext_resource type="PackedScene" uid="uid://b33sq7rmxc1i" path="res://UI/Radio.tscn" id="9_kek77"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_5vw27")
@@ -18,6 +19,8 @@ _managers = Array[PackedScene]([ExtResource("2_kek77"), ExtResource("3_4c57u"), 
 [node name="Furniture" type="Node2D" parent="." unique_id=218437671]
 
 [node name="Stations" type="Node" parent="." unique_id=922577183]
+
+[node name="Radio" parent="Stations" unique_id=66513749 instance=ExtResource("9_kek77")]
 
 [node name="Entities" type="Node" parent="." unique_id=236875914]
 
