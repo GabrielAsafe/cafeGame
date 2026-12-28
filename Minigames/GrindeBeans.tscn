@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://bnljea71rotpi"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_v8sop"]
+[ext_resource type="Script" uid="uid://gkm8qw17043c" path="res://Minigames/scripts/GrindBeans.gd" id="2_asbec"]
 
-[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_v8sop")]
-script = null
+[node name="GrindBeansMG" unique_id=1832348019 instance=ExtResource("1_v8sop")]
+script = ExtResource("2_asbec")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Grinding"
 
 [node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
-unique_name_in_owner = true
 size_flags_horizontal = 8
 size_flags_vertical = 10
 

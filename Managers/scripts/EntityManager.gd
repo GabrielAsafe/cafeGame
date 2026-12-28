@@ -22,7 +22,7 @@ var customers:Array[Customer]
 var player: Player
 var entity_container: Node
 var spawn_position: Vector2
-
+var current_room: Room
 
 
 
@@ -74,3 +74,27 @@ func _on_timer_timeout() -> void:
 		spawn_position,
 		EntityType.CUSTOMER
 	)
+
+
+
+
+func setup_room(room: Room) -> void:
+	stop_spawning()
+
+	current_room = room
+
+	if room.customer_mode == Room.CustomerMode.NONE:
+		return
+
+	entity_container = room.get_node_or_null("Customers")
+
+	if entity_container != null:
+		start_spawning()
+
+func clear_customers() -> void:
+	stop_spawning()
+
+	for customer in customers.duplicate():
+		remove_customer(customer)
+
+	entity_container = null

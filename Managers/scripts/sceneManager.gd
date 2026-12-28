@@ -2,6 +2,7 @@ class_name SceneManager
 extends Node
 
 signal room_changed(room: Room)
+signal room_changing
 
 var transitioning: bool = false
 var world: Node2D
@@ -65,6 +66,20 @@ func register_room(room: Room) -> void:
 	room.transition_requested.connect(change_world)
 
 func append_route_to_customer(c: Customer) -> void:
+	if not is_instance_valid(scene):
+		return
+
+	var rest_path = scene.get_node_or_null(
+        "CustomerPath/Rest"
+	) as Path2D
+
+	if rest_path != null:
+		c.follow_path(
+			rest_path,
+			Customer.State.WANDERING
+		)
+		return
+
 	var buy = scene.get_node_or_null(
         "CustomerPath/Buy"
 	) as Path2D

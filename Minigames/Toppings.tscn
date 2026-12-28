@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://b1yh1l8t10rjp"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_n5v5o"]
+[ext_resource type="Script" uid="uid://bidq8dwxa6uh6" path="res://Minigames/scripts/Topping.gd" id="2_n5v5o"]
 
-[node name="Control" unique_id=1832348019 instance=ExtResource("1_n5v5o")]
-script = null
+[node name="ToppingMG" unique_id=1832348019 instance=ExtResource("1_n5v5o")]
+script = ExtResource("2_n5v5o")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Toppings"

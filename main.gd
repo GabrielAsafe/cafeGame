@@ -59,9 +59,10 @@ func _ready() -> void:
 	station_manager.step_completed.connect(order_manager.complete_step)
 	station_manager.preparation_finished.connect(order_manager.finish_order)
 	entity_manager.customer_created.connect(_on_customer_created)
+	scene_manager.room_changed.connect(entity_manager.setup_room)
 	scene_manager.room_changed.connect(station_manager.register_room)
 	order_manager.order_created.connect(station_manager.start_preparation)
-	
+	scene_manager.room_changing.connect(entity_manager.clear_customers)
 	
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)

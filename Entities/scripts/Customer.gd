@@ -6,7 +6,8 @@ signal left_cafe
 enum State {
 	BUYING,
 	WAITING,
-	LEAVING
+	LEAVING,
+	WANDERING
 }
 
 var current_state: State = State.WAITING
@@ -36,7 +37,7 @@ func _physics_process(delta: float) -> void:
 			sprite.play("idle_down")
 			arrived_at_counter.emit(self)
 
-		elif current_state == State.LEAVING:
+		elif current_state in [State.LEAVING, State.WANDERING]:
 			current_state = State.WAITING
 			left_cafe.emit()
 

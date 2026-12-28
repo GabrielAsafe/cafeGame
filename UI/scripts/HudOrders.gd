@@ -42,6 +42,6 @@ func show_order(order: Order) -> void:
 			prefix + str(step_name).capitalize()
 		)
 
-func _setOrders(ord:Array[Order]):
-	orders= ord
+func _setOrders(_ord:Array[Order]):
+	orders= _ord
 	create_order_buttons()

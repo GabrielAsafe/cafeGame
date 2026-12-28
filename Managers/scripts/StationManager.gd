@@ -7,6 +7,10 @@ signal step_changed(step: int)
 signal step_completed(order: Order, step: int)
 signal preparation_finished(order: Order)
 signal interaction_started
+signal interaction_finished
+
+var minigame_active: bool = false
+
 
 @export var station_scenes: Array[PackedScene]
 
@@ -38,7 +42,7 @@ func register_station(station: BaseStation) -> void:
 		station.interacted.connect(callback)
 	
 	if not station.minigame_closed.is_connected(reset_minigame):
-		station.minigame_closed.connect(reset_minigame.bind(station))
+		station.minigame_closed.connect(reset_minigame)
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:
@@ -78,23 +82,28 @@ func complete_step(step: int):
 	else:
 		step_changed.emit(steps[step_index])
 
-func _on_station_interaction() -> void:
-	interaction_started.emit()
-
 func can_use_station(station: BaseStation) -> bool:
 	if active_order == null:
 		return false
 
 	return active_order.element.steps[step_index] == station.step
 
-func _minigame_handdler(station:BaseStation):
+func _minigame_handdler(station: BaseStation) -> void:
+	if minigame_active:
+		return
+
 	if not can_use_station(station):
 		return
-	station._open_minigame()
-	
 
-func reset_minigame(station:BaseStation):
-	station.can_interact = true
+	station._open_minigame()
+
+func _on_station_interaction() -> void:
+	minigame_active = true
+	interaction_started.emit()
+
+func reset_minigame() -> void:
+	minigame_active = false
+	interaction_finished.emit()
 
 #quem faz place das stations
 func register_room(room: Room) -> void:

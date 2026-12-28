@@ -16942,6 +16942,7 @@ point_count = 2
 script = ExtResource("1_fejjc")
 hiddenRoom = ExtResource("2_q6bmb")
 park = ExtResource("3_eitme")
+customer_mode = 1
 metadata/_edit_horizontal_guides_ = [1226.0]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1172037693]

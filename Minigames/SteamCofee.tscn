@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://cifb3lsvt7bmp"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_isrtm"]
+[ext_resource type="Script" uid="uid://do5hwovwr6nbw" path="res://Minigames/scripts/SteamMG.gd" id="2_k6lur"]
 [ext_resource type="Texture2D" uid="uid://dva51rbl22bml" path="res://images/cozy_cafe_assets/utensils/milk_pitcher.png" id="2_lllej"]
 
-[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_isrtm")]
-script = null
+[node name="SteamMG" unique_id=1832348019 instance=ExtResource("1_isrtm")]
+script = ExtResource("2_k6lur")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Steam Milk"

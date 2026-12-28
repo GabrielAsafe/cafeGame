@@ -24,9 +24,6 @@ var can_interact: bool = false
 var level: int = 0
 var _minigame: BaseMiniGame
 
-
-
-
 # Node references
 @onready var hitbox: Area2D = $Hitbox
 @onready var sprite: Sprite2D = $Sprite
@@ -97,7 +94,7 @@ func _on_hitbox_body_exited(body: Node2D) -> void:
 		label.hide()
 
 func _on_minigame_completed() -> void:
-	_minigame.queue_free()
+	_close_minigame()
 	step_completed.emit(step)
 
 func _close_minigame() -> void:

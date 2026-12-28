@@ -227,6 +227,7 @@ point_count = 5
 
 [node name="Park" type="Node2D" unique_id=2137914956]
 script = ExtResource("1_58eil")
+customer_mode = 2
 metadata/_edit_horizontal_guides_ = [39514.0]
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1010929006]

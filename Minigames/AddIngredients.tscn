@@ -7,7 +7,6 @@
 [ext_resource type="Resource" uid="uid://bq3svg8uso05j" path="res://Recipes/Ingredients/Cinnamon.tres" id="5_nhoeo"]
 [ext_resource type="Resource" uid="uid://d1vjna2sjopyo" path="res://Recipes/Ingredients/Cocoa.tres" id="6_er0by"]
 [ext_resource type="Resource" uid="uid://nnrs8svde6k4" path="res://Recipes/Ingredients/CoffeBean.tres" id="7_g30yi"]
-[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="8_isliu"]
 [ext_resource type="Resource" uid="uid://tviyeh5ylssa" path="res://Recipes/Ingredients/Ice.tres" id="9_gtrna"]
 [ext_resource type="Resource" uid="uid://bvmkhlpse6hqt" path="res://Recipes/Ingredients/IceCream.tres" id="10_amceq"]
 [ext_resource type="Resource" uid="uid://c8ejbp3yf85rp" path="res://Recipes/Ingredients/Lime.tres" id="11_cjc5k"]
@@ -19,26 +18,17 @@
 [ext_resource type="Resource" uid="uid://c24xackij7ta" path="res://Recipes/Ingredients/Water.tres" id="17_4hibj"]
 [ext_resource type="Resource" uid="uid://d3gd6ly5ko34y" path="res://Recipes/Ingredients/WippCream.tres" id="18_g5kp1"]
 
-[sub_resource type="Resource" id="Resource_iaexj"]
-script = ExtResource("8_isliu")
-ingredient_name = "Lime"
-
-[node name="AddIngredient" unique_id=1832348019 instance=ExtResource("1_0kiqm")]
+[node name="AddIngredientMG" unique_id=1832348019 instance=ExtResource("1_0kiqm")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 script = ExtResource("2_cacno")
-ingredientList = Array[Resource]([ExtResource("3_isliu"), ExtResource("4_iaexj"), ExtResource("5_nhoeo"), ExtResource("6_er0by"), ExtResource("7_g30yi"), SubResource("Resource_iaexj"), ExtResource("9_gtrna"), ExtResource("10_amceq"), ExtResource("11_cjc5k"), ExtResource("12_16rm8"), ExtResource("13_qh2bi"), ExtResource("14_8lun8"), ExtResource("15_4is3y"), ExtResource("16_406h8"), ExtResource("17_4hibj"), ExtResource("18_g5kp1")])
+ingredientList = Array[Resource]([ExtResource("3_isliu"), ExtResource("4_iaexj"), ExtResource("5_nhoeo"), ExtResource("6_er0by"), ExtResource("7_g30yi"), ExtResource("9_gtrna"), ExtResource("10_amceq"), ExtResource("11_cjc5k"), ExtResource("12_16rm8"), ExtResource("13_qh2bi"), ExtResource("14_8lun8"), ExtResource("15_4is3y"), ExtResource("16_406h8"), ExtResource("17_4hibj"), ExtResource("18_g5kp1")])
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
-unique_name_in_owner = true
 text = "Add Ingredients"
 
 [node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
-unique_name_in_owner = true
 expand_mode = 2
-
-[node name="content" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="2" unique_id=349226856]
-unique_name_in_owner = true

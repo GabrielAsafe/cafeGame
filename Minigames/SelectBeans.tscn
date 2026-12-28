@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://bi5ej3bu54gv"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_g34uj"]
-[ext_resource type="Texture2D" uid="uid://cqejndfcas05g" path="res://images/cozy_cafe_assets/ingredients/coffee_beans.png" id="2_bdt3v"]
+[ext_resource type="Script" uid="uid://dg2qr4ct6ukdt" path="res://Minigames/scripts/SelectBeansMG.gd" id="2_7imiq"]
+[ext_resource type="Texture2D" uid="uid://capu8n3ai2mfb" path="res://images/cozy_cafe_assets/ingredients/beans_arabica.png" id="2_bdt3v"]
 
 [node name="SelectBeans" unique_id=1832348019 instance=ExtResource("1_g34uj")]
-script = null
+script = ExtResource("2_7imiq")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Select Beans"

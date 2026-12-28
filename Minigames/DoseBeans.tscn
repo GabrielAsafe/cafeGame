@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_21ilu"]
 [ext_resource type="Texture2D" uid="uid://d2piyqtw81qml" path="res://images/cozy_cafe_assets/utensils/portafilter.png" id="2_mcm1h"]
+[ext_resource type="Script" uid="uid://dyds8iq3q07b2" path="res://Minigames/scripts/DoseBeanMG.gd" id="2_xfgr0"]
 
-[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_21ilu")]
-script = null
+[node name="DoseMG" unique_id=1832348019 instance=ExtResource("1_21ilu")]
+script = ExtResource("2_xfgr0")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Lets dose it, yeahhhh"

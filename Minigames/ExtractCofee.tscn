@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://chhsvy1i4n4h4"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_4rls7"]
+[ext_resource type="Script" uid="uid://b7yan4voi2tgr" path="res://Minigames/scripts/ExtractCoffeMG.gd" id="2_4rls7"]
 
-[node name="BaseMiniGame" unique_id=1832348019 instance=ExtResource("1_4rls7")]
-script = null
+[node name="ExtractCoffe" unique_id=1832348019 instance=ExtResource("1_4rls7")]
+script = ExtResource("2_4rls7")
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Extract"
