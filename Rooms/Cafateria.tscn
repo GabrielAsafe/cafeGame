@@ -16,9 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://bfm3dptlpaj6" path="res://images/cozy_cafe_assets/doors/oak_frame.png" id="11_q6bmb"]
 [ext_resource type="Texture2D" uid="uid://cpap0s2oxhjro" path="res://images/cozy_cafe_assets/doors/oak_glass_leaf.png" id="12_eitme"]
 [ext_resource type="PackedScene" uid="uid://8dyxwvohv181" path="res://Entities/Furniture.tscn" id="16_q7ak6"]
-[ext_resource type="Texture2D" uid="uid://po1s7fqa4mbf" path="res://images/cozy_cafe_assets/furniture/counters/counter_cabinet.png" id="17_8a102"]
 [ext_resource type="Texture2D" uid="uid://cprxjfnvwe1wf" path="res://images/cozy_cafe_assets/furniture/counters/counter_drawers.png" id="19_kpgjg"]
 [ext_resource type="Texture2D" uid="uid://c0ain23lolkn" path="res://images/cozy_cafe_assets/furniture/counters/counter_wood_rectangular.png" id="19_ngews"]
+[ext_resource type="Texture2D" uid="uid://ces330wjl7fke" path="res://images/cozy_cafe_assets/furniture/counters/counter_drawers_back.png" id="20_ktecs"]
 [ext_resource type="Texture2D" uid="uid://cy3mhhtmfp16t" path="res://images/cozy_cafe_assets/furniture/counters/glass_display_counter.png" id="20_ngews"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_caoj5"]
@@ -17034,11 +17034,11 @@ position = Vector2(0, -33)
 
 [node name="Payment" parent="MovableFurniture" unique_id=8223805 instance=ExtResource("16_q7ak6")]
 z_index = 1
-position = Vector2(107, 621)
-sprite_ui = ExtResource("17_8a102")
+position = Vector2(165, 621)
+sprite_ui = ExtResource("20_ktecs")
 
 [node name="Sprite2D" parent="MovableFurniture/Payment" index="0" unique_id=919703063]
-texture = ExtResource("17_8a102")
+texture = ExtResource("20_ktecs")
 
 [node name="HurtBox" parent="MovableFurniture/Payment" index="1" unique_id=443982344]
 position = Vector2(-5, 63.8125)
@@ -17049,7 +17049,7 @@ position = Vector2(-3, -23)
 
 [node name="doces" parent="MovableFurniture" unique_id=428769783 instance=ExtResource("16_q7ak6")]
 z_index = 1
-position = Vector2(453, 624)
+position = Vector2(594, 611)
 scale = Vector2(0.8, 0.8)
 sprite_ui = ExtResource("20_ngews")
 
@@ -17117,7 +17117,6 @@ shape = SubResource("SegmentShape2D_8a102")
 [node name="Markers" type="Node" parent="." unique_id=1771822373]
 
 [node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=1404474986]
-visible = false
 position = Vector2(929, 651)
 
 [node name="CameraTopLeft" type="Marker2D" parent="Markers" unique_id=323782116]
@@ -17127,43 +17126,36 @@ position = Vector2(-1, 0)
 position = Vector2(2925, 1674)
 
 [node name="Station1" type="Marker2D" parent="Markers" unique_id=1910795914]
-visible = false
-position = Vector2(93, 171)
+position = Vector2(70, 171)
+
+[node name="Station11" type="Marker2D" parent="Markers" unique_id=289216006]
+position = Vector2(181, 164)
 
 [node name="Station2" type="Marker2D" parent="Markers" unique_id=691479070]
-visible = false
-position = Vector2(219, 146)
+position = Vector2(275, 151)
 
 [node name="Station3" type="Marker2D" parent="Markers" unique_id=463826651]
-visible = false
-position = Vector2(342, 142)
+position = Vector2(379, 142)
 
 [node name="Station4" type="Marker2D" parent="Markers" unique_id=272049277]
-visible = false
 position = Vector2(511, 164)
 
 [node name="Station5" type="Marker2D" parent="Markers" unique_id=246034585]
-visible = false
 position = Vector2(637, 148)
 
 [node name="Station6" type="Marker2D" parent="Markers" unique_id=718527571]
-visible = false
 position = Vector2(762, 164)
 
 [node name="Station7" type="Marker2D" parent="Markers" unique_id=2051811678]
-visible = false
 position = Vector2(934, 164)
 
 [node name="Station8" type="Marker2D" parent="Markers" unique_id=305084991]
-visible = false
 position = Vector2(1075, 165)
 
 [node name="Station9" type="Marker2D" parent="Markers" unique_id=781596733]
-visible = false
 position = Vector2(1227, 144)
 
 [node name="Station10" type="Marker2D" parent="Markers" unique_id=1835413768]
-visible = false
 position = Vector2(108, 502)
 
 [node name="CustomerPath" type="Node2D" parent="." unique_id=1870454699]

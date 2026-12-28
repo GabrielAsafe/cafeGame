@@ -2,24 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_n5v5o"]
 [ext_resource type="Script" uid="uid://bidq8dwxa6uh6" path="res://Minigames/scripts/Topping.gd" id="2_n5v5o"]
+[ext_resource type="Resource" uid="uid://bqohynupgc76g" path="res://Recipes/Ingredients/ChocolateSyryp.tres" id="3_7yeqc"]
+[ext_resource type="Resource" uid="uid://bq3svg8uso05j" path="res://Recipes/Ingredients/Cinnamon.tres" id="4_6wg58"]
+[ext_resource type="Resource" uid="uid://d1vjna2sjopyo" path="res://Recipes/Ingredients/Cocoa.tres" id="5_uufn7"]
+[ext_resource type="Resource" uid="uid://d3gd6ly5ko34y" path="res://Recipes/Ingredients/WippCream.tres" id="6_e4xxd"]
 
 [node name="ToppingMG" unique_id=1832348019 instance=ExtResource("1_n5v5o")]
 script = ExtResource("2_n5v5o")
+listToppings = Array[Resource]([ExtResource("3_7yeqc"), ExtResource("4_6wg58"), ExtResource("5_uufn7"), ExtResource("6_e4xxd")])
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Toppings"
-
-[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=1031436917]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Chocolate"
-
-[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=977770758]
-layout_mode = 2
-size_flags_vertical = 3
-text = "the white cream"
-
-[node name="Button3" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=1213635314]
-layout_mode = 2
-size_flags_vertical = 3
-text = "something else"

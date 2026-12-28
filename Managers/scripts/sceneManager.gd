@@ -30,7 +30,7 @@ func _load_room(destination: PackedScene) -> void:
 		scene.free()
 		transitioning = false
 		return
-
+	room_changing.emit()
 	for child in world.get_children():
 		world.remove_child(child)
 		child.queue_free()

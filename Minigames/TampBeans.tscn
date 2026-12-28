@@ -13,12 +13,32 @@ text = "Tamp"
 [node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
 texture = ExtResource("2_rko7w")
 
-[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=931934833]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=42899731]
 layout_mode = 2
-size_flags_vertical = 3
-text = "Tamp"
+text = "Temperature"
 
-[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=52201711]
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=1186805705]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSlider" type="VSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=769834457]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+tick_count = 1
+ticks_on_borders = true
+
+[node name="On" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=349547127]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Cancel"
+text = "On"
+
+[node name="Cancel" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="4" unique_id=2036593116]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Exit"
+
+[node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="5" unique_id=1756902089]
+unique_name_in_owner = true

@@ -9,6 +9,7 @@
 
 [node name="ToppingStation" unique_id=146720296 instance=ExtResource("1_k57sn")]
 script = ExtResource("2_k8jfp")
+label_text = Array[String](["Press E to Add Topping", "Press U to upgrade"])
 step = 7
 sprites = Array[Texture2D]([ExtResource("3_g2yfq"), ExtResource("4_houif"), ExtResource("5_oj0ow")])
 minigame_scene = ExtResource("5_2330s")

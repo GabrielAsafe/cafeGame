@@ -20,7 +20,7 @@ var recipe_book: Control
 var furniture_book: Control
 var order_ui:Control
 var current_state: GameState = GameState.PLAYING
-
+var money: int = 0
 
 
 
@@ -37,9 +37,7 @@ func setup(ui_layer: CanvasLayer) -> void:
 	order_ui = ORDER_UI.instantiate()
 	ui_layer.add_child(order_ui)
 	order_ui.hide()
-	
-	
-	
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("order"):	
 		order_ui.visible = not order_ui.visible
@@ -65,3 +63,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("recipe"):
 		if is_instance_valid(recipe_book):
 			recipe_book.visible = not recipe_book.visible
+
+
+
+func add_money(amount: int) -> void:
+	money += amount

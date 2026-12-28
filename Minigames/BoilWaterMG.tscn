@@ -5,3 +5,37 @@
 
 [node name="BoilWaterMG" unique_id=1832348019 instance=ExtResource("1_u14h0")]
 script = ExtResource("2_f3e3c")
+
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=517267196]
+layout_mode = 2
+text = "Temperature"
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=2922162]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=1400476328]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+tick_count = 1
+ticks_on_borders = true
+
+[node name="On" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=2036467317]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "On"
+
+[node name="Cancel" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="4" unique_id=1444720119]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Exit"
+
+[node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="5" unique_id=1184923686]
+unique_name_in_owner = true
+
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/On" to="." method="_on_on_pressed"]
+[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Cancel" to="." method="_on_cancel_pressed"]
+[connection signal="timeout" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Timer" to="." method="_on_timer_timeout"]

@@ -22,6 +22,7 @@ text = "Exit"
 
 [node name="Timer" type="Timer" parent="." index="1" unique_id=75132466]
 wait_time = 10.0
+one_shot = true
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button2" to="." method="_on_button_2_pressed"]

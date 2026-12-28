@@ -63,20 +63,25 @@ func _ready() -> void:
 	scene_manager.room_changed.connect(station_manager.register_room)
 	order_manager.order_created.connect(station_manager.start_preparation)
 	scene_manager.room_changing.connect(entity_manager.clear_customers)
-	
+	order_manager.order_finished.connect(_on_order_finished)
+
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)
 	order_manager.setup(game_manager.recipe_book, game_manager.order_ui)
 	scene_manager.setup(rooms, entity_manager.player)
 	
 	
-	entity_manager.start_spawning()
-	
 	
 func _on_customer_created(customer: Customer) -> void:
-	customer.arrived_at_counter.connect(
-		order_manager.append_order_on_customer,
-		CONNECT_ONE_SHOT
-	)
+	customer.arrived_at_counter.connect(order_manager.append_order_on_customer,CONNECT_ONE_SHOT)
 
 	scene_manager.append_route_to_customer(customer)
+
+
+func _on_order_finished(order: Order) -> void:
+	game_manager.add_money(order.element.price)
+	entity_manager.send_customer_away(order.customer)
+	var next_order = order_manager.get_next_pending_order()
+
+	if next_order != null:
+		station_manager.start_preparation(next_order)

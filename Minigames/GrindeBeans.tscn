@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bnljea71rotpi"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_v8sop"]
-[ext_resource type="Script" uid="uid://gkm8qw17043c" path="res://Minigames/scripts/GrindBeans.gd" id="2_asbec"]
+[ext_resource type="Script" uid="uid://o6477cc8gqls" path="res://Minigames/scripts/grindingMG.gd" id="2_asbec"]
 
 [node name="GrindBeansMG" unique_id=1832348019 instance=ExtResource("1_v8sop")]
 script = ExtResource("2_asbec")
@@ -13,19 +13,32 @@ text = "Grinding"
 size_flags_horizontal = 8
 size_flags_vertical = 10
 
-[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=609273007]
+[node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=686062012]
+layout_mode = 2
+text = "Temperature"
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=1564890177]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="1" unique_id=1914245213]
+[node name="HSlider" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=1452385845]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 2
+tick_count = 1
+ticks_on_borders = true
+
+[node name="On" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=493354100]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Grind"
+text = "On"
 
-[node name="Button2" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="2" unique_id=1316923491]
+[node name="Cancel" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="4" unique_id=12055860]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Exit"
 
-[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button2" to="." method="_on_button_2_pressed"]
+[node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="5" unique_id=909473243]
+unique_name_in_owner = true

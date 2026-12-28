@@ -9,7 +9,6 @@ var finished: bool = false
 @onready var icon:TextureRect = %TextureRect
 @onready var content:VBoxContainer = %content
 
-
 func finish() -> void:
 	if finished:
 		return

@@ -8,5 +8,6 @@
 
 [node name="Station" unique_id=463675002 instance=ExtResource("1_yim2w")]
 label_text = Array[String](["Press E to BoilWater", "Press U to upgrade"])
+step = 11
 sprites = Array[Texture2D]([ExtResource("2_rcvdw"), ExtResource("3_gt50x"), ExtResource("4_tw0bx")])
 minigame_scene = ExtResource("5_gt50x")

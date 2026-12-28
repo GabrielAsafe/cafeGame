@@ -16,8 +16,8 @@ func _on_button_pressed() -> void:
 
 
 func _on_button_2_pressed() -> void:
-	finish()
-
+	cancel()
 
 func _on_timer_timeout() -> void:
 	progress.value = 100
+	finish()

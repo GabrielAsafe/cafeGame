@@ -8,7 +8,7 @@
 [resource]
 resource_name = "Espresso"
 script = ExtResource("2_ce1ft")
-recipe_name = "Espresso"
+recipe_name = "Affogato"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_xwjm2")
 ingredients = Array[Resource]([ExtResource("2_ilrk1"), ExtResource("3_pdj2m")])

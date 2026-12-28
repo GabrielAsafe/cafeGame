@@ -82,14 +82,17 @@ func setup_room(room: Room) -> void:
 	stop_spawning()
 
 	current_room = room
+	entity_container = null
 
 	if room.customer_mode == Room.CustomerMode.NONE:
 		return
 
-	entity_container = room.get_node_or_null("Customers")
+	entity_container = Node2D.new()
+	entity_container.name = "Customers"
 
-	if entity_container != null:
-		start_spawning()
+	room.add_child(entity_container)
+
+	start_spawning()
 
 func clear_customers() -> void:
 	stop_spawning()
@@ -98,3 +101,7 @@ func clear_customers() -> void:
 		remove_customer(customer)
 
 	entity_container = null
+	
+func send_customer_away(customer: Customer) -> void:
+	if is_instance_valid(customer):
+		customer.leave_cafe()
