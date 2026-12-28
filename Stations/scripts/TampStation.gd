@@ -1,0 +1,2 @@
+class_name TampStation
+extends BaseStation

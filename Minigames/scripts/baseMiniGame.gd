@@ -18,5 +18,5 @@ func cancel() -> void:
 	if finished:
 		return
 
-	finished = true
+	finished = false
 	cancelled.emit()

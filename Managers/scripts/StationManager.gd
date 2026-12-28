@@ -32,10 +32,10 @@ func register_station(station: BaseStation) -> void:
 		station.step_completed.connect(complete_step)
 	if not station.minigame_opened.is_connected(_on_station_interaction):
 		station.minigame_opened.connect(_on_station_interaction)
-	var callback = _minigame_handdler.bind(station)
-
-	if not station.interacted.is_connected(callback):
-		station.interacted.connect(callback)
+	if not station.interacted.is_connected(_minigame_handdler):
+		station.interacted.connect( _minigame_handdler.bind(station))
+	if not station.minigame_closed.is_connected(reset_minigame):
+		station.minigame_closed.connect(reset_minigame.bind(station))
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:
@@ -88,7 +88,12 @@ func _minigame_handdler(station:BaseStation):
 	if not can_use_station(station):
 		return
 	station._open_minigame()
+	
 
+func reset_minigame(station:BaseStation):
+	station.can_interact = true
+
+#quem faz place das stations
 func register_room(room: Room) -> void:
 	if not room.has_node("Markers/Station1"):
 		return
@@ -108,7 +113,7 @@ func register_room(room: Room) -> void:
 
 		var instance = station_scenes[i].instantiate() as BaseStation
 
-		instance.scale = Vector2(0.5, 0.5)
+		instance.scale = instance._station_scale
 
 		container.add_child(instance)
 

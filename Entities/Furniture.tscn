@@ -18,6 +18,7 @@ position = Vector2(11.5, -4.5)
 shape = SubResource("RectangleShape2D_0ilmd")
 
 [node name="InteractionZone" type="Area2D" parent="." unique_id=943657335 groups=["Furniture"]]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionZone" unique_id=1730719899]
 scale = Vector2(12, 12)

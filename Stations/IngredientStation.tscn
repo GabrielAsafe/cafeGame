@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://csy70jb8jg1l4"]
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_16771"]
-[ext_resource type="Texture2D" uid="uid://0c2k6udg8w76" path="res://images/cozy_cafe_assets/stations/toppings/toppings1.png" id="2_anw46"]
-[ext_resource type="PackedScene" uid="uid://ttojpcsy33r0" path="res://Minigames/AddIngredients.tscn" id="2_d120x"]
-[ext_resource type="Texture2D" uid="uid://c7irvsirdtore" path="res://images/cozy_cafe_assets/stations/toppings/toppings2.png" id="3_3xjta"]
-[ext_resource type="Texture2D" uid="uid://tdlqfd7g44y2" path="res://images/cozy_cafe_assets/stations/toppings/toppings3.png" id="4_o7ccj"]
+[ext_resource type="Script" uid="uid://bdc8stsjjf6v8" path="res://Stations/scripts/IngredientStation.gd" id="2_d120x"]
+[ext_resource type="Texture2D" uid="uid://0c2k6udg8w76" path="res://images/cozy_cafe_assets/stations/Toppings/toppings1.png" id="3_3xjta"]
+[ext_resource type="Texture2D" uid="uid://c7irvsirdtore" path="res://images/cozy_cafe_assets/stations/Toppings/toppings2.png" id="4_o7ccj"]
+[ext_resource type="Texture2D" uid="uid://tdlqfd7g44y2" path="res://images/cozy_cafe_assets/stations/Toppings/toppings3.png" id="5_046ba"]
+[ext_resource type="PackedScene" uid="uid://ttojpcsy33r0" path="res://Minigames/AddIngredients.tscn" id="6_1huhi"]
 
-[node name="Station" unique_id=146720296 instance=ExtResource("1_16771")]
-label_text = "Press E to Add Ingredient"
+[node name="IngredientStation" unique_id=146720296 instance=ExtResource("1_16771")]
+script = ExtResource("2_d120x")
+label_text = Array[String](["Press E to add ingredient", "Press U to upgrade"])
 step = 6
-sprites = Array[Texture2D]([ExtResource("2_anw46"), ExtResource("3_3xjta"), ExtResource("4_o7ccj")])
-minigame_scene = ExtResource("2_d120x")
+sprites = Array[Texture2D]([ExtResource("3_3xjta"), ExtResource("4_o7ccj"), ExtResource("5_046ba")])
+minigame_scene = ExtResource("6_1huhi")

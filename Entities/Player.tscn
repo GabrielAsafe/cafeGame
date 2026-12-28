@@ -4,13 +4,13 @@
 [ext_resource type="SpriteFrames" uid="uid://dhw0umwyvemn3" path="res://images/cozy_cafe_assets/player/player_frames.tres" id="2_1iada"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2ndj"]
-size = Vector2(56.000004, 108.66667)
+size = Vector2(37, 108.66667)
 
 [node name="Player" type="CharacterBody2D" unique_id=1951534280 groups=["player"]]
 script = ExtResource("1_3qydi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
-position = Vector2(-0.9999962, 4.999998)
+position = Vector2(-2.500001, 4.999998)
 scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_l2ndj")
 
