@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://d1vjna2sjopyo"]
+
+[ext_resource type="Texture2D" uid="uid://bfw8ogqbchm0j" path="res://images/cozy_cafe_assets/ingredients/cocoa (1).png" id="1_vpjpm"]
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_q6f36"]
+
+[resource]
+script = ExtResource("4_q6f36")
+ingredient_name = "Cocoa"
+image = ExtResource("1_vpjpm")

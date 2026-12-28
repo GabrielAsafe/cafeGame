@@ -9,6 +9,6 @@ script = ExtResource("2_4kkn7")
 recipe_name = "Pasta al Pesto"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_xqvup")
-ingredients = Array[String](["Pasta", "Pesto"])
+steps = Array[int]([10])
 price = 2
 level = 6

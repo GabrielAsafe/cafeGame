@@ -1,5 +1,7 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://phoipgelvxae"]
 
+[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="1_x64pi"]
+[ext_resource type="Resource" uid="uid://4satobu8hao4" path="res://Recipes/Ingredients/MilkFoam.tres" id="2_hfw6w"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_x64pi"]
 
 [resource]
@@ -7,7 +9,7 @@ resource_name = "Espresso"
 script = ExtResource("2_x64pi")
 recipe_name = "Macchiato"
 description = "	Espresso, espuma de leite"
-ingredients = Array[String](["Coffee"])
+ingredients = Array[Resource]([ExtResource("1_x64pi"), ExtResource("2_hfw6w")])
 steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
 price = 3
 level = 2

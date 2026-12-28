@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://d3gd6ly5ko34y"]
+
+[ext_resource type="Texture2D" uid="uid://cvuv8lcgf74wi" path="res://images/cozy_cafe_assets/ingredients/whipped_cream (1).png" id="1_t77k7"]
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="2_et6jg"]
+
+[resource]
+script = ExtResource("2_et6jg")
+ingredient_name = "WippCream"
+image = ExtResource("1_t77k7")

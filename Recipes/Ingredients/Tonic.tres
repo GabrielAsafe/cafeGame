@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://dvysav8dwusyy"]
+
+[ext_resource type="Texture2D" uid="uid://ehvu5bjqh7re" path="res://images/cozy_cafe_assets/ingredients/tonic_water (1).png" id="1_hioir"]
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_p34ij"]
+
+[resource]
+script = ExtResource("4_p34ij")
+ingredient_name = "Tonic Water"
+image = ExtResource("1_hioir")

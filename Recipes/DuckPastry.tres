@@ -8,5 +8,6 @@ resource_name = "Espresso"
 script = ExtResource("2_ac5yv")
 recipe_name = "Pastry"
 image = ExtResource("1_24snx")
+steps = Array[int]([10])
 price = 2
 level = 10

@@ -9,6 +9,6 @@ script = ExtResource("2_mbbnc")
 recipe_name = "Taco Bow"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_ljqih")
-ingredients = Array[String](["Tortilla", "Toppings"])
+steps = Array[int]([10])
 price = 2
 level = 6

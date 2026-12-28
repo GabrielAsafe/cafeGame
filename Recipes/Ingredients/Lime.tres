@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://c8ejbp3yf85rp"]
+
+[ext_resource type="Texture2D" uid="uid://dx01uq502i53s" path="res://images/cozy_cafe_assets/ingredients/lime (1).png" id="1_epvaf"]
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_43ru4"]
+
+[resource]
+script = ExtResource("4_43ru4")
+ingredient_name = "Lime"
+image = ExtResource("1_epvaf")

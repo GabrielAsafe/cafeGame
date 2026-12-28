@@ -48,7 +48,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if can_interact and event.is_action_pressed("upgrade"):
 		upgrade()
 
-
 # Public methods
 func upgrade() -> void:
 	if level >= sprites.size() - 1:
@@ -61,16 +60,13 @@ func upgrade() -> void:
 	level += 1
 	_update_sprite()
 
-
 # Private methods
 func _update_sprite() -> void:
 	if not sprites.is_empty():
 		sprite.texture = sprites[level]
 
 func _cancel_minigame():
-	minigame_closed.emit()
-	_minigame.queue_free()
-	
+	_close_minigame()
 
 func _open_minigame() -> void:
 	if is_instance_valid(_minigame):
@@ -89,20 +85,24 @@ func _open_minigame() -> void:
 	
 	minigame_opened.emit()
 
-
 # Signal callbacks
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		can_interact = true
 		label.show()
 
-
 func _on_hitbox_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		can_interact = false
 		label.hide()
 
-
 func _on_minigame_completed() -> void:
 	_minigame.queue_free()
 	step_completed.emit(step)
+
+func _close_minigame() -> void:
+	if is_instance_valid(_minigame):
+		_minigame.queue_free()
+		_minigame = null
+
+	minigame_closed.emit()

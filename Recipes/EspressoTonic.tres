@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://clo1ekt2novxp" path="res://images/cozy_cafe_assets/drinks/espresso_tonic.png" id="1_e27dv"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_24qoa"]
+[ext_resource type="Resource" uid="uid://tviyeh5ylssa" path="res://Recipes/Ingredients/Ice.tres" id="2_lbl57"]
+[ext_resource type="Resource" uid="uid://dvysav8dwusyy" path="res://Recipes/Ingredients/Tonic.tres" id="3_ke270"]
+[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="4_87slj"]
+[ext_resource type="Resource" uid="uid://c8ejbp3yf85rp" path="res://Recipes/Ingredients/Lime.tres" id="5_ahb1h"]
 
 [resource]
 resource_name = "Espresso"
@@ -9,7 +13,7 @@ script = ExtResource("2_24qoa")
 recipe_name = "Espresso Tonic"
 description = "Espresso, água tónica, gelo, lima"
 image = ExtResource("1_e27dv")
-ingredients = Array[String](["Coffee", "Tonic", "Ice", "Lime"])
+ingredients = Array[Resource]([ExtResource("2_lbl57"), ExtResource("3_ke270"), ExtResource("4_87slj"), ExtResource("5_ahb1h")])
 steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
 price = 2
 level = 5

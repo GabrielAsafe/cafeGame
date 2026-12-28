@@ -8,6 +8,6 @@ resource_name = "Espresso"
 script = ExtResource("2_gv78n")
 recipe_name = "Toasts"
 image = ExtResource("1_1oti4")
-ingredients = Array[String](["Bread", "Butter"])
+steps = Array[int]([10])
 price = 3
 level = 1

@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bl2ghnc47vay5"]
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_ql3ho"]
-[ext_resource type="Script" uid="uid://o6477cc8gqls" path="res://Minigames/scripts/grindingMG.gd" id="2_rhpi4"]
 
 [node name="PaymentMinigame" unique_id=1832348019 instance=ExtResource("1_ql3ho")]
-script = ExtResource("2_rhpi4")
+script = null
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Grinding"

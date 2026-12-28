@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://bq3svg8uso05j"]
+
+[ext_resource type="Texture2D" uid="uid://cnenudn8h2wjb" path="res://images/cozy_cafe_assets/ingredients/cinnamon.png" id="1_xbkvx"]
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_mga8p"]
+
+[resource]
+script = ExtResource("4_mga8p")
+ingredient_name = "Cinnamon"
+image = ExtResource("1_xbkvx")

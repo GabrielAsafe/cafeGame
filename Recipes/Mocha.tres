@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://d10t3haxbwfah"]
 
 [ext_resource type="Texture2D" uid="uid://dm5wp5yb7wnaq" path="res://images/cozy_cafe_assets/drinks/mocha.png" id="1_kcnin"]
+[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="2_uklsg"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_w7olf"]
+[ext_resource type="Resource" uid="uid://d1vjna2sjopyo" path="res://Recipes/Ingredients/Cocoa.tres" id="3_obg1q"]
+[ext_resource type="Resource" uid="uid://dlvqw1krm4g7c" path="res://Recipes/Ingredients/Milk.tres" id="4_1mupw"]
 
 [resource]
 resource_name = "Espresso"
@@ -9,7 +12,7 @@ script = ExtResource("2_w7olf")
 recipe_name = "Mocha"
 description = "	Espresso, leite, chocolate"
 image = ExtResource("1_kcnin")
-ingredients = Array[String](["Coffee"])
+ingredients = Array[Resource]([ExtResource("2_uklsg"), ExtResource("3_obg1q"), ExtResource("4_1mupw")])
 steps = Array[int]([0, 1, 2, 3, 4, 6, 7, 8, 9])
 price = 3
 level = 4

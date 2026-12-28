@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://2xb0t31pivlm" path="res://images/cozy_cafe_assets/drinks/espresso.png" id="1_84c5l"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_84c5l"]
+[ext_resource type="Resource" uid="uid://nnrs8svde6k4" path="res://Recipes/Ingredients/CoffeBean.tres" id="2_vkfub"]
+[ext_resource type="Resource" uid="uid://c24xackij7ta" path="res://Recipes/Ingredients/Water.tres" id="3_t3e6v"]
 
 [resource]
 resource_name = "Espresso"
@@ -9,7 +11,7 @@ script = ExtResource("2_84c5l")
 recipe_name = "Espresso"
 description = "Café, água"
 image = ExtResource("1_84c5l")
-ingredients = Array[String](["Coffee"])
+ingredients = Array[Resource]([ExtResource("2_vkfub"), ExtResource("3_t3e6v")])
 steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
 price = 2
 level = 1

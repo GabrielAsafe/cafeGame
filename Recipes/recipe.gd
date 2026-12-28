@@ -12,13 +12,13 @@ enum Step {
 	TOPPINGS,#7
 	SERVE,#8
 	CLEAN,#9
-	NONE
+	FETCH#10
 }
 
 @export var recipe_name: String
 @export_multiline var description: String
 @export var image: Texture2D
-@export var ingredients: Array[String]
+@export var ingredients: Array[Resource]
 @export var steps: Array[int]
 @export var price: int = 0
 @export var level:int = 0

@@ -14,7 +14,7 @@ signal interaction_started
 var active_order: Order
 var step_index: int = 0
 var ui_layer: CanvasLayer
-var station:BaseStation
+#var station:BaseStation
 
 
 func setup(canvas: CanvasLayer) -> void:
@@ -32,8 +32,11 @@ func register_station(station: BaseStation) -> void:
 		station.step_completed.connect(complete_step)
 	if not station.minigame_opened.is_connected(_on_station_interaction):
 		station.minigame_opened.connect(_on_station_interaction)
-	if not station.interacted.is_connected(_minigame_handdler):
-		station.interacted.connect( _minigame_handdler.bind(station))
+	
+	var callback = _minigame_handdler.bind(station)
+	if not station.interacted.is_connected(callback):
+		station.interacted.connect(callback)
+	
 	if not station.minigame_closed.is_connected(reset_minigame):
 		station.minigame_closed.connect(reset_minigame.bind(station))
 
