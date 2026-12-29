@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cfee3qqy5d4cw"]
+
+[ext_resource type="SpriteFrames" uid="uid://jwbicsy1dmqy" path="res://images/cozy_cafe_assets/characters/gardener/sprite_frames.tres" id="1_5w6ru"]
+
+[node name="Gardener" type="Node2D" unique_id=2068471893]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=990293411]
+sprite_frames = ExtResource("1_5w6ru")
+animation = &"idle_left"
+frame_progress = 0.25447935
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1337656697]

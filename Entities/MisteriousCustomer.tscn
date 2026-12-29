@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://5cvgiqwcb5c5"]
+
+[ext_resource type="SpriteFrames" uid="uid://xafypb8vxfx3" path="res://images/cozy_cafe_assets/characters/customer_05_casual/sprite_frames.tres" id="1_0u3wu"]
+[ext_resource type="SpriteFrames" uid="uid://dblnfd82mm04p" path="res://images/cozy_cafe_assets/characters/customer_05_hooded/sprite_frames.tres" id="1_byfww"]
+
+[node name="MisteriousCustomer" type="Node2D" unique_id=394419148]
+
+[node name="hooded" type="AnimatedSprite2D" parent="." unique_id=1729196742]
+sprite_frames = ExtResource("1_byfww")
+animation = &"walk_up"
+
+[node name="casual" type="AnimatedSprite2D" parent="." unique_id=96008680]
+visible = false
+sprite_frames = ExtResource("1_0u3wu")
+animation = &"walk_up"
