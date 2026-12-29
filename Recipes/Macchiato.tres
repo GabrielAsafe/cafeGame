@@ -10,6 +10,6 @@ script = ExtResource("2_x64pi")
 recipe_name = "Macchiato"
 description = "	Espresso, espuma de leite"
 ingredients = Array[Resource]([ExtResource("1_x64pi"), ExtResource("2_hfw6w")])
-steps = Array[int]([0, 1, 2, 3, 4, 8, 9])
+steps = Array[int]([0, 1, 2, 3, 4, 8])
 price = 3
 level = 2

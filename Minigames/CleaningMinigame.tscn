@@ -2,9 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_0dfjf"]
 [ext_resource type="Script" uid="uid://ds5jnl3nmrr1v" path="res://Minigames/scripts/CleningMG.gd" id="2_0kj4l"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/cleaning/animation.tres" id="3_6oiwy"]
 
 [node name="CleaningMG" unique_id=1832348019 instance=ExtResource("1_0dfjf")]
 script = ExtResource("2_0kj4l")
+
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+sprite_frames = ExtResource("3_6oiwy")
+frame_progress = 0.5482273
 
 [node name="ProgressBar" type="ProgressBar" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=82946899]
 unique_name_in_owner = true

@@ -42,7 +42,7 @@ func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> voi
 			player = playerScene.instantiate() as Player
 			player.position = _spawn_position
 			parent.add_child(player)
-			player_created.emit()
+			player_created.emit(player)
 		
 		EntityType.CUSTOMER:
 			var c = generateCustomer()

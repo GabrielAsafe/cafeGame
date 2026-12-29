@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_nhq4i"]
 [ext_resource type="Script" uid="uid://8xrk5h1oini0" path="res://Stations/scripts/CleanStation.gd" id="2_svie3"]
-[ext_resource type="Texture2D" uid="uid://dgslq7tl64w1x" path="res://images/cozy_cafe_assets/stations/clean/wash1.png" id="3_gfg68"]
-[ext_resource type="Texture2D" uid="uid://c4ad7msqt5hru" path="res://images/cozy_cafe_assets/stations/clean/wash2.png" id="4_6rd20"]
-[ext_resource type="Texture2D" uid="uid://cwg7pt72hg5vc" path="res://images/cozy_cafe_assets/stations/clean/wash3.png" id="5_qa66q"]
+[ext_resource type="Texture2D" uid="uid://dgslq7tl64w1x" path="res://images/cozy_cafe_assets/interactables/stations/clean/wash1.png" id="3_gfg68"]
+[ext_resource type="Texture2D" uid="uid://c4ad7msqt5hru" path="res://images/cozy_cafe_assets/interactables/stations/clean/wash2.png" id="4_6rd20"]
+[ext_resource type="Texture2D" uid="uid://cwg7pt72hg5vc" path="res://images/cozy_cafe_assets/interactables/stations/clean/wash3.png" id="5_qa66q"]
 [ext_resource type="PackedScene" uid="uid://ckj241oeonf7b" path="res://Minigames/CleaningMinigame.tscn" id="6_2cjp8"]
 
 [node name="CleanStation" unique_id=146720296 instance=ExtResource("1_nhq4i")]

@@ -16934,9 +16934,9 @@ point_count = 5
 
 [sub_resource type="Curve2D" id="Curve2D_ngews"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 233, 918, 0, 0, 0, 0, -1154, 128)
+"points": PackedVector2Array(0, 0, 0, 0, 233, 918, 0, 0, 0, 0, -863.50745, 634.3092, 0, 0, 0, 0, -1154, 128)
 }
-point_count = 2
+point_count = 3
 
 [node name="Cafe" type="Node2D" unique_id=1745730780]
 script = ExtResource("1_fejjc")
@@ -17124,7 +17124,7 @@ shape = SubResource("SegmentShape2D_8a102")
 [node name="Markers" type="Node" parent="." unique_id=1771822373]
 
 [node name="SpawnPoint" type="Marker2D" parent="Markers" unique_id=1404474986]
-position = Vector2(929, 651)
+position = Vector2(1618, 604)
 
 [node name="CameraTopLeft" type="Marker2D" parent="Markers" unique_id=323782116]
 position = Vector2(-1, 0)
@@ -17137,6 +17137,9 @@ position = Vector2(70, 171)
 
 [node name="Station11" type="Marker2D" parent="Markers" unique_id=289216006]
 position = Vector2(181, 164)
+
+[node name="Station12" type="Marker2D" parent="Markers" unique_id=1804002740]
+position = Vector2(1063, 589)
 
 [node name="Station2" type="Marker2D" parent="Markers" unique_id=691479070]
 position = Vector2(275, 151)
@@ -17166,7 +17169,7 @@ position = Vector2(1227, 144)
 position = Vector2(108, 502)
 
 [node name="CustomerPath" type="Node2D" parent="." unique_id=1870454699]
-position = Vector2(1289, 653)
+position = Vector2(1289, 633)
 
 [node name="Sit" type="Path2D" parent="CustomerPath" unique_id=1206399852]
 curve = SubResource("Curve2D_ktecs")
@@ -17176,6 +17179,7 @@ position = Vector2(-1233, 109)
 rotation = 0.08712414
 
 [node name="Leave" type="Path2D" parent="CustomerPath" unique_id=2103600944]
+position = Vector2(39, 101)
 curve = SubResource("Curve2D_kpgjg")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Leave" unique_id=1964375282]
@@ -17183,11 +17187,13 @@ position = Vector2(-1160, 134)
 rotation = 1.0303768
 
 [node name="Buy" type="Path2D" parent="CustomerPath" unique_id=427882265]
+position = Vector2(5.2076416, -13.944305)
+scale = Vector2(0.9776496, 1.0151899)
 curve = SubResource("Curve2D_ngews")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="CustomerPath/Buy" unique_id=1223477030]
 position = Vector2(233, 918)
-rotation = -2.6238453
+rotation = -2.8884218
 
 [connection signal="body_entered" from="ImovableFurniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
 [connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" uid="uid://bq3svg8uso05j" path="res://Recipes/Ingredients/Cinnamon.tres" id="4_6wg58"]
 [ext_resource type="Resource" uid="uid://d1vjna2sjopyo" path="res://Recipes/Ingredients/Cocoa.tres" id="5_uufn7"]
 [ext_resource type="Resource" uid="uid://d3gd6ly5ko34y" path="res://Recipes/Ingredients/WippCream.tres" id="6_e4xxd"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/toppings/animation.tres" id="7_6wg58"]
 
 [node name="ToppingMG" unique_id=1832348019 instance=ExtResource("1_n5v5o")]
 script = ExtResource("2_n5v5o")
@@ -13,3 +14,6 @@ listToppings = Array[Resource]([ExtResource("3_7yeqc"), ExtResource("4_6wg58"), 
 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Toppings"
+
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+sprite_frames = ExtResource("7_6wg58")

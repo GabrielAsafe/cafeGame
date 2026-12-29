@@ -9,7 +9,7 @@ var current_track: int = 0
 
 
 # Node references
-var player: AudioStreamPlayer2D
+@onready var player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var icon: TextureRect = %TextureRect
 @onready var title: Label = %Title
 @onready var track: Label = %TrackName
@@ -21,11 +21,7 @@ var player: AudioStreamPlayer2D
 @onready var vol: HSlider = %volume
 
 
-
-
-#Setups Audio
-func _setAudio(p:Player):
-	player = p.audioPlayer
+func _ready() -> void:
 	setup_signals()
 
 	vol.min_value = 0.0
@@ -39,6 +35,8 @@ func _setAudio(p:Player):
 		track.text = "No tracks available"
 
 	update_ui()
+
+
 
 # Setup
 func setup_signals() -> void:

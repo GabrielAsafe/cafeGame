@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bvln7cfi7hxs6"]
 
-[ext_resource type="Texture2D" uid="uid://548ax8f613er" path="res://images/cozy_cafe_assets/drinks/cappuccino.png" id="1_irr3u"]
+[ext_resource type="Texture2D" uid="uid://548ax8f613er" path="res://images/cozy_cafe_assets/comestiveis/drinks/cappuccino.png" id="1_irr3u"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_75cuk"]
 [ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="2_j50ld"]
 [ext_resource type="Resource" uid="uid://dlvqw1krm4g7c" path="res://Recipes/Ingredients/Milk.tres" id="3_j50ld"]
@@ -13,6 +13,6 @@ recipe_name = "Cappuccino"
 description = "	Espresso, leite vaporizado, espuma de leite"
 image = ExtResource("1_irr3u")
 ingredients = Array[Resource]([ExtResource("2_j50ld"), ExtResource("3_j50ld"), ExtResource("4_vl7d3")])
-steps = Array[int]([0, 1, 2, 3, 4, 5, 8, 9])
+steps = Array[int]([0, 1, 2, 3, 4, 5, 8])
 price = 4
 level = 3

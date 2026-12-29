@@ -12,7 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://03m8gpiw7qwh" path="res://Stations/TampBeansStation.tscn" id="10_mnd8k"]
 [ext_resource type="PackedScene" uid="uid://biap830r1xv0p" path="res://Stations/ToppingsStation.tscn" id="11_txn2h"]
 [ext_resource type="PackedScene" uid="uid://biqmcijhxvpf2" path="res://Stations/BoilWaterStation.tscn" id="12_on84r"]
+[ext_resource type="PackedScene" uid="uid://bhd5w2efy7oip" path="res://Stations/FetchStation.tscn" id="13_y10id"]
 
 [node name="StationManager" type="Node" unique_id=132906991]
 script = ExtResource("1_ctbce")
-station_scenes = Array[PackedScene]([ExtResource("8_g8mpd"), ExtResource("5_fyai1"), ExtResource("3_on84r"), ExtResource("10_mnd8k"), ExtResource("4_y10id"), ExtResource("9_fex1f"), ExtResource("6_lr7xu"), ExtResource("11_txn2h"), ExtResource("2_d6rhu"), ExtResource("7_jhh2u"), ExtResource("12_on84r")])
+station_scenes = Array[PackedScene]([ExtResource("8_g8mpd"), ExtResource("5_fyai1"), ExtResource("3_on84r"), ExtResource("10_mnd8k"), ExtResource("4_y10id"), ExtResource("9_fex1f"), ExtResource("6_lr7xu"), ExtResource("11_txn2h"), ExtResource("2_d6rhu"), ExtResource("7_jhh2u"), ExtResource("12_on84r"), ExtResource("13_y10id")])

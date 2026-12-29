@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_ql3ho"]
 [ext_resource type="Script" uid="uid://cs0f4744w43xd" path="res://Minigames/scripts/PaymentMG.gd" id="2_ql3ho"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/serve_payment/animation.tres" id="3_rhpi4"]
 
 [node name="PaymentMinigame" unique_id=1832348019 instance=ExtResource("1_ql3ho")]
 script = ExtResource("2_ql3ho")
@@ -9,9 +10,8 @@ script = ExtResource("2_ql3ho")
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Payment"
 
-[node name="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=958686249]
-size_flags_horizontal = 8
-size_flags_vertical = 10
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+sprite_frames = ExtResource("3_rhpi4")
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=1245738829]
 layout_mode = 2

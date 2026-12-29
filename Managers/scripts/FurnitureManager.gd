@@ -34,17 +34,27 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 
 # Public methods
-func setup(book: FurnitureBook, container: Node2D) -> void:
+func setup(book: FurnitureBook) -> void:
 	furniture_book = book
-	furniture_container = container
-
 	furniture_book.item_selected.connect(on_furniture_selected)
+
+
+func register_room(room: Room) -> void:
+	selected_furniture = null
+
+	furniture_container = room.get_node_or_null("MovableFurniture")
+
+	if furniture_container == null:
+		return
 
 	for child in furniture_container.get_children():
 		if child is Furniture:
 			register_furniture(child)
 
 func on_furniture_selected(img: Texture2D) -> void:
+	if not is_instance_valid(furniture_container):
+		return
+	
 	if not is_instance_valid(selected_furniture):
 		selected_furniture = FURNITURE_SCENE.instantiate() as Furniture #instancia
 		furniture_container.add_child(selected_furniture)# adiciona na node host

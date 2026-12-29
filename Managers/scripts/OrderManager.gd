@@ -6,10 +6,10 @@ extends Node
 signal order_created(order: Order)
 signal order_finished(order: Order)
 
-
-	
 const ESPRESSO = preload("res://Recipes/Espresso.tres")
 const ORDER_SCENE = preload("res://Entities/Order.tscn")
+
+
 var minigameState:int
 var order_book
 var recipe_book

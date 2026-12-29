@@ -2,9 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_u14h0"]
 [ext_resource type="Script" uid="uid://ee0n0bvix7wn" path="res://Minigames/scripts/BoilWaterMG.gd" id="2_f3e3c"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/boil_water/animation.tres" id="3_8ivwj"]
 
 [node name="BoilWaterMG" unique_id=1832348019 instance=ExtResource("1_u14h0")]
 script = ExtResource("2_f3e3c")
+
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+sprite_frames = ExtResource("3_8ivwj")
 
 [node name="Label" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=517267196]
 layout_mode = 2

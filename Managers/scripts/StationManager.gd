@@ -19,12 +19,15 @@ var active_order: Order
 var step_index: int = 0
 var ui_layer: CanvasLayer
 #var station:BaseStation
+var cleanStation:CleanStation
 
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
 
 	for node in get_tree().get_nodes_in_group("stations"):
+		if node is CleanStation:
+			cleanStation = node
 		if node is BaseStation:
 			register_station(node)
 
@@ -132,3 +135,10 @@ func register_room(room: Room) -> void:
 		instance.global_position = marker.global_position
 
 		register_station(instance)
+
+
+
+
+#cleanStationOnly
+func insert_dishes():
+	cleanStation.increase_items_to_clean()

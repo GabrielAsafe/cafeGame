@@ -1,6 +1,10 @@
 class_name  Customer
 extends Area2D
 signal left_cafe
+signal arrived_at_counter(customer: Customer)
+
+@export var speed: float = 120.0
+
 
 @onready var visuals: Node2D = $Visuals
 enum State {
@@ -16,7 +20,6 @@ var leave_path: Path2D
 var sprite: AnimatedSprite2D
 var order:Order
 
-
 func _ready() -> void:
 	randomize_sprite()
 
@@ -27,9 +30,14 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(follower):
 		return
 
-	follower.progress += speed * delta
+	var previous_position = global_position
 
+	follower.progress += speed * delta
 	global_position = follower.global_position
+
+	var direction = global_position - previous_position
+
+	update_walk_animation(direction)
 
 	if follower.progress_ratio >= 1.0:
 		if current_state == State.BUYING:
@@ -41,7 +49,25 @@ func _physics_process(delta: float) -> void:
 			current_state = State.WAITING
 			left_cafe.emit()
 
+func update_walk_animation(direction: Vector2) -> void:
+	if direction.is_zero_approx():
+		return
 
+	var animation_name: String
+
+	if abs(direction.x) > abs(direction.y):
+		if direction.x > 0:
+			animation_name = "walk_right"
+		else:
+			animation_name = "walk_left"
+	else:
+		if direction.y > 0:
+			animation_name = "walk_down"
+		else:
+			animation_name = "walk_up"
+
+	if sprite.animation != animation_name:
+		sprite.play(animation_name)
 func leave_cafe() -> void:
 	follow_path(leave_path, State.LEAVING)
 
@@ -65,9 +91,6 @@ func randomize_sprite() -> void:
 func _setOrder(_ord:Order)-> void:
 	self.order = _ord
 
-signal arrived_at_counter(customer: Customer)
-
-@export var speed: float = 120.0
 
 
 

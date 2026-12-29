@@ -64,10 +64,13 @@ func _ready() -> void:
 	order_manager.order_created.connect(station_manager.start_preparation)
 	scene_manager.room_changing.connect(entity_manager.clear_customers)
 	order_manager.order_finished.connect(_on_order_finished)
-	entity_manager.player_created.connect(game_manager._setAudioListener)
+	
 
 	#passa a UI de menu e o node host
-	furniture_manager.setup(game_manager.furniture_book, furniture)
+	furniture_manager.setup(game_manager.furniture_book)
+
+	scene_manager.room_changed.connect(furniture_manager.register_room)
+
 	order_manager.setup(game_manager.recipe_book, game_manager.order_ui)
 	scene_manager.setup(rooms, entity_manager.player)
 	
@@ -86,3 +89,5 @@ func _on_order_finished(order: Order) -> void:
 
 	if next_order != null:
 		station_manager.start_preparation(next_order)
+		
+	
