@@ -1,30 +1,33 @@
-class_name BoilWater
+class_name BoilWaterMinigame
 extends BaseMiniGame
 
-@onready var slider = %HSlider
-@onready var img =%TextureRect
+
 @onready var on =%On 
 @onready var timer =%Timer
 @onready var progress =%ProgressBar
+
 func _process(_delta: float) -> void:
 	if not timer.is_stopped():
 		progress.value = (1.0 - timer.time_left / timer.wait_time) * 100.0
 
 
 func _on_on_pressed() -> void:
-	timer.wait_time = 10
+	if finished or not timer.is_stopped():
+		return
+	progress.value = 0
+	timer.one_shot = true
+	set_waitTime()
+	on.disabled = true
 	timer.start()
 
 func _on_cancel_pressed() -> void:
-	finish()
+	timer.stop()
+	cancel()
 
+func set_waitTime() -> void:
+	timer.wait_time = 10/stationLevel
 
 func _on_timer_timeout() -> void:
-	progress.step = 100
+	progress.value = 100
 	finish()
-	
-#validar se a temperatura era maior ou menor que x e aumentar ou diminuir o ganho
-func temperatureFailLogic():
-	pass
-
 	

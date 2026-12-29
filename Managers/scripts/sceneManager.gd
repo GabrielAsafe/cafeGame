@@ -8,6 +8,7 @@ var transitioning: bool = false
 var world: Node2D
 var player: Node2D
 var scene: Room
+var room_cache: Dictionary = {}
 
 @export var initial_room: PackedScene
 
@@ -24,28 +25,47 @@ func change_world(destination: PackedScene) -> void:
 	_load_room.call_deferred(destination)
 
 func _load_room(destination: PackedScene) -> void:
-	scene = destination.instantiate()
+	var key = destination.resource_path
+	if key.is_empty():
+		key = str(destination.get_instance_id())
 
-	if not scene is Room:
-		scene.free()
+	var next_room = room_cache.get(key) as Room
+	if not is_instance_valid(next_room):
+		var instance = destination.instantiate()
+		next_room = instance as Room
+		if next_room == null:
+			instance.free()
+			transitioning = false
+			return
+		room_cache[key] = next_room
+
+	if next_room == scene:
 		transitioning = false
 		return
-	room_changing.emit()
-	for child in world.get_children():
-		world.remove_child(child)
-		child.queue_free()
 
+	# Managers close transient interactions before the old room leaves the tree.
+	room_changing.emit()
+	if is_instance_valid(scene) and scene.get_parent() == world:
+		world.remove_child(scene)
+
+	scene = next_room
 	world.add_child(scene)
 	register_room(scene)
 	update_camera_limits(scene)
-	
-	var spawn = scene.get_node_or_null("Markers/SpawnPoint") as Marker2D
 
+	var spawn = scene.get_node_or_null("Markers/SpawnPoint") as Marker2D
 	if spawn != null:
 		player.global_position = spawn.global_position
-	
+
 	transitioning = false
 	room_changed.emit(scene)
+
+# Detached cached rooms do not have a parent to free them on game exit.
+func _exit_tree() -> void:
+	for cached in room_cache.values():
+		if is_instance_valid(cached) and cached.get_parent() == null:
+			cached.free()
+	room_cache.clear()
 
 func update_camera_limits(room: Node2D) -> void:
 	var camera: Camera2D = player.get_node("Camera2D")
@@ -63,7 +83,8 @@ func update_camera_limits(room: Node2D) -> void:
 	camera.reset_smoothing()
 
 func register_room(room: Room) -> void:
-	room.transition_requested.connect(change_world)
+	if not room.transition_requested.is_connected(change_world):
+		room.transition_requested.connect(change_world)
 
 func append_route_to_customer(c: Customer) -> void:
 	if not is_instance_valid(scene):

@@ -9,9 +9,6 @@ signal preparation_finished(order: Order)
 signal interaction_started
 signal interaction_finished
 
-var minigame_active: bool = false
-
-
 @export var station_scenes: Array[PackedScene]
 
 #Variables
@@ -20,25 +17,28 @@ var step_index: int = 0
 var ui_layer: CanvasLayer
 #var station:BaseStation
 var cleanStation:CleanStation
-
+var active_station: BaseStation
+var station_container: Node2D
+var minigame_active: bool = false
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
 
 	for node in get_tree().get_nodes_in_group("stations"):
-		if node is CleanStation:
-			cleanStation = node
 		if node is BaseStation:
 			register_station(node)
 
 
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
+	if station is CleanStation:
+		cleanStation = station
 
 	if not station.step_completed.is_connected(complete_step):
 		station.step_completed.connect(complete_step)
-	if not station.minigame_opened.is_connected(_on_station_interaction):
-		station.minigame_opened.connect(_on_station_interaction)
+	var opened_callback = _on_station_interaction.bind(station)
+	if not station.minigame_opened.is_connected(opened_callback):
+		station.minigame_opened.connect(opened_callback)
 	
 	var callback = _minigame_handdler.bind(station)
 	if not station.interacted.is_connected(callback):
@@ -58,12 +58,20 @@ func start_preparation(order: Order) -> void:
 		return
 
 	active_order = order
-	step_index = 0
+	step_index = order.completed_steps.size()
 
-	step_changed.emit(active_order.element.steps[0])
+	if step_index >= order.element.steps.size():
+		active_order = null
+		return
+	step_changed.emit(active_order.element.steps[step_index])
 
 func complete_step(step: int):
-	if active_order == null:
+	# Washing is an independent activity; never advance the active recipe.
+	if step == Recipe.Step.CLEAN:
+		if is_instance_valid(cleanStation):
+			cleanStation.finish_cleaning()
+		return
+	if not is_instance_valid(active_order):
 		return
 		
 	var steps = active_order.element.steps
@@ -86,10 +94,16 @@ func complete_step(step: int):
 		step_changed.emit(steps[step_index])
 
 func can_use_station(station: BaseStation) -> bool:
-	if active_order == null:
+	if not station.can_interact:
 		return false
-
-	return active_order.element.steps[step_index] == station.step
+	if station is CleanStation:
+		return station.number_items_to_clean > 0
+	if not is_instance_valid(active_order) or active_order.current_state != Order.OrderState.PENDING:
+		return false
+	var steps = active_order.element.steps
+	if step_index >= steps.size():
+		return false
+	return steps[step_index] == station.step
 
 func _minigame_handdler(station: BaseStation) -> void:
 	if minigame_active:
@@ -98,24 +112,50 @@ func _minigame_handdler(station: BaseStation) -> void:
 	if not can_use_station(station):
 		return
 
-	station._open_minigame()
+	if station is CleanStation:
+		station._open_minigame()
+	else:
+		station._open_minigame(active_order.element, step_index)
 
-func _on_station_interaction() -> void:
+func _on_station_interaction(station: BaseStation) -> void:
+	active_station = station
 	minigame_active = true
 	interaction_started.emit()
 
 func reset_minigame() -> void:
+	active_station = null
 	minigame_active = false
 	interaction_finished.emit()
 
 #quem faz place das stations
+func suspend_room() -> void:
+	if is_instance_valid(active_station):
+		active_station.cancel_open_minigame()
+	if minigame_active:
+		reset_minigame()
+	if is_instance_valid(station_container):
+		for child in station_container.get_children():
+			if child is BaseStation:
+				child.can_interact = false
+				child.label.hide()
+	cleanStation = null
+	station_container = null
+	# active_order and step_index are intentionally preserved.
+
 func register_room(room: Room) -> void:
 	if not room.has_node("Markers/Station1"):
 		return
 
+	station_container = room.get_node_or_null("Stations") as Node2D
+	if station_container != null:
+		for child in station_container.get_children():
+			if child is BaseStation:
+				register_station(child)
+		return
+
 	var container = Node2D.new()
 	container.name = "Stations"
-
+	station_container = container
 	room.add_child(container)
 
 	for i in range(station_scenes.size()):
@@ -136,9 +176,7 @@ func register_room(room: Room) -> void:
 
 		register_station(instance)
 
-
-
-
 #cleanStationOnly
-func insert_dishes():
-	cleanStation.increase_items_to_clean()
+func insert_dishes() -> void:
+	if is_instance_valid(cleanStation):
+		cleanStation.increase_items_to_clean()

@@ -21,13 +21,19 @@ func _ready() -> void:
 
 
 
-func create_recipe_buttons() -> void:
+func get_available_recipes() -> Array[Recipe]:
+	var available: Array[Recipe] = []
 	for recipe in recipes:
-		if recipe.level <= current_level:
-			var button = Button.new()
-			button.text = recipe.recipe_name
-			button.pressed.connect(show_recipe.bind(recipe))
-			recipe_area.add_child(button)
+		if recipe != null and recipe.level <= current_level and not recipe.steps.is_empty():
+			available.append(recipe)
+	return available
+
+func create_recipe_buttons() -> void:
+	for recipe in get_available_recipes():
+		var button = Button.new()
+		button.text = recipe.recipe_name
+		button.pressed.connect(show_recipe.bind(recipe))
+		recipe_area.add_child(button)
 
 
 func show_recipe(recipe: Recipe) -> void:
@@ -38,7 +44,5 @@ func show_recipe(recipe: Recipe) -> void:
 
 	stps.clear()
 
-	for step in recipe.steps:
-		stps.add_item(
-			str(Recipe.Step.find_key(step)).capitalize()
-		)
+	for i in range(recipe.steps.size()):
+		stps.add_item(recipe.get_step_label(i))

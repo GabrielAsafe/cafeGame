@@ -13,6 +13,10 @@ recipe_name = "Iced Latte"
 description = "Espresso, leite, gelo"
 image = ExtResource("1_cv24u")
 ingredients = Array[Resource]([ExtResource("2_hp25k"), ExtResource("3_hmaut"), ExtResource("4_8vund")])
-steps = Array[int]([0, 1, 2, 3, 4, 6, 7, 8])
+steps = Array[int]([0, 1, 2, 3, 4, 6, 6, 8])
+step_ingredients = {
+5: ExtResource("3_hmaut"),
+6: ExtResource("4_8vund")
+}
 price = 2
 level = 4

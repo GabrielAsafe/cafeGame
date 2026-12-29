@@ -13,6 +13,9 @@ recipe_name = "Mocha"
 description = "	Espresso, leite, chocolate"
 image = ExtResource("1_kcnin")
 ingredients = Array[Resource]([ExtResource("2_uklsg"), ExtResource("3_obg1q"), ExtResource("4_1mupw")])
-steps = Array[int]([0, 1, 2, 3, 4, 6, 7, 8])
+steps = Array[int]([0, 1, 2, 3, 4, 5, 6, 8])
+step_ingredients = {
+6: ExtResource("3_obg1q")
+}
 price = 3
 level = 4

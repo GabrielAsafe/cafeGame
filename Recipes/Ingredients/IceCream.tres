@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://bvmkhlpse6hqt"]
 
-[ext_resource type="Texture2D" uid="uid://rcxd2lg07k32" path="res://images/cozy_cafe_assets/ingredients/ice_cream (1).png" id="1_qw53v"]
+[ext_resource type="Texture2D" uid="uid://rcxd2lg07k32" path="res://images/cozy_cafe_assets/comestiveis/food/ingredients/ice_cream (1).png" id="1_qw53v"]
 [ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_xc6vm"]
 
 [resource]

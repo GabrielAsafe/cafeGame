@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_ebayc"]
 [ext_resource type="Script" uid="uid://c2sb3i4h3uf58" path="res://Stations/scripts/ExtractStation.gd" id="2_i7kam"]
-[ext_resource type="Texture2D" uid="uid://c4food50klfm2" path="res://images/cozy_cafe_assets/stations/extract/brew1.png" id="3_wfudj"]
-[ext_resource type="Texture2D" uid="uid://cok2sgcy0wlaq" path="res://images/cozy_cafe_assets/stations/extract/brew2.png" id="4_jvqoa"]
-[ext_resource type="Texture2D" uid="uid://dh0d1p3x1fa7a" path="res://images/cozy_cafe_assets/stations/extract/brew3.png" id="5_64att"]
+[ext_resource type="Texture2D" uid="uid://c4food50klfm2" path="res://images/cozy_cafe_assets/interactables/stations/extract/brew1.png" id="3_wfudj"]
+[ext_resource type="Texture2D" uid="uid://cok2sgcy0wlaq" path="res://images/cozy_cafe_assets/interactables/stations/extract/brew2.png" id="4_jvqoa"]
+[ext_resource type="Texture2D" uid="uid://dh0d1p3x1fa7a" path="res://images/cozy_cafe_assets/interactables/stations/extract/brew3.png" id="5_64att"]
 [ext_resource type="PackedScene" uid="uid://chhsvy1i4n4h4" path="res://Minigames/ExtractCofee.tscn" id="6_jvqoa"]
 
 [node name="ExtracStation" unique_id=146720296 instance=ExtResource("1_ebayc")]

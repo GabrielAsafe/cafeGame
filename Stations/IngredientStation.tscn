@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_16771"]
 [ext_resource type="Script" uid="uid://bdc8stsjjf6v8" path="res://Stations/scripts/IngredientStation.gd" id="2_d120x"]
-[ext_resource type="Texture2D" uid="uid://c1eepbk3iiwag" path="res://images/cozy_cafe_assets/stations/ingredient/ingredient1.png" id="3_3xjta"]
-[ext_resource type="Texture2D" uid="uid://dqky3owgbvuwq" path="res://images/cozy_cafe_assets/stations/ingredient/ingredient2.png" id="4_o7ccj"]
-[ext_resource type="Texture2D" uid="uid://bv3vn766co36v" path="res://images/cozy_cafe_assets/stations/ingredient/ingredient3.png" id="5_046ba"]
+[ext_resource type="Texture2D" uid="uid://c1eepbk3iiwag" path="res://images/cozy_cafe_assets/interactables/stations/ingredient/ingredient1.png" id="3_3xjta"]
+[ext_resource type="Texture2D" uid="uid://dqky3owgbvuwq" path="res://images/cozy_cafe_assets/interactables/stations/ingredient/ingredient2.png" id="4_o7ccj"]
+[ext_resource type="Texture2D" uid="uid://bv3vn766co36v" path="res://images/cozy_cafe_assets/interactables/stations/ingredient/ingredient3.png" id="5_046ba"]
 [ext_resource type="PackedScene" uid="uid://ttojpcsy33r0" path="res://Minigames/AddIngredients.tscn" id="6_1huhi"]
 
 [node name="IngredientStation" unique_id=146720296 instance=ExtResource("1_16771")]

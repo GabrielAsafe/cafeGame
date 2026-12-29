@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://bx3lrj1fwbrsn"]
 
-[ext_resource type="Texture2D" uid="uid://bd2hm5kqtajel" path="res://images/cozy_cafe_assets/food/duck_pastry_pair.png" id="1_24snx"]
+[ext_resource type="Texture2D" uid="uid://bd2hm5kqtajel" path="res://images/cozy_cafe_assets/comestiveis/food/duck_pastry_pair.png" id="1_24snx"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_ac5yv"]
 
 [resource]
@@ -8,6 +8,6 @@ resource_name = "Espresso"
 script = ExtResource("2_ac5yv")
 recipe_name = "Pastry"
 image = ExtResource("1_24snx")
-steps = Array[int]([10])
+steps = Array[int]([10, 8])
 price = 2
 level = 10

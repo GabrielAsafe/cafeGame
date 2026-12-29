@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cpium7imhkisp"]
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_ydkjr"]
-[ext_resource type="Texture2D" uid="uid://drxxreadasal6" path="res://images/cozy_cafe_assets/stations/select/pantry1.png" id="2_qogi1"]
+[ext_resource type="Texture2D" uid="uid://drxxreadasal6" path="res://images/cozy_cafe_assets/interactables/stations/select/pantry1.png" id="2_qogi1"]
 [ext_resource type="Script" uid="uid://yxh5a1os5io" path="res://Stations/scripts/SelectBeansStation.gd" id="2_x7uu2"]
-[ext_resource type="Texture2D" uid="uid://fxya5ebdhfgp" path="res://images/cozy_cafe_assets/stations/select/pantry2.png" id="3_sle7f"]
-[ext_resource type="Texture2D" uid="uid://cjc72jdpwlaaj" path="res://images/cozy_cafe_assets/stations/select/pantry3.png" id="4_7fr8b"]
+[ext_resource type="Texture2D" uid="uid://fxya5ebdhfgp" path="res://images/cozy_cafe_assets/interactables/stations/select/pantry2.png" id="3_sle7f"]
+[ext_resource type="Texture2D" uid="uid://cjc72jdpwlaaj" path="res://images/cozy_cafe_assets/interactables/stations/select/pantry3.png" id="4_7fr8b"]
 [ext_resource type="PackedScene" uid="uid://bi5ej3bu54gv" path="res://Minigames/SelectBeans.tscn" id="5_sle7f"]
 
 [node name="SelectBeansStation" unique_id=146720296 instance=ExtResource("1_ydkjr")]

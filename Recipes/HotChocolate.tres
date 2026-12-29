@@ -11,9 +11,14 @@
 resource_name = "Espresso"
 script = ExtResource("2_875m2")
 recipe_name = "Hot Chocolate"
-description = "	Leite, cacau, açúcar, chantilly opcional"
+description = "	Leite, cacau, açúcar, chantilly"
 image = ExtResource("1_rhwoa")
 ingredients = Array[Resource]([ExtResource("2_ibg1s"), ExtResource("3_1unho"), ExtResource("4_1hrlu"), ExtResource("5_myydg")])
-steps = Array[int]([5, 7, 7, 7, 8])
+steps = Array[int]([5, 6, 6, 7, 8])
+step_ingredients = {
+1: ExtResource("3_1unho"),
+2: ExtResource("4_1hrlu"),
+3: ExtResource("5_myydg")
+}
 price = 5
 level = 2

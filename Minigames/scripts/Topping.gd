@@ -9,8 +9,8 @@ func _ready() -> void:
 	for i in listToppings:
 		button = Button.new()
 		button.text = i.recipe_name if i is Recipe else i.ingredient_name
-		button.mouse_entered.connect(_set_image.bind(i))
-		button.pressed.connect(on_click)
+		#button.mouse_entered.connect(_set_image.bind(i))
+		button.pressed.connect(on_click.bind(i))
 		content.add_child(button)
 		
 	button = Button.new()
@@ -19,11 +19,11 @@ func _ready() -> void:
 	content.add_child(button)
 	
 		
-func _set_image(ingredient:Resource):
-	icon.texture = ingredient.image
+#func _set_image(ingredient:Resource):
+	#show_ingredient_preview(ingredient.image)
 
-func on_click():
-	finish()
+func on_click(ingredient: Resource) -> void:
+	choose_resource(ingredient)
 	
 func on_click_cancel():
 	cancel()

@@ -2,6 +2,7 @@ class_name Furniture
 extends StaticBody2D
 
 signal RequestRemoval
+signal PlacementConfirmed
 
 @export var sprite_ui:Texture2D
 @export var controlVisible:bool
@@ -39,7 +40,7 @@ func move_to(pos: Vector2) -> void:
 	global_position = pos
 
 func scale_item(x:float) -> void:
-	var new_scale = maxf(x - SCALE_STEP, MIN_SCALE)
+	var new_scale = clampf(x, MIN_SCALE, MAX_SCALE)
 	self.scale = Vector2.ONE * new_scale
 
 func flip_horizontally() -> void:
@@ -91,6 +92,7 @@ func _on_placement_pressed() -> void:
 
 func _on_confirmar_placement_pressed() -> void:
 	_hideControl()
+	PlacementConfirmed.emit()
 
 
 func _on_remover_placement_pressed() -> void:

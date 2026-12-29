@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cdfusatpsbugg"]
+
+[ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bfx75t5u28lh6" path="res://Minigames/scripts/FetchMG.gd" id="2_script"]
+[ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/fetch/animation.tres" id="3_animation"]
+[ext_resource type="Resource" uid="uid://batf7w8jp3we4" path="res://Recipes/Burrito.tres" id="4_food"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="4_recipe"]
+[ext_resource type="Resource" uid="uid://cnrh3140ondpf" path="res://Recipes/Croquete.tres" id="5_food"]
+[ext_resource type="Resource" uid="uid://bx3lrj1fwbrsn" path="res://Recipes/DuckPastry.tres" id="6_food"]
+[ext_resource type="Resource" uid="uid://cxu38qk0lq6x7" path="res://Recipes/GreenSeawead.tres" id="7_food"]
+[ext_resource type="Resource" uid="uid://b6h5wcf50ewmr" path="res://Recipes/HotDogs.tres" id="8_food"]
+[ext_resource type="Resource" uid="uid://biw37ghin7c88" path="res://Recipes/PastaAlPesto.tres" id="9_food"]
+[ext_resource type="Resource" uid="uid://bqpifnxtntxds" path="res://Recipes/PestoToasts.tres" id="10_food"]
+[ext_resource type="Resource" uid="uid://dq4w4vxvx1rbp" path="res://Recipes/RiceSalad.tres" id="11_food"]
+[ext_resource type="Resource" uid="uid://beby0iq6tvb0j" path="res://Recipes/Tacos.tres" id="12_food"]
+[ext_resource type="Resource" uid="uid://cpfjgeaqead83" path="res://Recipes/TacosBow.tres" id="13_food"]
+[ext_resource type="Resource" uid="uid://csdsp2sys3m7c" path="res://Recipes/Toasts.tres" id="14_food"]
+[ext_resource type="Resource" uid="uid://dptm0vx1gafel" path="res://Recipes/VanillaIce.tres" id="15_food"]
+[ext_resource type="Resource" uid="uid://dmpiwt1veec52" path="res://Recipes/VanillaIceCoup.tres" id="16_food"]
+
+[node name="FetchMG" unique_id=895867098 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+food_list = Array[ExtResource("4_recipe")]([ExtResource("4_food"), ExtResource("5_food"), ExtResource("6_food"), ExtResource("7_food"), ExtResource("8_food"), ExtResource("9_food"), ExtResource("10_food"), ExtResource("11_food"), ExtResource("12_food"), ExtResource("13_food"), ExtResource("14_food"), ExtResource("15_food"), ExtResource("16_food")])
+
+[node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
+text = "Fetch food"
+
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnimationSlot" parent_id_path=PackedInt32Array(1456100981) index="0" unique_id=444467282]
+sprite_frames = ExtResource("3_animation")

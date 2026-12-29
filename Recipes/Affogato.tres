@@ -12,6 +12,9 @@ recipe_name = "Affogato"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_xwjm2")
 ingredients = Array[Resource]([ExtResource("2_ilrk1"), ExtResource("3_pdj2m")])
-steps = Array[int]([0, 1, 2, 3, 4, 5, 8])
+steps = Array[int]([0, 1, 2, 3, 4, 6, 8])
+step_ingredients = {
+5: ExtResource("3_pdj2m")
+}
 price = 2
 level = 5

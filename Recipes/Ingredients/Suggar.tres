@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://khnk13scdf40"]
 
-[ext_resource type="Texture2D" uid="uid://cahl50hr87j4k" path="res://images/cozy_cafe_assets/ingredients/sugar (1).png" id="1_4pgjb"]
+[ext_resource type="Texture2D" uid="uid://cahl50hr87j4k" path="res://images/cozy_cafe_assets/comestiveis/food/ingredients/sugar (1).png" id="1_4pgjb"]
 [ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="4_366y5"]
 
 [resource]

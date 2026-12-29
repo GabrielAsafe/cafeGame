@@ -21,5 +21,24 @@ enum Step {
 @export var image: Texture2D
 @export var ingredients: Array[Resource]
 @export var steps: Array[int]
+@export var step_ingredients: Dictionary = {}
 @export var price: int = 0
 @export var level:int = 0
+
+func get_step_ingredient(index: int) -> Resource:
+	if index < 0 or index >= steps.size():
+		return null
+	if steps[index] == Step.FETCH:
+		return self
+	return step_ingredients.get(index) as Resource
+
+func get_step_label(index: int) -> String:
+	if index < 0 or index >= steps.size():
+		return ""
+	var result = str(Step.find_key(steps[index])).capitalize()
+	var ingredient = get_step_ingredient(index)
+	if ingredient is Ingredient:
+		result += " — " + ingredient.ingredient_name
+	elif ingredient is Recipe:
+		result += " — " + ingredient.recipe_name
+	return result

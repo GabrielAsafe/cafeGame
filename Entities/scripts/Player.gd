@@ -8,8 +8,8 @@ enum Direction { UP, DOWN,  LEFT, RIGHT }
 @export var speed: float = 300.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
-@onready var audioPlayer:AudioStreamPlayer2D
 
+var interaction_active: bool = false
 var current_state: State = State.IDLE
 var last_direction: Direction = Direction.DOWN
 
@@ -44,7 +44,7 @@ func update_animation() -> void:
 
 func _physics_process(_delta: float) -> void:
 	
-	if current_state == State.INTERACT:
+	if interaction_active:
 		velocity = Vector2.ZERO
 		return
 		
@@ -62,9 +62,10 @@ func _physics_process(_delta: float) -> void:
 	
 func play_interaction() -> void:
 
-	if current_state == State.INTERACT:
+	if interaction_active:
 		return
-	
+
+	interaction_active = true
 	current_state = State.INTERACT
 	velocity = Vector2.ZERO
 	update_animation()
@@ -74,3 +75,10 @@ func _on_animation_finished() -> void:
 	if current_state == State.INTERACT:
 		current_state = State.IDLE
 		update_animation()
+
+# The animation may finish while the minigame is still open.
+func finish_interaction() -> void:
+	interaction_active = false
+	current_state = State.IDLE
+	velocity = Vector2.ZERO
+	update_animation()

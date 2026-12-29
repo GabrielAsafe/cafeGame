@@ -19,6 +19,7 @@ var follower: PathFollow2D
 var leave_path: Path2D
 var sprite: AnimatedSprite2D
 var order:Order
+var queue_progress_limit: float = INF
 
 func _ready() -> void:
 	randomize_sprite()
@@ -32,12 +33,22 @@ func _physics_process(delta: float) -> void:
 
 	var previous_position = global_position
 
-	follower.progress += speed * delta
+	if current_state == State.BUYING:
+		follower.progress = minf(follower.progress + speed * delta, queue_progress_limit)
+	else:
+		follower.progress += speed * delta
 	global_position = follower.global_position
 
 	var direction = global_position - previous_position
 
-	update_walk_animation(direction)
+	if direction.is_zero_approx():
+		# A customer in the queue is waiting for the person ahead.
+		if str(sprite.animation).begins_with("walk_"):
+			var idle_name = str(sprite.animation).replace("walk_", "idle_")
+			if sprite.sprite_frames.has_animation(idle_name):
+				sprite.play(idle_name)
+	else:
+		update_walk_animation(direction)
 
 	if follower.progress_ratio >= 1.0:
 		if current_state == State.BUYING:
@@ -72,9 +83,11 @@ func leave_cafe() -> void:
 	follow_path(leave_path, State.LEAVING)
 
 
-func _exit_tree() -> void:
+# Called on real removal, not when a room is temporarily detached.
+func dispose_follower() -> void:
 	if is_instance_valid(follower):
 		follower.queue_free()
+	follower = null
 		
 func randomize_sprite() -> void:
 	var sprites = visuals.get_children()
@@ -100,8 +113,10 @@ func setup_paths(buy: Path2D, leave: Path2D) -> void:
 
 
 func follow_path(path: Path2D, state: State) -> void:
-	if is_instance_valid(follower):
-		follower.queue_free()
+	if not is_instance_valid(path) or path.curve == null:
+		return
+	dispose_follower()
+	queue_progress_limit = INF
 
 	follower = PathFollow2D.new()
 	follower.loop = false

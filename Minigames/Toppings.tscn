@@ -15,5 +15,5 @@ listToppings = Array[Resource]([ExtResource("3_7yeqc"), ExtResource("4_6wg58"), 
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Toppings"
 
-[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnimationSlot" parent_id_path=PackedInt32Array(1456100981) index="0" unique_id=444467282]
 sprite_frames = ExtResource("7_6wg58")

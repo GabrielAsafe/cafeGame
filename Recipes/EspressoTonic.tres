@@ -14,6 +14,11 @@ recipe_name = "Espresso Tonic"
 description = "Espresso, água tónica, gelo, lima"
 image = ExtResource("1_e27dv")
 ingredients = Array[Resource]([ExtResource("2_lbl57"), ExtResource("3_ke270"), ExtResource("4_87slj"), ExtResource("5_ahb1h")])
-steps = Array[int]([0, 1, 2, 3, 4, 7, 7, 7, 8])
+steps = Array[int]([0, 1, 2, 3, 4, 6, 6, 6, 8])
+step_ingredients = {
+5: ExtResource("2_lbl57"),
+6: ExtResource("3_ke270"),
+7: ExtResource("5_ahb1h")
+}
 price = 2
 level = 5

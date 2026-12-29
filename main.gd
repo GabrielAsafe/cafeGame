@@ -47,6 +47,7 @@ func _ready() -> void:
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
 		station_manager.interaction_started.connect(entity_manager.player.play_interaction)
+		station_manager.interaction_finished.connect(entity_manager.player.finish_interaction)
 		entity_manager.setup(entities, Vector2(300, 300))
 
 	
@@ -62,7 +63,7 @@ func _ready() -> void:
 	scene_manager.room_changed.connect(entity_manager.setup_room)
 	scene_manager.room_changed.connect(station_manager.register_room)
 	order_manager.order_created.connect(station_manager.start_preparation)
-	scene_manager.room_changing.connect(entity_manager.clear_customers)
+	scene_manager.room_changing.connect(_on_room_changing)
 	order_manager.order_finished.connect(_on_order_finished)
 	
 
@@ -84,6 +85,7 @@ func _on_customer_created(customer: Customer) -> void:
 
 func _on_order_finished(order: Order) -> void:
 	game_manager.add_money(order.element.price)
+	station_manager.insert_dishes()
 	entity_manager.send_customer_away(order.customer)
 	var next_order = order_manager.get_next_pending_order()
 
@@ -91,3 +93,8 @@ func _on_order_finished(order: Order) -> void:
 		station_manager.start_preparation(next_order)
 		
 	
+
+func _on_room_changing() -> void:
+	station_manager.suspend_room()
+	furniture_manager.suspend_room()
+	entity_manager.suspend_room()

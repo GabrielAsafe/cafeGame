@@ -13,6 +13,9 @@ recipe_name = "Cappuccino"
 description = "	Espresso, leite vaporizado, espuma de leite"
 image = ExtResource("1_irr3u")
 ingredients = Array[Resource]([ExtResource("2_j50ld"), ExtResource("3_j50ld"), ExtResource("4_vl7d3")])
-steps = Array[int]([0, 1, 2, 3, 4, 5, 8])
+steps = Array[int]([0, 1, 2, 3, 4, 5, 6, 8])
+step_ingredients = {
+6: ExtResource("4_vl7d3")
+}
 price = 4
 level = 3

@@ -11,13 +11,21 @@ func _process(_delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	if finished or not timer.is_stopped():
+		return
 	progress.value = 0
+	timer.one_shot = true
+	set_waitTime()
 	timer.start()
 
 
 func _on_button_2_pressed() -> void:
+	timer.stop()
 	cancel()
 
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
+	
+func set_waitTime() -> void:
+	timer.wait_time = 10/stationLevel

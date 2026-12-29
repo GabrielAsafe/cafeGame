@@ -8,6 +8,7 @@ signal step_completed(step: int)
 signal minigame_closed
 
 
+
 # Exports
 @export_group("Station")
 @export var label_text: Array[String] =["Press E to interact", "Press U to upgrade"] 
@@ -42,20 +43,24 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if can_interact and event.is_action_pressed("interact"):
 		interacted.emit()
+		
 	if can_interact and event.is_action_pressed("upgrade"):
 		upgrade()
+		
+		
 
 # Public methods
 func upgrade() -> void:
 	if level >= sprites.size() - 1:
-		if label_text.size() > 1:
-			label_text.pop_at(-1)
-			label.text = "\n".join(label_text)
-		
 		return
 
 	level += 1
 	_update_sprite()
+
+	if level == sprites.size() - 1:
+		if label_text.size() > 1:
+			label_text.pop_back()
+			label.text = "\n".join(label_text)
 
 # Private methods
 func _update_sprite() -> void:
@@ -65,19 +70,30 @@ func _update_sprite() -> void:
 func _cancel_minigame():
 	_close_minigame()
 
-func _open_minigame() -> void:
+func cancel_open_minigame() -> void:
+	if is_instance_valid(_minigame):
+		_minigame.cancel()
+
+func _open_minigame(recipe: Recipe = null, step_index: int = -1) -> void:
 	if is_instance_valid(_minigame):
 		return
 
 	if minigame_scene == null or ui_layer == null:
 		return
 
-	_minigame = minigame_scene.instantiate() as BaseMiniGame
+	var instance = minigame_scene.instantiate()
+	_minigame = instance as BaseMiniGame
+	if _minigame == null:
+		instance.free()
+		return
+	_minigame.configure_step(recipe, step_index)
 
 	_minigame.completed.connect(_on_minigame_completed,	CONNECT_ONE_SHOT)
 	_minigame.cancelled.connect(_cancel_minigame,CONNECT_ONE_SHOT)
-
+	_minigame.configure_step(recipe, step_index)
+	_minigame.set_station_level(level + 1)
 	ui_layer.add_child(_minigame)
+	_minigame.start_animation()
 
 	
 	minigame_opened.emit()
@@ -98,8 +114,9 @@ func _on_minigame_completed() -> void:
 	step_completed.emit(step)
 
 func _close_minigame() -> void:
-	if is_instance_valid(_minigame):
-		_minigame.queue_free()
-		_minigame = null
-
+	if not is_instance_valid(_minigame):
+		return
+	_minigame.hide()
+	_minigame.queue_free()
+	_minigame = null
 	minigame_closed.emit()
