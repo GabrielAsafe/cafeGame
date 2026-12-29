@@ -49,7 +49,7 @@ func _ready() -> void:
 		station_manager.interaction_started.connect(entity_manager.player.play_interaction)
 		entity_manager.setup(entities, Vector2(300, 300))
 
-		
+	
 	#Canvas
 	game_manager.setup(canvas)
 	station_manager.setup(canvas)
@@ -64,6 +64,7 @@ func _ready() -> void:
 	order_manager.order_created.connect(station_manager.start_preparation)
 	scene_manager.room_changing.connect(entity_manager.clear_customers)
 	order_manager.order_finished.connect(_on_order_finished)
+	entity_manager.player_created.connect(game_manager._setAudioListener)
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book, furniture)

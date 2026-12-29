@@ -8,6 +8,7 @@ enum Direction { UP, DOWN,  LEFT, RIGHT }
 @export var speed: float = 300.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var audioPlayer:AudioStreamPlayer2D
 
 var current_state: State = State.IDLE
 var last_direction: Direction = Direction.DOWN

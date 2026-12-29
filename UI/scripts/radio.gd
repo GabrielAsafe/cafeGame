@@ -7,25 +7,25 @@ extends Control
 # Variables
 var current_track: int = 0
 
+
 # Node references
-@onready var player: AudioStreamPlayer2D = %AudioStreamPlayer2D
+var player: AudioStreamPlayer2D
 @onready var icon: TextureRect = %TextureRect
 @onready var title: Label = %Title
 @onready var track: Label = %TrackName
 @onready var status: Label = %MusicStatus
 
-@onready var prev: BaseButton = %Previous
-@onready var play: BaseButton = %PlayPause
-@onready var next: BaseButton = %Next
+@onready var prev: Button = %Previous
+@onready var play: Button = %PlayPause
+@onready var next: Button = %Next
 @onready var vol: HSlider = %volume
 
 
-# Lifecycle methods
-func _ready() -> void:
-	title.add_theme_font_size_override("font_size", 120)
-	track.add_theme_font_size_override("font_size", 140)
-	status.add_theme_font_size_override("font_size", 120)
 
+
+#Setups Audio
+func _setAudio(p:Player):
+	player = p.audioPlayer
 	setup_signals()
 
 	vol.min_value = 0.0
@@ -39,7 +39,6 @@ func _ready() -> void:
 		track.text = "No tracks available"
 
 	update_ui()
-
 
 # Setup
 func setup_signals() -> void:
@@ -66,6 +65,7 @@ func load_track() -> void:
 
 
 func update_ui() -> void:
+
 	if player.stream_paused:
 		status.text = "Paused"
 

@@ -4,7 +4,7 @@ class_name EntityManager
 extends Node
 
 signal  customer_created(customer:Customer)
-
+signal player_created(player:Player)
 const customer = preload("res://Entities/Customer.tscn")
 
 enum EntityType {PLAYER,CUSTOMER}
@@ -30,7 +30,6 @@ func setup(container: Node, position: Vector2) -> void:
 	entity_container = container
 	spawn_position = position
 
-
 func start_spawning() -> void:
 	spawn_timer.start()
 
@@ -43,6 +42,7 @@ func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> voi
 			player = playerScene.instantiate() as Player
 			player.position = _spawn_position
 			parent.add_child(player)
+			player_created.emit()
 		
 		EntityType.CUSTOMER:
 			var c = generateCustomer()
@@ -59,9 +59,6 @@ func remove_customer(_customer: Customer) -> void:
 	customers.erase(_customer)
 	_customer.queue_free()
 
-func moveCustomer():
-	pass
-
 func generateCustomer():
 	return customer.instantiate()
 
@@ -74,9 +71,6 @@ func _on_timer_timeout() -> void:
 		spawn_position,
 		EntityType.CUSTOMER
 	)
-
-
-
 
 func setup_room(room: Room) -> void:
 	stop_spawning()

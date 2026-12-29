@@ -23,6 +23,8 @@ var _nearby_bodies: Array[Node2D] = []
 @onready var control:Control = $Control
 @onready var confirmar:Button = %ConfirmarPlacement
 @onready var remover:Button = %RemoverPlacement
+@onready var hitbox = %InteractionZone
+
 @onready var collisionShapeinteracion = $InteractionZone/CollisionShape2D
 @onready var collisionShapeHurbox = $HurtBox
 

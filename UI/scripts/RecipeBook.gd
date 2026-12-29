@@ -11,28 +11,23 @@ extends Control
 @onready var desc: TextEdit = %TextEdit
 @onready var price: Label = %Price
 @onready var stps: ItemList = %ItemList
-@onready var recipe_area = %Recipes
+@onready var recipe_area = %recipe_area
 
+
+var current_level:int = 1
 
 func _ready() -> void:
-	sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	sprite.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	sprite.custom_minimum_size = Vector2(200, 200)
-	sprite.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	sprite.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	
 	create_recipe_buttons()
 
-	if not recipes.is_empty():
-		show_recipe(recipes[0])
 
 
 func create_recipe_buttons() -> void:
 	for recipe in recipes:
-		var button = Button.new()
-		button.text = recipe.recipe_name
-		button.pressed.connect(show_recipe.bind(recipe))
-		recipe_area.add_child(button)
+		if recipe.level <= current_level:
+			var button = Button.new()
+			button.text = recipe.recipe_name
+			button.pressed.connect(show_recipe.bind(recipe))
+			recipe_area.add_child(button)
 
 
 func show_recipe(recipe: Recipe) -> void:

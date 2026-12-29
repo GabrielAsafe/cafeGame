@@ -1,10 +1,6 @@
-[gd_scene format=3 uid="uid://b33sq7rmxc1i"]
+[gd_scene format=3 uid="uid://cmxbqtsa4crm1"]
 
-[ext_resource type="PackedScene" uid="uid://bvxo2lfapa2kq" path="res://UI/BaseUi.tscn" id="1_mhdln"]
-[ext_resource type="Texture2D" uid="uid://dtuwne50c2b2x" path="res://images/cozy_cafe_assets/music/audio.png" id="2_2w2ck"]
-[ext_resource type="Texture2D" uid="uid://qqiwrwxkolg5" path="res://images/cozy_cafe_assets/music/next.png" id="2_bnebs"]
 [ext_resource type="Script" uid="uid://u5uog635m3h7" path="res://UI/scripts/radio.gd" id="2_gkr3a"]
-[ext_resource type="Texture2D" uid="uid://c1gevqse6mq16" path="res://images/cozy_cafe_assets/music/play-button (1).png" id="3_kpys8"]
 [ext_resource type="AudioStream" uid="uid://dpmrvwdo28o38" path="res://music/After Midnight [5fVVyTMtB0c].mp3" id="3_srlmd"]
 [ext_resource type="AudioStream" uid="uid://cj7wq45a47p1t" path="res://music/Ally Salort - Late Night Talking (Official Visualizer) [8MO7OYQSVzc].mp3" id="4_alygn"]
 [ext_resource type="AudioStream" uid="uid://h0jabbipn2fn" path="res://music/Ashe & FINNEAS - Till Forever Falls Apart (Official Video) [gWdjDwYuejI].mp3" id="5_ajrro"]
@@ -20,92 +16,188 @@
 [ext_resource type="AudioStream" uid="uid://jxjg1xpu232p" path="res://music/Avery Cochrane - Shapeshifting on a Saturday Night [FmRVW6lHK8E].mp3" id="15_p4cno"]
 [ext_resource type="AudioStream" uid="uid://ccxhh074cqnbq" path="res://music/Bad (Acoustic) [_CXfok9oEnw].mp3" id="16_e2wna"]
 [ext_resource type="AudioStream" uid="uid://lthrj6mgqjd6" path="res://music/Ber, Charlie Oriain- Meant To Be [Official Lyric Video] [mcmJyPYEUgo].mp3" id="17_3vlyy"]
+[ext_resource type="AudioStream" uid="uid://bmxn4w631jgsb" path="res://music/Chloe Qisha - 21st Century Cool Girl (Official Video) [M20-Dm-5OBM].mp3" id="17_m6gs2"]
+[ext_resource type="Texture2D" uid="uid://dtuwne50c2b2x" path="res://images/cozy_cafe_assets/music/audio.png" id="18_63vmq"]
+[ext_resource type="AudioStream" uid="uid://dqmeja60l0qiq" path="res://music/Coffee Breath [EpcQwTkOonw].mp3" id="18_agykp"]
+[ext_resource type="AudioStream" uid="uid://d03vssyfcfgxa" path="res://music/Corinne Bailey Rae - Put Your Records On [rjOhZZyn30k].mp3" id="19_2l32y"]
+[ext_resource type="AudioStream" uid="uid://pikgjatpgrso" path="res://music/dear me, put this on when you get home [Xpu89t59CXM].mp3" id="20_pprbx"]
+[ext_resource type="AudioStream" uid="uid://dmb8bsgetpd4f" path="res://music/Ella Bright - Cherry Pie： Off Campus Version (Lyrics) [TTx99OfGfBo].mp3" id="21_fpr8b"]
+[ext_resource type="AudioStream" uid="uid://bebvbgi270l3v" path="res://music/Elliot's Song [gbU9w4NXiEI].mp3" id="22_l767b"]
+[ext_resource type="AudioStream" uid="uid://bgdxecgyqp67b" path="res://music/FINNEAS - For Cryin’ Out Loud! (Official Music Video) [LOcjP3bvy4A].mp3" id="23_kbeoi"]
+[ext_resource type="AudioStream" uid="uid://c1fs6rrjvq5st" path="res://music/FINNEAS - The 90s (Official Music Video) [iGJ0b4-PFqs].mp3" id="24_rc7x1"]
+[ext_resource type="AudioStream" uid="uid://brne528fko7fs" path="res://music/Gracie Abrams - 21 (Audio) [eyX5zUI3oq0].mp3" id="25_25udg"]
+[ext_resource type="AudioStream" uid="uid://ctirj10jleowv" path="res://music/Gracie Abrams - Cool (Official Lyric Video) [6TqtaETV5ls].mp3" id="26_bi1yp"]
+[ext_resource type="AudioStream" uid="uid://btmf5q104kpe8" path="res://music/Gracie Abrams - For Real This Time (the lyrics) [GZfqQaap3VQ].mp3" id="27_8xkrn"]
+[ext_resource type="AudioStream" uid="uid://baab7loq6te7l" path="res://music/Gracie Abrams - Hit the Wall (Official Music Video) [jFCTQ68gxoY].mp3" id="28_78yt5"]
+[ext_resource type="AudioStream" uid="uid://bx60e7se5f2ah" path="res://music/Gracie Abrams - I miss you, I’m sorry (Lyric Video) [nijx6Np0o40].mp3" id="29_7w4ub"]
+[ext_resource type="AudioStream" uid="uid://bf4qsps80nwu2" path="res://music/Gracie Abrams - I Told You Things (Official Lyric Video) [cazMpCkn9DM].mp3" id="30_o4cou"]
+[ext_resource type="AudioStream" uid="uid://shfibe6k52yl" path="res://music/Gracie Abrams - Let It Happen (Official Lyric Video) [KepraqwHqrg].mp3" id="31_orhig"]
+[ext_resource type="AudioStream" uid="uid://dykt16sweb0t6" path="res://music/Gracie Abrams - Love Letter (Official Lyric Video) [osANTN4b-uw].mp3" id="32_mm6tr"]
+[ext_resource type="AudioStream" uid="uid://clbj3wbeaetfr" path="res://music/Gracie Abrams - Men Like You (Official Lyric Video) [_ELg1bwz68s].mp3" id="33_2gqqm"]
+[ext_resource type="AudioStream" uid="uid://5332dpqqgte5" path="res://music/Gracie Abrams - Minibar (Official Lyric Video) [xK1sTUCqYTI].mp3" id="34_462of"]
+[ext_resource type="AudioStream" uid="uid://bcn8dk0njktam" path="res://music/Gracie Abrams - Packing It Up (Official Lyric Video) [s1YO7FNHNZA].mp3" id="35_4bvnd"]
+[ext_resource type="AudioStream" uid="uid://dx51slty8r7oq" path="res://music/Gracie Abrams - The Bottom (Official Music Video) [FgBDOAjj3Qs].mp3" id="36_tn4gt"]
+[ext_resource type="AudioStream" uid="uid://db4g8qp812omd" path="res://music/Gracie Abrams - Tough Love (Official Lyric Video) [LAJ4Djh8BA4].mp3" id="37_l37kb"]
+[ext_resource type="AudioStream" uid="uid://dyok42kw2aty6" path="res://music/I'm Not In Love [sazPe3EWpZ4].mp3" id="38_ntae2"]
+[ext_resource type="AudioStream" uid="uid://6jukafb5vhvc" path="res://music/Jeremy Zucker & Chelsea Cutler - this is how you fall in love (Official Music Video) [6qkgVgjN188].mp3" id="39_sfto6"]
+[ext_resource type="AudioStream" uid="uid://cmuw8ymc4honf" path="res://music/Jeremy Zucker - all the kids are depressed (Official Audio) [Z1Octy15tGc].mp3" id="40_hynjv"]
+[ext_resource type="AudioStream" uid="uid://cjupgd62hff7k" path="res://music/Jeremy Zucker - comethru (Official Video) [jO2viLEW-1A].mp3" id="41_2yif2"]
+[ext_resource type="AudioStream" uid="uid://exbod4fpqvwd" path="res://music/Jeremy Zucker - Deep end (Official Lyric Video) [7FZfhZh-fKY].mp3" id="42_crk28"]
+[ext_resource type="AudioStream" uid="uid://c5kq511iq3hcl" path="res://music/Jeremy Zucker - not ur friend (Official Video) [4uXXNdytJb4].mp3" id="43_mikum"]
+[ext_resource type="AudioStream" uid="uid://rmg4upvpumns" path="res://music/Jeremy Zucker - oh, mexico (Official Lyric Video) [-uxeu0MbNR0].mp3" id="44_i85ju"]
+[ext_resource type="AudioStream" uid="uid://gd52y64u562e" path="res://music/Jeremy Zucker - supercuts (Lyric Video) [5S-1rG3bgAA].mp3" id="45_id3ne"]
+[ext_resource type="AudioStream" uid="uid://blhivqy4fyknr" path="res://music/Jordy Searcy - Love & War in Your Twenties [9veE60bl-lQ].mp3" id="46_7a61c"]
+[ext_resource type="AudioStream" uid="uid://ddilywf37br6g" path="res://music/Jorja Smith - On My Mind (Acoustic) [Audio] [laFLX0z4IQA].mp3" id="47_160bu"]
+[ext_resource type="AudioStream" uid="uid://boijjlmtvtkpe" path="res://music/Lena&Linus - Universum groß (Official Video) [d3zviKACfSI].mp3" id="48_kbvah"]
+[ext_resource type="AudioStream" uid="uid://dtweiixwspqa1" path="res://music/Lorde - Secrets from a Girl (Who's Seen it All) [bRoVXGRm5-Q].mp3" id="49_e8dcu"]
+[ext_resource type="AudioStream" uid="uid://cg5dctyhw1g4q" path="res://music/Mastermind [teos2yMvkEA].mp3" id="50_2voki"]
+[ext_resource type="AudioStream" uid="uid://bxo4ikwj7522t" path="res://music/Maude Latour - Heaven (Official Visualizer) [FxqXd-lMkfE].mp3" id="51_ksv37"]
+[ext_resource type="AudioStream" uid="uid://mh1uf3a7ba7j" path="res://music/Nina Chuba - Unsicher (Official Music Video) [-irCMU9xt_Q].mp3" id="52_u48qs"]
+[ext_resource type="AudioStream" uid="uid://bhwhjf13o4oqs" path="res://music/Noah Kahan - All My Love (Official Lyric Video) [dqbXCAt5VV4].mp3" id="53_sq4g2"]
+[ext_resource type="AudioStream" uid="uid://vhl467aiy5ek" path="res://music/Noah Kahan - Stick Season [JKrDdsgXuso].mp3" id="54_paaql"]
+[ext_resource type="AudioStream" uid="uid://crqsn3t4y3t46" path="res://music/Olivia Dean - Dive (Acoustic) [YYlSa4M2zzM].mp3" id="55_vt2yb"]
+[ext_resource type="AudioStream" uid="uid://b7i5l71v4nxqc" path="res://music/Olivia Dean - Dive [NM4e606yFJg].mp3" id="56_wworr"]
+[ext_resource type="AudioStream" uid="uid://4gkva7wuu2e5" path="res://music/Olivia Dean - I've Seen It (Lyric Video) [_hgu16lRfbQ].mp3" id="57_nu83q"]
+[ext_resource type="AudioStream" uid="uid://bum5cqcsrdapk" path="res://music/Olivia Dean - So Easy (To Fall In Love) [3sur4BmjQt8].mp3" id="58_ogwt7"]
+[ext_resource type="AudioStream" uid="uid://dsi4yyr8n6h1a" path="res://music/Olivia Rodrigo - bad idea right？ (Official Video) [Dj9qJsJTsjQ].mp3" id="59_x1ojt"]
+[ext_resource type="AudioStream" uid="uid://4i3gpsh6sgs0" path="res://music/Olivia Rodrigo - drop dead (Official Music Video) [78wrful9cVU].mp3" id="60_jtodn"]
+[ext_resource type="AudioStream" uid="uid://dxvw4nhj2k0e1" path="res://music/Olivia Rodrigo - expectations (feat. Chappell Roan) (Official Music Video) [gsZauX8gwxo].mp3" id="61_w7bf5"]
+[ext_resource type="AudioStream" uid="uid://l60x8jln684y" path="res://music/Olivia Rodrigo - get him back! (Official Video) [ZsJ-BHohXRI].mp3" id="62_fayny"]
+[ext_resource type="AudioStream" uid="uid://dy2vcjx3t486w" path="res://music/Olivia Rodrigo - honeybee (Lyric Video) [60rlboK94mE].mp3" id="63_uav3n"]
+[ext_resource type="AudioStream" uid="uid://dpfbmmwbvaijp" path="res://music/Olivia Rodrigo - maggots for brains (Lyric Video) [lwiQSOaI_XE].mp3" id="64_0d470"]
+[ext_resource type="AudioStream" uid="uid://byxgso8d58wy4" path="res://music/Olivia Rodrigo - my way (Lyric Video) [aSWBaZi7UYc].mp3" id="65_5t0eg"]
+[ext_resource type="AudioStream" uid="uid://cnr8btj17m8gq" path="res://music/Olivia Rodrigo - obsessed (Official Music Video) [QXcjPySjdJU].mp3" id="66_qbncl"]
+[ext_resource type="AudioStream" uid="uid://dx2tstymmf30w" path="res://music/Olivia Rodrigo - stupid song (acoustic) [nukExJiF-y0].mp3" id="67_dbpt4"]
+[ext_resource type="AudioStream" uid="uid://d2e6qc6mpca5e" path="res://music/Olivia Rodrigo - stupid song (Official Music Video) [Rt9tW3cMLhI].mp3" id="68_alig8"]
+[ext_resource type="AudioStream" uid="uid://c07uw86cujogx" path="res://music/Olivia Rodrigo - the cure (Official Music Video) [B402rKl4bUg].mp3" id="69_7s0tp"]
+[ext_resource type="AudioStream" uid="uid://1hdogqr5yoap" path="res://music/Olivia Rodrigo - u + me = 🩷 (Lyric Video) [p-YnaSsGsPU].mp3" id="70_h5f85"]
+[ext_resource type="AudioStream" uid="uid://o7ijonvkiueg" path="res://music/One More Weekend - Maude Latour [XCel7NDgEUM].mp3" id="71_05wmp"]
+[ext_resource type="AudioStream" uid="uid://comme6w33g0so" path="res://music/RAYE - 'Click Clack Symphony.' feat. Hans Zimmer (Official Video) [HtVcltkn3HI].mp3" id="72_6rblu"]
+[ext_resource type="AudioStream" uid="uid://0puly6kvbp25" path="res://music/RAYE - The Thrill Is Gone. (Official Visualizer) [sZfzdklFtf0].mp3" id="73_6m2xt"]
+[ext_resource type="AudioStream" uid="uid://26dn2b4a11ql" path="res://music/Sabrina Carpenter - Goodbye (Official Lyric Video) [uV-w3fyWTuM].mp3" id="74_5l25r"]
+[ext_resource type="AudioStream" uid="uid://baxki0olce848" path="res://music/Sabrina Carpenter - House Tour (Official Video) [KWoTyfPsqbE].mp3" id="75_etcve"]
+[ext_resource type="AudioStream" uid="uid://v8hac52v2qnm" path="res://music/Sabrina Carpenter - Never Getting Laid (Official Lyric Video) [mljWcXuCoH4].mp3" id="76_sm23f"]
+[ext_resource type="AudioStream" uid="uid://bk8t7rj4i3w76" path="res://music/Sabrina Carpenter - Please Please Please [cF1Na4AIecM].mp3" id="77_bynob"]
+[ext_resource type="AudioStream" uid="uid://bc1o8x5hsti1e" path="res://music/Sabrina Carpenter - skinny dipping (Acoustic) [1zyu_Ygs3qI].mp3" id="78_qa6er"]
+[ext_resource type="AudioStream" uid="uid://bdf07v00ttcpr" path="res://music/Sabrina Carpenter - Tornado Warnings (Official Audio) [wP4JsTRPSsA].mp3" id="79_qydrl"]
+[ext_resource type="AudioStream" uid="uid://dq0i1vjmqdsir" path="res://music/That’s So True [W_YOJWZIjxo].mp3" id="80_gqfyq"]
+[ext_resource type="AudioStream" uid="uid://cthwkcesnin3h" path="res://music/The Bitch Is Back [toBzXCCYX2E].mp3" id="81_uev8g"]
+[ext_resource type="AudioStream" uid="uid://borl1dsquxqjd" path="res://music/The Driver Era - A Kiss (Official Video) ｜ The Driver Era [tIl34Bg6yt0].mp3" id="82_eu2a4"]
+[ext_resource type="AudioStream" uid="uid://7igeq2pki0yk" path="res://music/THE DRIVER ERA - When You Need A Man (Official Audio) [HFZroZtDBuM].mp3" id="83_432oq"]
+[ext_resource type="AudioStream" uid="uid://b7mrbw4awvl2v" path="res://music/The La's There she goes [eu2iv-vMKT8].mp3" id="84_nyi8b"]
+[ext_resource type="AudioStream" uid="uid://blf8jltld2e1x" path="res://music/Was dein Type？ [ui57URDF06w].mp3" id="85_fl56a"]
+[ext_resource type="AudioStream" uid="uid://iavaxrxeqdvq" path="res://music/Would You Be So Kind [5SVr4cayxIU].mp3" id="86_5dgjx"]
+[ext_resource type="AudioStream" uid="uid://d0dfehnhvikys" path="res://music/Zartmann x Ski Aggu - wie du manchmal fehlst (prod. by Dauner) [Pzaqfj1g_DE].mp3" id="87_md2v8"]
 
-[node name="Radio" unique_id=66513749 instance=ExtResource("1_mhdln")]
-anchors_preset = 11
-anchor_top = 0.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hcve"]
+
+[node name="Radio" type="Control" unique_id=1682673003]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-scale = Vector2(0.2, 0.2)
-size_flags_horizontal = 10
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("2_gkr3a")
-tracks = Array[AudioStream]([ExtResource("3_srlmd"), ExtResource("4_alygn"), ExtResource("5_ajrro"), ExtResource("6_ds2hd"), ExtResource("7_nosex"), ExtResource("8_nkk6k"), ExtResource("9_cmaik"), ExtResource("10_1e7g7"), ExtResource("11_2gui5"), ExtResource("12_p7jlh"), ExtResource("13_85uxv"), ExtResource("14_p5mit"), ExtResource("15_p4cno"), ExtResource("16_e2wna"), ExtResource("17_3vlyy")])
+tracks = Array[AudioStream]([ExtResource("3_srlmd"), ExtResource("4_alygn"), ExtResource("5_ajrro"), ExtResource("6_ds2hd"), ExtResource("7_nosex"), ExtResource("8_nkk6k"), ExtResource("9_cmaik"), ExtResource("10_1e7g7"), ExtResource("11_2gui5"), ExtResource("12_p7jlh"), ExtResource("13_85uxv"), ExtResource("14_p5mit"), ExtResource("15_p4cno"), ExtResource("16_e2wna"), ExtResource("17_3vlyy"), ExtResource("17_m6gs2"), ExtResource("18_agykp"), ExtResource("19_2l32y"), ExtResource("20_pprbx"), ExtResource("21_fpr8b"), ExtResource("22_l767b"), ExtResource("23_kbeoi"), ExtResource("24_rc7x1"), ExtResource("25_25udg"), ExtResource("26_bi1yp"), ExtResource("27_8xkrn"), ExtResource("28_78yt5"), ExtResource("29_7w4ub"), ExtResource("30_o4cou"), ExtResource("31_orhig"), ExtResource("32_mm6tr"), ExtResource("33_2gqqm"), ExtResource("34_462of"), ExtResource("35_4bvnd"), ExtResource("36_tn4gt"), ExtResource("37_l37kb"), ExtResource("38_ntae2"), ExtResource("39_sfto6"), ExtResource("40_hynjv"), ExtResource("41_2yif2"), ExtResource("42_crk28"), ExtResource("43_mikum"), ExtResource("44_i85ju"), ExtResource("45_id3ne"), ExtResource("46_7a61c"), ExtResource("47_160bu"), ExtResource("48_kbvah"), ExtResource("49_e8dcu"), ExtResource("50_2voki"), ExtResource("51_ksv37"), ExtResource("52_u48qs"), ExtResource("53_sq4g2"), ExtResource("54_paaql"), ExtResource("55_vt2yb"), ExtResource("56_wworr"), ExtResource("57_nu83q"), ExtResource("58_ogwt7"), ExtResource("59_x1ojt"), ExtResource("60_jtodn"), ExtResource("61_w7bf5"), ExtResource("62_fayny"), ExtResource("63_uav3n"), ExtResource("64_0d470"), ExtResource("65_5t0eg"), ExtResource("66_qbncl"), ExtResource("67_dbpt4"), ExtResource("68_alig8"), ExtResource("69_7s0tp"), ExtResource("70_h5f85"), ExtResource("71_05wmp"), ExtResource("72_6rblu"), ExtResource("73_6m2xt"), ExtResource("74_5l25r"), ExtResource("75_etcve"), ExtResource("76_sm23f"), ExtResource("77_bynob"), ExtResource("78_qa6er"), ExtResource("79_qydrl"), ExtResource("80_gqfyq"), ExtResource("81_uev8g"), ExtResource("82_eu2a4"), ExtResource("83_432oq"), ExtResource("84_nyi8b"), ExtResource("85_fl56a"), ExtResource("86_5dgjx"), ExtResource("87_md2v8")])
 
-[node name="CenterContainer" parent="." index="0" unique_id=518307628]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -792.5
-offset_top = -260.0
-offset_right = 792.5
-offset_bottom = 260.0
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1977426990]
+unique_name_in_owner = true
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer" parent_id_path=PackedInt32Array(809539320) index="0" unique_id=308283745]
+[node name="Panel" type="Panel" parent="." unique_id=650206192]
+custom_minimum_size = Vector2(500, 200)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_top = -200.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_0hcve")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1435127689]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="Title" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=732793732]
 layout_mode = 2
+size_flags_vertical = 10
 
-[node name="VBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" index="0" unique_id=1864096544]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/Title" unique_id=805556889]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer" index="0" unique_id=1826940142]
+[node name="TextureRect" type="TextureRect" parent="Panel/VBoxContainer/Title/VBoxContainer" unique_id=276815858]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+texture = ExtResource("18_63vmq")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="TextureRect" type="TextureRect" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer" index="0" unique_id=1586342177]
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/VBoxContainer/Title" unique_id=864474045]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer/Title/VBoxContainer2" unique_id=999549464]
 unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("2_2w2ck")
+text = "Café Bangers"
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer" index="1" unique_id=2079599875]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer2" index="0" unique_id=1106370209]
-layout_mode = 2
-
-[node name="Title" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer2/VBoxContainer" index="0" unique_id=2021842398]
+[node name="TrackName" type="Label" parent="Panel/VBoxContainer/Title/VBoxContainer2" unique_id=1960252139]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 30
-text = "Café Radio"
+text = "track name"
+clip_text = true
 
-[node name="TrackName" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer2/VBoxContainer" index="1" unique_id=2033723729]
+[node name="MusicStatus" type="Label" parent="Panel/VBoxContainer/Title/VBoxContainer2" unique_id=121800824]
+unique_name_in_owner = true
+layout_mode = 2
+text = "music staus
+"
+
+[node name="buttons" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=908630926]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_stretch_ratio = 0.2
+
+[node name="Previous" type="Button" parent="Panel/VBoxContainer/buttons" unique_id=733070994]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 50
-text = "mamonas assassinas"
+text = "Previous"
 
-[node name="MusicStatus" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/VBoxContainer/HBoxContainer2/VBoxContainer" index="2" unique_id=664006990]
+[node name="PlayPause" type="Button" parent="Panel/VBoxContainer/buttons" unique_id=1325857678]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "playing"
-
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" index="1" unique_id=940236747]
 layout_mode = 2
 size_flags_horizontal = 3
+text = "Play"
 
-[node name="Previous" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" index="0" unique_id=1882818907]
+[node name="Next" type="Button" parent="Panel/VBoxContainer/buttons" unique_id=493163069]
 unique_name_in_owner = true
 layout_mode = 2
-icon = ExtResource("2_bnebs")
+size_flags_horizontal = 3
+text = "Next"
 
-[node name="PlayPause" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" index="1" unique_id=2074674402]
-unique_name_in_owner = true
-layout_mode = 2
-icon = ExtResource("3_kpys8")
-
-[node name="Next" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2/HBoxContainer" index="2" unique_id=1048637776]
-unique_name_in_owner = true
-layout_mode = 2
-icon = ExtResource("2_bnebs")
-
-[node name="volume" type="HSlider" parent="CenterContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer2" index="2" unique_id=64208750]
-unique_name_in_owner = true
+[node name="vol" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=1493128036]
 layout_mode = 2
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." index="1" unique_id=95017139]
+[node name="Label" type="Label" parent="Panel/VBoxContainer/vol" unique_id=1286527821]
+layout_mode = 2
+text = "volume"
+
+[node name="volume" type="HSlider" parent="Panel/VBoxContainer/vol" unique_id=1002677105]
 unique_name_in_owner = true
-position = Vector2(-784.5, -527.9997)
-scale = Vector2(0.9999998, 0.9999998)
+layout_mode = 2
+size_flags_horizontal = 3

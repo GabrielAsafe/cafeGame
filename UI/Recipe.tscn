@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://ngwipxggwe1n"]
+
+[ext_resource type="Script" uid="uid://diq2om6qe0kt7" path="res://UI/scripts/RecipeBook.gd" id="1_qungj"]
+[ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_vblun"]
+[ext_resource type="Resource" uid="uid://b5t6avgtt4373" path="res://Recipes/Affogato.tres" id="3_gjhyu"]
+[ext_resource type="Resource" uid="uid://batf7w8jp3we4" path="res://Recipes/Burrito.tres" id="4_nwpyl"]
+[ext_resource type="Resource" uid="uid://bvln7cfi7hxs6" path="res://Recipes/Cappuccino.tres" id="5_onnvu"]
+[ext_resource type="Resource" uid="uid://cnrh3140ondpf" path="res://Recipes/Croquete.tres" id="6_o063k"]
+[ext_resource type="Resource" uid="uid://bx3lrj1fwbrsn" path="res://Recipes/DuckPastry.tres" id="7_bq6fb"]
+[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="8_q53a5"]
+[ext_resource type="Resource" uid="uid://cyphag63vmg2f" path="res://Recipes/EspressoTonic.tres" id="9_r6am3"]
+[ext_resource type="Resource" uid="uid://cxu38qk0lq6x7" path="res://Recipes/GreenSeawead.tres" id="10_sni4p"]
+[ext_resource type="Resource" uid="uid://ybx1al5elhfx" path="res://Recipes/HotChocolate.tres" id="11_hd0ag"]
+[ext_resource type="Resource" uid="uid://b6h5wcf50ewmr" path="res://Recipes/HotDogs.tres" id="12_pgepg"]
+[ext_resource type="Resource" uid="uid://colamhle3c6aw" path="res://Recipes/IcedLatte.tres" id="13_vojmb"]
+[ext_resource type="Resource" uid="uid://dwqtmmi8i4wa2" path="res://Recipes/Latte.tres" id="14_mscru"]
+[ext_resource type="Resource" uid="uid://phoipgelvxae" path="res://Recipes/Macchiato.tres" id="15_unlih"]
+[ext_resource type="Resource" uid="uid://d10t3haxbwfah" path="res://Recipes/Mocha.tres" id="16_7qrvl"]
+[ext_resource type="Resource" uid="uid://biw37ghin7c88" path="res://Recipes/PastaAlPesto.tres" id="17_3ijwa"]
+[ext_resource type="Resource" uid="uid://bqpifnxtntxds" path="res://Recipes/PestoToasts.tres" id="18_lu7ir"]
+[ext_resource type="Resource" uid="uid://dq4w4vxvx1rbp" path="res://Recipes/RiceSalad.tres" id="19_xqdaj"]
+[ext_resource type="Resource" uid="uid://beby0iq6tvb0j" path="res://Recipes/Tacos.tres" id="20_uiy46"]
+[ext_resource type="Resource" uid="uid://cpfjgeaqead83" path="res://Recipes/TacosBow.tres" id="21_4a2lx"]
+[ext_resource type="Resource" uid="uid://csdsp2sys3m7c" path="res://Recipes/Toasts.tres" id="22_rrmia"]
+[ext_resource type="Resource" uid="uid://dptm0vx1gafel" path="res://Recipes/VanillaIce.tres" id="23_4bko2"]
+[ext_resource type="Resource" uid="uid://dmpiwt1veec52" path="res://Recipes/VanillaIceCoup.tres" id="24_yk8p3"]
+[ext_resource type="Texture2D" uid="uid://cpqis3rn8ox3i" path="res://images/cozy_cafe_assets/UI/book.jpg" id="25_gjhyu"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwpyl"]
+texture = ExtResource("25_gjhyu")
+region_rect = Rect2(11.592045, 29.83049, 439.40808, 298.51855)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gjhyu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nwpyl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Recipe" type="Control" unique_id=135965535]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qungj")
+recipes = Array[ExtResource("2_vblun")]([ExtResource("3_gjhyu"), ExtResource("4_nwpyl"), ExtResource("5_onnvu"), ExtResource("6_o063k"), ExtResource("7_bq6fb"), ExtResource("8_q53a5"), ExtResource("9_r6am3"), ExtResource("10_sni4p"), ExtResource("11_hd0ag"), ExtResource("12_pgepg"), ExtResource("13_vojmb"), ExtResource("14_mscru"), ExtResource("15_unlih"), ExtResource("16_7qrvl"), ExtResource("17_3ijwa"), ExtResource("18_lu7ir"), ExtResource("19_xqdaj"), ExtResource("20_uiy46"), ExtResource("21_4a2lx"), ExtResource("22_rrmia"), ExtResource("23_4bko2"), ExtResource("24_yk8p3")])
+
+[node name="Panel" type="Panel" parent="." unique_id=523134203]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -250.0
+offset_right = 250.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nwpyl")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1749918933]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_top = 21
+theme_override_constants/margin_bottom = -92
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=1102727202]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 2
+
+[node name="recipe_area" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=65248117]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=86061804]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="header" type="HBoxContainer" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=150430767]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2/header" unique_id=1403325296]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "tutylo"
+
+[node name="Price" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2/header" unique_id=494122475]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "preço"
+
+[node name="main" type="HBoxContainer" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1031504726]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 200)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2/main" unique_id=495159116]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextEdit" type="TextEdit" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2/main" unique_id=866234917]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_gjhyu")
+
+[node name="ItemList" type="ItemList" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1372376445]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 300)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_nwpyl")
+item_count = 3
+item_0/text = "asd"
+item_1/text = "asdasd"
+item_2/text = "asdasdasd"

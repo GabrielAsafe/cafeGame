@@ -4,9 +4,10 @@ extends Node
 
 signal decorating_changed(enabled: bool)
 
-const RECIPE_BOOK = preload("res://UI/RecipeBook.tscn")
-const FURNITURE_BOOK = preload("res://UI/FurnitureBook.tscn")
-const ORDER_UI = preload("res://UI/HudOrders.tscn")
+const RECIPE_BOOK = preload("res://UI/Recipe.tscn")
+const FURNITURE_BOOK = preload("res://UI/Furniture.tscn")
+const ORDER_UI = preload("res://UI/Order.tscn")
+const AUDIO_UI = preload("res://UI/Radio.tscn")
 
 
 enum GameState {
@@ -19,6 +20,7 @@ enum GameState {
 var recipe_book: Control
 var furniture_book: Control
 var order_ui:Control
+var audioManager:Control
 var current_state: GameState = GameState.PLAYING
 var money: int = 0
 
@@ -37,11 +39,19 @@ func setup(ui_layer: CanvasLayer) -> void:
 	order_ui = ORDER_UI.instantiate()
 	ui_layer.add_child(order_ui)
 	order_ui.hide()
+	
+	audioManager = AUDIO_UI.instantiate()
+	ui_layer.add_child(audioManager)
+	audioManager.hide()
+	
+func _setAudioListener(p:Player):
+	audioManager._setAudio(p)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("order"):	
 		order_ui.visible = not order_ui.visible
-	
+	if event.is_action_pressed("music"):	
+		audioManager.visible = not audioManager.visible	
 	#if event.is_action_pressed("inventary"):
 		#print("inventary")
 	#if event.is_action_pressed("client"):

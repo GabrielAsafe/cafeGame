@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cuashxgd77ane"]
+
+[ext_resource type="Script" uid="uid://cavs13i87162i" path="res://UI/scripts/HudOrders.gd" id="1_2xh6i"]
+
+[node name="Orders" type="Control" unique_id=402029185]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2xh6i")
+
+[node name="Panel" type="Panel" parent="." unique_id=475189899]
+custom_minimum_size = Vector2(300, 500)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -500.0
+offset_bottom = 500.0
+grow_horizontal = 0
+
+[node name="Steps" type="VBoxContainer" parent="Panel" unique_id=694771127]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="ItemList" type="ItemList" parent="Panel/Steps" unique_id=658434422]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3

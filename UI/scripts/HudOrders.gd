@@ -2,13 +2,11 @@ class_name HudOrders
 extends Control
 
 
-@onready var ui_order =%Orders
-@onready var ui_steps =%ItemList
+@onready var ui_order:VBoxContainer =%Steps
+@onready var ui_steps:ItemList =%ItemList
 
 var orders:Array[Order]
 var trackedOrders:Array[Order]
-
-
 
 func _ready() -> void:	
 	
