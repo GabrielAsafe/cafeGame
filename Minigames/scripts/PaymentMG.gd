@@ -26,12 +26,17 @@ func _on_on_pressed() -> void:
 	timer.one_shot = true
 	on.disabled = true
 	timer.start(get_duration())
+	play_sound(3.0)
 
 func _on_cancel_pressed() -> void:
 	timer.stop()
+	stop_sound()
 	cancel()
+	
 
 
 func _on_timer_timeout() -> void:
 	progress.value = 100
+	stop_sound()
 	finish()
+	

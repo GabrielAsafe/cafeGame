@@ -14,7 +14,10 @@ var images:Array[Texture2D]
 @onready var animation_slot: Control = %AnimationSlot
 @onready var label:Label = %Label
 @onready var content:VBoxContainer = %content
+@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
+
+	
 var finished: bool = false
 var recipe_context: Recipe
 var expected_ingredient: Resource
@@ -107,3 +110,9 @@ func set_station_level(level: int) -> void:
 
 func get_duration() -> float:
 	return maxf(0.01, base_duration / station_level)
+
+func play_sound(start:int = 0) -> void:
+	audio.play(start)
+
+func stop_sound() -> void:
+	audio.stop()

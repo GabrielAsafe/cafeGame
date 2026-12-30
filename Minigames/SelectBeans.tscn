@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_g34uj"]
 [ext_resource type="Script" uid="uid://dg2qr4ct6ukdt" path="res://Minigames/scripts/SelectBeansMG.gd" id="2_7imiq"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/select_beans/animation.tres" id="3_7imiq"]
+[ext_resource type="AudioStream" uid="uid://bu2llw4axx24y" path="res://Audio/Stations/ingredient/336481__faulkin__coinsslide_03.wav" id="4_aj1ir"]
 
 [node name="SelectBeans" unique_id=1832348019 instance=ExtResource("1_g34uj")]
 script = ExtResource("2_7imiq")
@@ -10,7 +11,7 @@ script = ExtResource("2_7imiq")
 [node name="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="0" unique_id=797282958]
 text = "Select Beans"
 
-[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1447792113) index="1" unique_id=444467282]
+[node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnimationSlot" parent_id_path=PackedInt32Array(1456100981) index="0" unique_id=444467282]
 sprite_frames = ExtResource("3_7imiq")
 
 [node name="Button" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="0" unique_id=445494003]
@@ -27,3 +28,6 @@ text = "House Blend"
 layout_mode = 2
 size_flags_vertical = 3
 text = "Robusta"
+
+[node name="AudioStreamPlayer2D" parent="." index="1" unique_id=570765975]
+stream = ExtResource("4_aj1ir")

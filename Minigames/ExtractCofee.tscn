@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_4rls7"]
 [ext_resource type="Script" uid="uid://b7yan4voi2tgr" path="res://Minigames/scripts/ExtractCoffeMG.gd" id="2_4rls7"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/extract/animation.tres" id="3_kruti"]
+[ext_resource type="AudioStream" uid="uid://cjp8tb1wa5ux0" path="res://Audio/Stations/ExtractCoffee/espresso_machine.mp3" id="4_uvsg6"]
 
 [node name="ExtractCoffe" unique_id=1832348019 instance=ExtResource("1_4rls7")]
 script = ExtResource("2_4rls7")
@@ -31,3 +32,6 @@ text = "Exit"
 
 [node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=1054054280]
 unique_name_in_owner = true
+
+[node name="AudioStreamPlayer2D" parent="." index="1" unique_id=570765975]
+stream = ExtResource("4_uvsg6")
