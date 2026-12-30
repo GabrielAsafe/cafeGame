@@ -90,7 +90,6 @@ func _open_minigame(recipe: Recipe = null, step_index: int = -1) -> void:
 
 	_minigame.completed.connect(_on_minigame_completed,	CONNECT_ONE_SHOT)
 	_minigame.cancelled.connect(_cancel_minigame,CONNECT_ONE_SHOT)
-	_minigame.configure_step(recipe, step_index)
 	_minigame.set_station_level(level + 1)
 	ui_layer.add_child(_minigame)
 	_minigame.start_animation()

@@ -16,16 +16,12 @@ func _on_on_pressed() -> void:
 		return
 	progress.value = 0
 	timer.one_shot = true
-	set_waitTime()
 	on.disabled = true
-	timer.start()
+	timer.start(get_duration())
 
 func _on_cancel_pressed() -> void:
 	timer.stop()
 	cancel()
-
-func set_waitTime() -> void:
-	timer.wait_time = 10/stationLevel
 
 func _on_timer_timeout() -> void:
 	progress.value = 100

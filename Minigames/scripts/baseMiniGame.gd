@@ -8,6 +8,8 @@ signal cancelled
 @export
 var images:Array[Texture2D]
 
+@export var base_duration: float = 10.0
+
 @onready var icon:AnimatedSprite2D = %AnimatedSprite2D
 @onready var animation_slot: Control = %AnimationSlot
 @onready var label:Label = %Label
@@ -18,7 +20,7 @@ var recipe_context: Recipe
 var expected_ingredient: Resource
 # Keep the animated illustration; hover displays the ingredient in the corner.
 var ingredient_preview: TextureRect
-var stationLevel:int = 1
+var station_level: int = 1
 
 func configure_step(recipe: Recipe, step_index: int) -> void:
 	recipe_context = recipe
@@ -82,7 +84,7 @@ func _layout_animation() -> void:
 	var fit = minf(animation_slot.size.x / image_size.x, animation_slot.size.y / image_size.y)
 	icon.centered = true
 	icon.scale = Vector2.ONE * fit
-	icon.position = animation_slot.position + animation_slot.size * 0.5
+	icon.position = animation_slot.size * 0.5
 
 
 #
@@ -100,7 +102,8 @@ func _layout_animation() -> void:
 		#ingredient_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	#ingredient_preview.texture = texture
 
-var station_level: int = 1
-
 func set_station_level(level: int) -> void:
-	station_level = level
+	station_level = maxi(1, level)
+
+func get_duration() -> float:
+	return maxf(0.01, base_duration / station_level)

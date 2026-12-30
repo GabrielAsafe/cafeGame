@@ -15,8 +15,7 @@ func _on_button_pressed() -> void:
 		return
 	progress.value = 0
 	timer.one_shot = true
-	set_waitTime()
-	timer.start()
+	timer.start(get_duration())
 
 
 func _on_button_2_pressed() -> void:
@@ -26,6 +25,3 @@ func _on_button_2_pressed() -> void:
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
-	
-func set_waitTime() -> void:
-	timer.wait_time = 10/stationLevel
