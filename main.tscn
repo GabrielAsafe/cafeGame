@@ -25,3 +25,5 @@ _managers = Array[PackedScene]([ExtResource("2_kek77"), ExtResource("3_4c57u"), 
 [node name="Managers" type="Node" parent="." unique_id=328273000]
 
 [node name="Rooms" type="Node2D" parent="." unique_id=1840634702]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1756074984]

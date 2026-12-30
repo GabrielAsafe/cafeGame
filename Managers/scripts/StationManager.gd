@@ -60,7 +60,10 @@ func register_station(station: BaseStation) -> void:
 	if not station.minigame_closed.is_connected(reset_minigame):
 		station.minigame_closed.connect(reset_minigame)
 		
-	station.ask_upgrade.connect(_verify_upgradable.bind(station))
+	var upgrade_callback = _verify_upgradable.bind(station)
+
+	if not station.ask_upgrade.is_connected(upgrade_callback):
+		station.ask_upgrade.connect(upgrade_callback)
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:

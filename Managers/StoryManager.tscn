@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cw2u356xosq45"]
+
+[ext_resource type="Script" uid="uid://cnl242ienpaii" path="res://Managers/scripts/StoryManager.gd" id="1_a5sht"]
+
+[node name="StoryManager" type="Node" unique_id=1285920525]
+script = ExtResource("1_a5sht")

@@ -10,6 +10,7 @@ extends Node2D
 @onready var managers= $Managers
 @onready var furniture = $Furniture
 @onready var rooms: Node2D = $Rooms
+@onready var lighting: CanvasModulate = $CanvasModulate
 
 # Manager references
 var entity_manager: EntityManager
@@ -80,13 +81,12 @@ func _ready() -> void:
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)
-
 	scene_manager.room_changed.connect(furniture_manager.register_room)
-
 	order_manager.setup(game_manager.recipe_book, game_manager.order_ui)
 	scene_manager.setup(rooms, entity_manager.player)
 	
-	
+	#canvas
+	time_manager.period_changed.connect(_on_period_changed)
 	
 func _on_customer_created(customer: Customer) -> void:
 	customer.arrived_at_counter.connect(order_manager.append_order_on_customer,CONNECT_ONE_SHOT)
@@ -95,7 +95,27 @@ func _on_customer_created(customer: Customer) -> void:
 
 
 
+func _on_period_changed(period: TimeManager.Period) -> void:
+	var target_color: Color
 
+	match period:
+		TimeManager.Period.MORNING:
+			target_color = Color("#ffffff")
+
+		TimeManager.Period.AFTERNOON:
+			target_color = Color("#ffce95")
+
+		TimeManager.Period.EVENING:
+			target_color = Color("#626b9c")
+
+		_:
+			return
+
+	var tween = create_tween()
+	tween.tween_property(lighting, "color", target_color, 5.0)
+			
+			
+			
 func _on_order_finished(order: Order) -> void:
 	game_manager.add_money(order.element.price)
 	game_manager.add_xp(1)

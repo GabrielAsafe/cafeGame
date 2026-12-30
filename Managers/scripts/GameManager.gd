@@ -84,6 +84,8 @@ func try_spend_money(amount: int) -> bool:
 
 	money -= amount
 	money_changed.emit(money)
+	money_changed.connect(gameHud.set_money)
+	progression_changed.connect(gameHud.update_progression)
 
 	return true
 
@@ -99,12 +101,9 @@ func add_xp(amount: int) -> void:
 		level += 1
 		level_changed.emit(level)
 
-	gameHud.update_progression(level, xp, get_required_xp())
 	progression_changed.emit(level, xp, get_required_xp())
 
 
 func add_money(amount: int) -> void:
 	money += amount
-
-	gameHud.set_money(money)
 	money_changed.emit(money)

@@ -26,7 +26,7 @@ var entity_container: Node
 var spawn_position: Vector2
 var current_room: Room
 
-var max_customers: Array[int] = [4,9,3]
+var max_customers: Array[int] = [4,6,3]
 var spawn_interval: Array[int]= [25,18,20]
 var curren_max:int = 1
 

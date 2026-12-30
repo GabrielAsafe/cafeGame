@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cx6wre2hc04il"]
+
+[ext_resource type="Script" uid="uid://dqyk77xar1tlp" path="res://Managers/scripts/DialogManager.gd" id="1_kspvx"]
+
+[node name="DialogManager" type="Node" unique_id=722600171]
+script = ExtResource("1_kspvx")

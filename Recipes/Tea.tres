@@ -10,7 +10,7 @@ script = ExtResource("4_artk8")
 recipe_name = "Tea"
 description = "Defnitelly a tea"
 ingredients = Array[Resource]([ExtResource("1_563b6")])
-steps = Array[int]([11, 6, 8])
+steps = Array[int]([0, 0])
 step_ingredients = {
 5: ExtResource("3_faitd")
 }

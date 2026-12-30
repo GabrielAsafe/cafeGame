@@ -4,13 +4,3 @@
 
 [node name="TimeManager" type="Node" unique_id=1945526490]
 script = ExtResource("1_6hmrr")
-
-[node name="Morning" type="Timer" parent="." unique_id=993167332]
-
-[node name="Afternoon" type="Timer" parent="." unique_id=2026585059]
-
-[node name="Evening" type="Timer" parent="." unique_id=1851155772]
-
-[connection signal="timeout" from="Morning" to="." method="_on_morning_timeout"]
-[connection signal="timeout" from="Afternoon" to="." method="_on_afternoon_timeout"]
-[connection signal="timeout" from="Evening" to="." method="_on_evening_timeout"]
