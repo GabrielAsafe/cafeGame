@@ -8,7 +8,7 @@ extends Control
 @onready var money: Label = %money
 @onready var progress: ProgressBar = %ProgressBar
 @onready var goal: Label = %currAmnt
-
+@onready var clock: Label = %Clock
 
 # Public methods
 func set_description(value: String) -> void:
@@ -40,3 +40,6 @@ func update_progression(level: int, xp: int, required_xp: int) -> void:
 	set_lvl("Level %d" % level)
 	set_goal("%d / %d EXP" % [xp, required_xp])
 	set_progress(xp, required_xp)
+
+func set_time(hour: int, minute: int) -> void:
+	clock.text = "%02d:%02d" % [hour, minute]

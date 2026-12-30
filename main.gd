@@ -19,6 +19,7 @@ var inventory_manager: InventoryManager
 var order_manager: OrderManager
 var game_manager:GameManager
 var scene_manager:SceneManager
+var time_manager:TimeManager
 
 
 
@@ -42,6 +43,9 @@ func _ready() -> void:
 			game_manager = instance
 		elif  instance is SceneManager:
 			scene_manager = instance
+		elif instance is TimeManager:
+			time_manager = instance
+		
 
 	#spawn entities
 	if is_instance_valid(entity_manager):
@@ -66,6 +70,13 @@ func _ready() -> void:
 	scene_manager.room_changing.connect(_on_room_changing)
 	order_manager.order_finished.connect(_on_order_finished)
 	station_manager.upgrade_attempt.connect(_on_upgrade_attempt)
+	time_manager.time_changed.connect(game_manager.gameHud.set_time)
+	time_manager.period_changed.connect(entity_manager.update_spawn_values)
+
+	game_manager.gameHud.set_time(
+		time_manager.hour,
+		time_manager.minute
+	)	
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)

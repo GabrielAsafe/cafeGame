@@ -11,6 +11,5 @@ customerScene = ExtResource("3_7sije")
 customerSprites = Array[Texture2D]([null, null, null, null])
 
 [node name="Timer" type="Timer" parent="." unique_id=1539152434]
-wait_time = 2.5109999999999997
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

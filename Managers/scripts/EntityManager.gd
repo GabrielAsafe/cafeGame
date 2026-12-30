@@ -15,7 +15,8 @@ enum EntityType {PLAYER,CUSTOMER}
 @export_group("Customers")
 @export var customerScene: PackedScene
 @export var customerSprites:Array[Texture2D]
-@export var max_customers: int = 5
+
+
 @export var queue_spacing: float = 120.0
 @onready var spawn_timer: Timer =$Timer
 
@@ -25,11 +26,16 @@ var entity_container: Node
 var spawn_position: Vector2
 var current_room: Room
 
+var max_customers: Array[int] = [4,9,3]
+var spawn_interval: Array[int]= [25,18,20]
+var curren_max:int = 1
+
 
 
 func setup(container: Node, position: Vector2) -> void:
 	entity_container = container
 	spawn_position = position
+	update_spawn_values(TimeManager.Period.MORNING)
 
 func start_spawning() -> void:
 	spawn_timer.start()
@@ -66,8 +72,26 @@ func remove_customer(_customer: Customer) -> void:
 func generateCustomer():
 	return (customerScene if customerScene != null else customer).instantiate() as Customer
 
+func update_spawn_values(period:TimeManager.Period)->void:
+
+	match period:
+		TimeManager.Period.MORNING:
+			curren_max = max_customers[0]
+			spawn_timer.wait_time = spawn_interval[0]
+
+		TimeManager.Period.AFTERNOON:
+			curren_max = max_customers[1]
+			spawn_timer.wait_time = spawn_interval[1]
+
+		TimeManager.Period.EVENING:
+			curren_max = max_customers[2]
+			spawn_timer.wait_time = spawn_interval[2]
+		_:
+			print("Unknown period")
+
 func _on_timer_timeout() -> void:
-	if not is_instance_valid(entity_container) or customers.size() >= max_customers:
+	#valida que horas são 
+	if not is_instance_valid(entity_container) or customers.size() >= curren_max:
 		return
 
 	spawn_entity(

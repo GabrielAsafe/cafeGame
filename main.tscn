@@ -8,10 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://svoegm1wgqvj" path="res://Managers/OrderManager.tscn" id="6_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://cmlgwn362cmdc" path="res://Managers/StationManager.tscn" id="7_w48qg"]
 [ext_resource type="PackedScene" uid="uid://cdb06b61vccx2" path="res://Managers/SceneManager.tscn" id="8_vivmo"]
+[ext_resource type="PackedScene" uid="uid://dl7l1vewu6sq2" path="res://Managers/TimeManager.tscn" id="9_kek77"]
 
 [node name="World" type="Node2D" unique_id=399480744]
 script = ExtResource("1_5vw27")
-_managers = Array[PackedScene]([ExtResource("2_kek77"), ExtResource("3_4c57u"), ExtResource("4_efxa6"), ExtResource("5_dg77c"), ExtResource("6_ycdy4"), ExtResource("7_w48qg"), ExtResource("8_vivmo")])
+_managers = Array[PackedScene]([ExtResource("2_kek77"), ExtResource("3_4c57u"), ExtResource("4_efxa6"), ExtResource("5_dg77c"), ExtResource("6_ycdy4"), ExtResource("7_w48qg"), ExtResource("8_vivmo"), ExtResource("9_kek77")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1163332882]
 
