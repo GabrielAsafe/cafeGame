@@ -83,16 +83,18 @@ func _on_customer_created(customer: Customer) -> void:
 	scene_manager.append_route_to_customer(customer)
 
 
+
+
 func _on_order_finished(order: Order) -> void:
 	game_manager.add_money(order.element.price)
+	game_manager.add_xp(1)
 	station_manager.insert_dishes()
 	entity_manager.send_customer_away(order.customer)
+	
 	var next_order = order_manager.get_next_pending_order()
-
 	if next_order != null:
 		station_manager.start_preparation(next_order)
-		
-	
+
 
 func _on_room_changing() -> void:
 	station_manager.suspend_room()

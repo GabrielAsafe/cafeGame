@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://co70el5ivjpaj"]
+
+[ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="2_26tw6"]
+
+[resource]
+script = ExtResource("2_26tw6")
+ingredient_name = "herb"

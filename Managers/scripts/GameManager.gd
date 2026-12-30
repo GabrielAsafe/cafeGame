@@ -3,12 +3,15 @@ class_name GameManager
 extends Node
 
 signal decorating_changed(enabled: bool)
+signal progression_changed(level: int, xp: int, required_xp: int)
+signal level_changed(level: int)
+signal money_changed(amount: int)
 
 const RECIPE_BOOK = preload("res://UI/Recipe.tscn")
 const FURNITURE_BOOK = preload("res://UI/Furniture.tscn")
 const ORDER_UI = preload("res://UI/Order.tscn")
 const AUDIO_UI = preload("res://UI/Radio.tscn")
-
+const GAMEHUD = preload("res://UI/BaseHud.tscn")
 
 enum GameState {
 	PLAYING,
@@ -17,14 +20,15 @@ enum GameState {
 	MENU
 }
 
-var recipe_book: Control
-var furniture_book: Control
-var order_ui:Control
-var audioManager:Control
+var recipe_book: RecipeBook
+var furniture_book: FurnitureBook
+var order_ui:HudOrders
+var audioManager:RadioUI
+var gameHud:BaseHud
 var current_state: GameState = GameState.PLAYING
 var money: int = 0
-
-
+var level: int = 1
+var xp: int = 0
 
 #instancia todos os menus
 func setup(ui_layer: CanvasLayer) -> void:
@@ -43,6 +47,12 @@ func setup(ui_layer: CanvasLayer) -> void:
 	audioManager = AUDIO_UI.instantiate()
 	ui_layer.add_child(audioManager)
 	audioManager.hide()
+	
+	gameHud = GAMEHUD.instantiate()
+	ui_layer.add_child(gameHud)
+	gameHud.update_progression(level, xp, get_required_xp())
+	gameHud.set_money(money)
+	
 	
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,5 +79,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 
+func get_required_xp() -> int:
+	return 3 + (level - 1) * 2
+
+
+func add_xp(amount: int) -> void:
+	xp += amount
+
+	while xp >= get_required_xp():
+		xp -= get_required_xp()
+		level += 1
+		level_changed.emit(level)
+
+	gameHud.update_progression(level, xp, get_required_xp())
+	progression_changed.emit(level, xp, get_required_xp())
+
+
 func add_money(amount: int) -> void:
 	money += amount
+
+	gameHud.set_money(money)
+	money_changed.emit(money)
