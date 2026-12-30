@@ -20,7 +20,15 @@ func _ready() -> void:
 	create_recipe_buttons()
 
 
+func set_level(new_level: int) -> void:
+	current_level = new_level
 
+	for child in recipe_area.get_children():
+		recipe_area.remove_child(child)
+		child.queue_free()
+
+	create_recipe_buttons()
+	
 func get_available_recipes() -> Array[Recipe]:
 	var available: Array[Recipe] = []
 	for recipe in recipes:

@@ -35,6 +35,7 @@ func setup(ui_layer: CanvasLayer) -> void:
 	recipe_book = RECIPE_BOOK.instantiate()
 	ui_layer.add_child(recipe_book)
 	recipe_book.hide()
+	level_changed.connect(recipe_book.set_level)
 	
 	furniture_book = FURNITURE_BOOK.instantiate()
 	ui_layer.add_child(furniture_book)
@@ -77,7 +78,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_instance_valid(recipe_book):
 			recipe_book.visible = not recipe_book.visible
 
+func try_spend_money(amount: int) -> bool:
+	if amount < 0 or money < amount:
+		return false
 
+	money -= amount
+	money_changed.emit(money)
+
+	return true
 
 func get_required_xp() -> int:
 	return 3 + (level - 1) * 2

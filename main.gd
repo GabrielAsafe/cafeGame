@@ -65,7 +65,7 @@ func _ready() -> void:
 	order_manager.order_created.connect(station_manager.start_preparation)
 	scene_manager.room_changing.connect(_on_room_changing)
 	order_manager.order_finished.connect(_on_order_finished)
-	
+	station_manager.upgrade_attempt.connect(_on_upgrade_attempt)
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)
@@ -100,3 +100,12 @@ func _on_room_changing() -> void:
 	station_manager.suspend_room()
 	furniture_manager.suspend_room()
 	entity_manager.suspend_room()
+	
+func _on_upgrade_attempt(station: BaseStation, price: int) -> void:
+	if not station.can_upgrade():
+		return
+
+	if game_manager.try_spend_money(price):
+		station.upgrade()
+	else:
+		print("Not enough money")

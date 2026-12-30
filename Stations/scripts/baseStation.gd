@@ -7,6 +7,7 @@ signal minigame_opened
 signal step_completed(step: int)
 signal minigame_closed
 
+signal ask_upgrade
 
 
 # Exports
@@ -24,6 +25,7 @@ var ui_layer: CanvasLayer
 var can_interact: bool = false
 var level: int = 0
 var _minigame: BaseMiniGame
+var upgradePrice:Array[int] =[35,50]
 
 # Node references
 @onready var hitbox: Area2D = $Hitbox
@@ -45,9 +47,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		interacted.emit()
 		
 	if can_interact and event.is_action_pressed("upgrade"):
-		upgrade()
+		if can_upgrade():
+			ask_upgrade.emit()
 		
-		
+func can_upgrade() -> bool:
+	return level < sprites.size() - 1 and level < upgradePrice.size()		
 
 # Public methods
 func upgrade() -> void:

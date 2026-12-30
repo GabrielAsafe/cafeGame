@@ -9,6 +9,8 @@ signal preparation_finished(order: Order)
 signal interaction_started
 signal interaction_finished
 
+signal upgrade_attempt(station:BaseStation, price:int )
+
 @export var station_scenes: Array[PackedScene]
 
 #Variables
@@ -27,8 +29,19 @@ func setup(canvas: CanvasLayer) -> void:
 	for node in get_tree().get_nodes_in_group("stations"):
 		if node is BaseStation:
 			register_station(node)
+			
 
 
+func _verify_upgradable(station: BaseStation) -> void:
+	if not station.can_upgrade():
+		return
+
+	upgrade_attempt.emit(
+		station,
+		station.upgradePrice[station.level]
+	)
+	
+	
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
 	if station is CleanStation:
@@ -46,6 +59,8 @@ func register_station(station: BaseStation) -> void:
 	
 	if not station.minigame_closed.is_connected(reset_minigame):
 		station.minigame_closed.connect(reset_minigame)
+		
+	station.ask_upgrade.connect(_verify_upgradable.bind(station))
 
 func start_preparation(order: Order) -> void:
 	if active_order != null:
