@@ -2,24 +2,19 @@
 
 [ext_resource type="Script" uid="uid://cf3n8mirkk1l5" path="res://Stations/scripts/baseStation.gd" id="1_32lnb"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_66iqv"]
-radius = 202.45895
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66iqv"]
+size = Vector2(262, 436)
 
 [node name="BaseStation" type="Node2D" unique_id=463675002 groups=["stations"]]
 z_index = 2
 script = ExtResource("1_32lnb")
-label_text = null
-step = null
-sprites = null
-_station_scale = null
-station_sounds = null
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=93348772]
 unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1595759462]
-position = Vector2(0.25, 83.75)
-shape = SubResource("CircleShape2D_66iqv")
+position = Vector2(0, 193)
+shape = SubResource("RectangleShape2D_66iqv")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
 unique_name_in_owner = true

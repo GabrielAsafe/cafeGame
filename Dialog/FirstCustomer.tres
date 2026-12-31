@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://385mv4xih1vu"]
+
+[ext_resource type="Texture2D" uid="uid://bmp2qip2rk406" path="res://images/cozy_cafe_assets/characters/customer_01/idle/down/frame_01.png" id="1_2ak7x"]
+[ext_resource type="Script" uid="uid://dqudqbdxjbjnm" path="res://Dialog/Dialog.gd" id="2_1y5vl"]
+
+[resource]
+script = ExtResource("2_1y5vl")
+dialogue_id = "01"
+character_name = "ananas"
+portrait = ExtResource("1_2ak7x")
+lines = Array[String](["olá eu sou um abacaxi", "uma esponja mora dentro de mim"])

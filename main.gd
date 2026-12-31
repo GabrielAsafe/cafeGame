@@ -21,7 +21,8 @@ var order_manager: OrderManager
 var game_manager:GameManager
 var scene_manager:SceneManager
 var time_manager:TimeManager
-
+var dialog_manager: DialogManager
+var story_manager: StoryManager
 
 
 
@@ -46,6 +47,10 @@ func _ready() -> void:
 			scene_manager = instance
 		elif instance is TimeManager:
 			time_manager = instance
+		elif instance is DialogManager:
+			dialog_manager = instance
+		elif instance is StoryManager:
+			story_manager = instance
 		
 
 	#spawn entities
@@ -58,8 +63,9 @@ func _ready() -> void:
 	
 	#Canvas
 	game_manager.setup(canvas)
+	dialog_manager.setup(canvas)
 	station_manager.setup(canvas)
-	
+
 	#signals
 	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
 	game_manager.state_changed.connect(_on_game_state_changed)
@@ -74,11 +80,12 @@ func _ready() -> void:
 	station_manager.upgrade_attempt.connect(_on_upgrade_attempt)
 	time_manager.time_changed.connect(game_manager.gameHud.set_time)
 	time_manager.period_changed.connect(entity_manager.update_spawn_values)
+	game_manager.gameHud.set_time(time_manager.hour,time_manager.minute)
+	story_manager.dialogue_requested.connect(_on_dialogue_requested)
 
-	game_manager.gameHud.set_time(
-		time_manager.hour,
-		time_manager.minute
-	)	
+	dialog_manager.dialogue_started.connect(_on_dialogue_started)
+
+	dialog_manager.dialogue_finished.connect(_on_dialogue_finished)
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)
@@ -127,6 +134,7 @@ func _on_order_finished(order: Order) -> void:
 	if next_order != null:
 		station_manager.start_preparation(next_order)
 
+	story_manager.on_customer_served()
 
 func _on_room_changing() -> void:
 	station_manager.suspend_room()
@@ -162,3 +170,23 @@ func _on_minigame_finished() -> void:
 	entity_manager.player.finish_interaction()
 	if game_manager.current_state == GameManager.GameState.MINIGAME:
 		game_manager.set_game_state(GameManager.GameState.PLAYING)
+
+func _on_dialogue_requested(dialogue: Dialogue) -> void:
+	if game_manager.current_state != GameManager.GameState.PLAYING:
+		return
+
+	dialog_manager.start_dialogue(dialogue)
+
+
+func _on_dialogue_started(_dialogue_id: String) -> void:
+	game_manager.set_game_state(
+		GameManager.GameState.DIALOGUE
+	)
+
+
+func _on_dialogue_finished(dialogue_id: String) -> void:
+	story_manager.on_dialogue_finished(dialogue_id)
+
+	game_manager.set_game_state(
+		GameManager.GameState.PLAYING
+	)

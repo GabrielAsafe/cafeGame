@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cfdy2oqciv51o"]
+
+[ext_resource type="Script" uid="uid://ovv64wycbv6u" path="res://UI/scripts/DialogUI.gd" id="1_nkpxt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8fg4u"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_nkpxt"]
+
+[node name="DialogueBox" type="Control" unique_id=230370486]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nkpxt")
+
+[node name="Panel" type="Panel" parent="." unique_id=1998037641]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_8fg4u")
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=1761070100]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer" unique_id=74183867]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="Panel/MarginContainer/HBoxContainer" unique_id=1917385777]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+texture = SubResource("ViewportTexture_nkpxt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer/HBoxContainer" unique_id=1170021370]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharacterName" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=841229351]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "o sábio"
+
+[node name="DialogueText" type="Label" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1681554448]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Se pingos de chuva"
+
+[node name="ContinueButton" type="Button" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=587783623]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 3
+text = "continuar"
