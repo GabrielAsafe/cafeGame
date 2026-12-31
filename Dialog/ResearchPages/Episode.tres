@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResearchPage" format=3]
+
+[ext_resource type="Script" path="res://Dialog/ResearchPage.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+page_id = "cooking_episode"
+title = "The Mystery of the Missing Recipe"
+keywords = Array[String](["three detectives", "cooking", "kitchen", "episode", "missing recipe", "recipe"])
+content = "An original cooking mystery involving three friends. This is the placeholder for your recorded video. Temporary clue from the accompanying archive: ROOM. Enter the full episode title to finish the audio investigation."
+required_event = "audio_found"

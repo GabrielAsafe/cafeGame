@@ -21,6 +21,7 @@ enum State {
 	WANDERING
 }
 
+var story_customer: bool = false
 var current_state: State = State.WAITING
 var follower: PathFollow2D
 var leave_path: Path2D
@@ -110,7 +111,13 @@ func randomize_sprite() -> void:
 		child.stop()
 
 	sprite = sprites.pick_random() as AnimatedSprite2D
-
+	if story_customer:
+		var path := "res://images/cozy_cafe_assets/characters/customer_05_hooded/sprite_frames.tres"
+		if ResourceLoader.exists(path, "SpriteFrames"):
+			var special := AnimatedSprite2D.new()
+			special.sprite_frames = load(path) as SpriteFrames
+			visuals.add_child(special)
+			sprite = special
 	sprite.show()
 	sprite.play("idle_down")
 

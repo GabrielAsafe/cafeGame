@@ -15,8 +15,12 @@ extends Control
 
 
 var current_level:int = 1
+var completed_events: Array[String] = []
+const STORY_SANDWICH = preload("res://Recipes/RusticTofuSandwich.tres")
 
 func _ready() -> void:
+	if not recipes.has(STORY_SANDWICH):
+		recipes.append(STORY_SANDWICH)
 	create_recipe_buttons()
 
 
@@ -33,7 +37,8 @@ func get_available_recipes() -> Array[Recipe]:
 	var available: Array[Recipe] = []
 	for recipe in recipes:
 		if recipe != null and recipe.level <= current_level and not recipe.steps.is_empty():
-			available.append(recipe)
+			if recipe.required_event.is_empty() or completed_events.has(recipe.required_event):
+				available.append(recipe)
 	return available
 
 func create_recipe_buttons() -> void:
@@ -54,3 +59,7 @@ func show_recipe(recipe: Recipe) -> void:
 
 	for i in range(recipe.steps.size()):
 		stps.add_item(recipe.get_step_label(i))
+
+func set_story_events(events: Array[String]) -> void:
+	completed_events.assign(events)
+	set_level(current_level)

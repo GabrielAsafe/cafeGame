@@ -10,13 +10,18 @@ var world: Node2D
 var player: Node2D
 var scene: Room
 var room_cache: Dictionary = {}
+var _saved_room: String = ""
+var _saved_position: Variant = null
 
 @export var initial_room: PackedScene
 
 func setup(container: Node2D, player_node: Node2D) -> void:
 	world = container
 	player = player_node
-	change_world(initial_room)
+	var destination := initial_room
+	if not _saved_room.is_empty() and ResourceLoader.exists(_saved_room, "PackedScene"):
+		destination = load(_saved_room) as PackedScene
+	change_world(destination)
 
 func change_world(destination: PackedScene) -> void:
 	if transitioning or not transitions_enabled or destination == null:
@@ -61,7 +66,10 @@ func _load_room(destination: PackedScene) -> void:
 	var spawn = scene.get_node_or_null("Markers/SpawnPoint") as Marker2D
 	if spawn != null:
 		player.global_position = spawn.global_position
-
+	if key == _saved_room and _saved_position is Vector2:
+		player.global_position = _saved_position
+	_saved_room = ""
+	_saved_position = null
 	transitioning = false
 	room_changed.emit(scene)
 
@@ -118,4 +126,14 @@ func append_route_to_customer(c: Customer) -> void:
 		return
 
 	c.setup_paths(buy, leave)
-	
+
+func get_save_data() -> Dictionary:
+	if not is_instance_valid(scene) or not is_instance_valid(player):
+		return {}
+	return {"room": scene.scene_file_path, "position": player.global_position}
+
+func restore_save_data(data: Dictionary) -> void:
+	var path := str(data.get("room", ""))
+	if path in ["res://Rooms/Cafateria.tscn", "res://Rooms/park.tscn", "res://Rooms/SalaDeFotos.tscn"]:
+		_saved_room = path
+		_saved_position = data.get("position")

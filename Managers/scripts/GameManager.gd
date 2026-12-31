@@ -13,13 +13,15 @@ const FURNITURE_BOOK = preload("res://UI/Furniture.tscn")
 const ORDER_UI = preload("res://UI/Order.tscn")
 const AUDIO_UI = preload("res://UI/Radio.tscn")
 const GAMEHUD = preload("res://UI/BaseHud.tscn")
+const RESEARCH_UI = preload("res://UI/ResearchUI.tscn")
 
 enum GameState {
 	PLAYING,
 	MINIGAME,
 	DECORATING,
 	MENU,
-	DIALOGUE
+	DIALOGUE,
+	RESEARCH
 }
 
 var recipe_book: RecipeBook
@@ -28,6 +30,7 @@ var order_ui:HudOrders
 var audioManager:RadioUI
 var gameHud:BaseHud
 var active_menu: Control
+var research_ui: ResearchUI
 
 var current_state: GameState = GameState.PLAYING
 var money: int = 0
@@ -59,6 +62,8 @@ func setup(ui_layer: CanvasLayer) -> void:
 	gameHud.set_money(money)
 	money_changed.connect(gameHud.set_money)
 	progression_changed.connect(gameHud.update_progression)
+	research_ui = RESEARCH_UI.instantiate() as ResearchUI
+	ui_layer.add_child(research_ui)
 	
 	
 
@@ -114,7 +119,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if current_state in [GameState.MINIGAME, GameState.DIALOGUE]:
+	if current_state in [GameState.MINIGAME, GameState.DIALOGUE, GameState.RESEARCH]:
 		return
 
 	if event.is_action_pressed("furniture"):

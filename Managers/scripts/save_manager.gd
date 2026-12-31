@@ -16,7 +16,15 @@ func save_game(data: Dictionary) -> Error:
 	config.set_value("metadata", "version", SAVE_VERSION)
 	config.set_value("game", "data", data)
 
-	return config.save(SAVE_PATH)
+	var temporary := SAVE_PATH + ".tmp"
+	var error := config.save(temporary)
+	if error != OK:
+		return error
+	if FileAccess.file_exists(SAVE_PATH):
+		error = DirAccess.copy_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(SAVE_PATH + ".bak"))
+		if error != OK:
+			return error
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(temporary), ProjectSettings.globalize_path(SAVE_PATH))
 
 
 func load_game() -> Dictionary:
@@ -28,4 +36,5 @@ func load_game() -> Dictionary:
 	if config.get_value("metadata", "version", 0) != SAVE_VERSION:
 		return {}
 
-	return config.get_value("game", "data", {})
+	var data = config.get_value("game", "data", {})
+	return data if data is Dictionary else {}

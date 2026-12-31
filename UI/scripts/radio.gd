@@ -30,6 +30,7 @@ func _ready() -> void:
 	vol.set_value_no_signal(db_to_linear(player.volume_db))
 
 	if not tracks.is_empty():
+		tracks.shuffle()
 		load_track()
 	else:
 		track.text = "No tracks available"

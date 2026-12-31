@@ -24,6 +24,7 @@ enum Step {
 @export var step_ingredients: Dictionary = {}
 @export var price: int = 0
 @export var level:int = 0
+@export var required_event: String = ""
 
 func get_step_ingredient(index: int) -> Resource:
 	if index < 0 or index >= steps.size():

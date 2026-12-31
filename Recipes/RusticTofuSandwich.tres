@@ -12,3 +12,5 @@ image = ExtResource("2_image")
 steps = Array[int]([10, 8])
 price = 6
 level = 1
+
+required_event = "recipes_unlocked"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ResearchPage" format=3 uid="uid://gqv2ioy4xrx3"]
+
+[ext_resource type="Script" uid="uid://bi0yktar3jorp" path="res://Dialog/ResearchPage.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+page_id = "audio_recording"
+title = "Unidentified Audio Recording"
+keywords = Array[String](["audio", "recording", "sound", "podcast", "episode"])
+content = "A recording of a cooking mystery has been recovered. Listen to the recording or use this temporary transcript: three friends investigate a missing recipe in a kitchen. Find the episode title in the catalogue, then enter it below. Fragment: ORY."

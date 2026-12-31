@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3]
+
+[ext_resource type="Script" path="res://Dialog/Dialog.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+dialogue_id = "gardener_door_hint"
+character_name = "Gardener"
+lines = Array[String](["That sandwich was exactly what I was looking for. Thank you!", "There used to be a door behind the cupboard where you keep the plates. Have you ever looked behind it?"])

@@ -12,10 +12,8 @@ func _ready() -> void:
 
 
 func _on_start_pressed() -> void:
-	var data := SaveManager.load_game()
-	
-	if data!= null:
-		dialog.show()
+	if SaveManager.has_save():
+		dialog.popup_centered()
 		return
 		
 	SaveManager.pending_data = {}

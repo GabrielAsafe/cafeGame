@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResearchPage" format=3]
+
+[ext_resource type="Script" path="res://Dialog/ResearchPage.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+page_id = "private_archive"
+title = "Private Exhibition Collection"
+keywords = Array[String](["memoryroom", "private", "archive", "restoration", "box", "exhibition"])
+content = "Access granted. Restore the photograph and locate the physical box. The next clue belongs at the cash register. Temporary test code: 0317. Replace this with the code in the real box before release."
+required_event = "archive_unlocked"

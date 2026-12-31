@@ -69,7 +69,9 @@ func append_order_on_customer(customer: Customer) -> void:
 	if not is_instance_valid(customer) or is_instance_valid(customer.order):
 		return
 	var recipe = ESPRESSO as Recipe
-	if not debug_espresso_only:
+	if customer.story_customer:
+		recipe = RecipeBook.STORY_SANDWICH as Recipe
+	elif not debug_espresso_only:
 		var available = order_book.get_available_recipes()
 		if not available.is_empty():
 			recipe = available.pick_random() as Recipe

@@ -1,2 +1,3 @@
-#Stock, consumo e reposição	Interface do inventárioclass_name InventoryManager
+# Inventory is not used by the game. Kept for compatibility.
+class_name InventoryManager
 extends Node

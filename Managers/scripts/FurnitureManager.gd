@@ -25,6 +25,9 @@ var _original_pickable: bool
 var _confirm_requested: bool = false
 var _confirm_position: Vector2
 var _last_pick_frame: int = -1
+signal furniture_changed
+var _saved_rooms: Dictionary = {}
+var _room_key: String = ""
 
 
 func _is_placing() -> bool:
@@ -87,14 +90,18 @@ func setup(book: FurnitureBook) -> void:
 
 func suspend_room() -> void:
 	_end_selection()
+	_snapshot_room()
+	_room_key = ""
 	furniture_container = null
 
 
 func register_room(room: Room) -> void:
 	_end_selection()
+	_room_key = room.scene_file_path
 	furniture_container = room.get_node_or_null("MovableFurniture") as Node2D
 	if furniture_container == null:
 		return
+	_restore_room(room)
 	for child in furniture_container.get_children():
 		if child is Furniture:
 			register_furniture(child)
@@ -243,6 +250,7 @@ func _finish_selection() -> void:
 	selected_furniture = null
 	placement_state = PlacementState.NONE
 	_confirm_requested = false
+	furniture_changed.emit()
 
 
 # Cancel never deletes a previously placed piece. Restore all edits since selection.
@@ -276,6 +284,7 @@ func removeFurniture(furniture: Furniture) -> void:
 		placement_state = PlacementState.NONE
 		_confirm_requested = false
 	furniture.queue_free()
+	furniture_changed.emit()
 
 
 func _on_placement_confirmed(furniture: Furniture) -> void:
@@ -294,3 +303,71 @@ func _on_furniture_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, 
 		_last_pick_frame = frame
 		select_furniture(furniture)
 		get_viewport().set_input_as_handled()
+
+func _snapshot_room() -> void:
+	if _room_key.is_empty() or not is_instance_valid(furniture_container):
+		return
+	if furniture_container.get_parent().has_meta("mel_furniture_restore_failed"):
+		return
+	var values: Array = []
+	for child in furniture_container.get_children():
+		if not child is Furniture or child.is_queued_for_deletion():
+			continue
+		var item := child as Furniture
+		if item == selected_furniture and placement_state == PlacementState.PLACING_NEW:
+			continue
+		if item.sprite.texture == null or item.sprite.texture.resource_path.is_empty():
+			continue
+		var transform_value := item.transform
+		var flip_h := item.sprite.flip_h
+		var flip_v := item.sprite.flip_v
+		var stored_z := item.z_index
+		if item == selected_furniture and placement_state != PlacementState.NONE:
+			transform_value = furniture_container.global_transform.affine_inverse() * _original_transform
+			flip_h = _original_flip_h
+			flip_v = _original_flip_v
+			stored_z = _original_z
+		values.append({"texture": item.sprite.texture.resource_path, "transform": transform_value,
+			"flip_h": flip_h, "flip_v": flip_v, "z": stored_z})
+	_saved_rooms[_room_key] = values
+
+func _restore_room(room: Room) -> void:
+	if room.has_meta("mel_furniture_restored"):
+		return
+	room.set_meta("mel_furniture_restored", true)
+	if not _saved_rooms.has(_room_key):
+		return
+	var values = _saved_rooms[_room_key]
+	if not values is Array:
+		return
+	# Check every texture before touching the author's room furniture.
+	for value in values:
+		if not value is Dictionary or not ResourceLoader.exists(str(value.get("texture", "")), "Texture2D"):
+			room.set_meta("mel_furniture_restore_failed", true)
+			push_warning("Saved furniture texture missing; keeping previous save and leaving room unchanged")
+			return
+	for child in furniture_container.get_children():
+		if child is Furniture:
+			furniture_container.remove_child(child)
+			child.queue_free()
+	for value in values:
+		var packed := furniture_scene if furniture_scene != null else FURNITURE_SCENE
+		var item := packed.instantiate() as Furniture
+		if item == null:
+			continue
+		furniture_container.add_child(item)
+		item.set_sprite(load(str(value["texture"])) as Texture2D)
+		item.transform = value.get("transform", Transform2D.IDENTITY)
+		item.sprite.flip_h = bool(value.get("flip_h", false))
+		item.sprite.flip_v = bool(value.get("flip_v", false))
+		item.z_index = int(value.get("z", 0))
+		item.sync_editor_controls()
+		item.control.hide()
+
+func get_save_data() -> Dictionary:
+	_snapshot_room()
+	return {"rooms": _saved_rooms.duplicate(true)}
+
+func restore_save_data(data: Dictionary) -> void:
+	var values = data.get("rooms", {})
+	_saved_rooms = values.duplicate(true) if values is Dictionary else {}

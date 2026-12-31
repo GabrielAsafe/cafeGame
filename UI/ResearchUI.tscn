@@ -1,0 +1,174 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://UI/scripts/ResearchUI.gd" id="1_script"]
+[ext_resource type="Script" path="res://Dialog/ResearchPage.gd" id="2_page"]
+[ext_resource type="Resource" path="res://Dialog/ResearchPages/Exhibition.tres" id="3_exhibition"]
+[ext_resource type="Resource" path="res://Dialog/ResearchPages/Audio.tres" id="4_audio"]
+[ext_resource type="Resource" path="res://Dialog/ResearchPages/Episode.tres" id="5_episode"]
+[ext_resource type="Resource" path="res://Dialog/ResearchPages/PrivateArchive.tres" id="6_private"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper"]
+bg_color = Color(0.16, 0.19, 0.15, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.62, 0.49, 0.32, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_left = 16
+corner_radius_bottom_right = 16
+
+[node name="ResearchUI" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+pages = Array[ExtResource("2_page")]([ExtResource("3_exhibition"), ExtResource("4_audio"), ExtResource("5_episode"), ExtResource("6_private")])
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.09, 0.07, 0.78)
+
+[node name="Window" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.08
+anchor_right = 0.9
+anchor_bottom = 0.92
+theme_override_styles/panel = SubResource("StyleBoxFlat_paper")
+
+[node name="Margin" type="MarginContainer" parent="Window"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="Column" type="VBoxContainer" parent="Window/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" type="HBoxContainer" parent="Window/Margin/Column"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Window/Margin/Column/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 34
+text = "Café Search"
+
+[node name="CloseButton" type="Button" parent="Window/Margin/Column/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Close [Esc]"
+
+[node name="Browser" type="VBoxContainer" parent="Window/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="SearchRow" type="HBoxContainer" parent="Window/Margin/Column/Browser"]
+layout_mode = 2
+
+[node name="SearchInput" type="LineEdit" parent="Window/Margin/Column/Browser/SearchRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 3
+placeholder_text = "Search local archives..."
+
+[node name="SearchButton" type="Button" parent="Window/Margin/Column/Browser/SearchRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Search"
+
+[node name="Body" type="HBoxContainer" parent="Window/Margin/Column/Browser"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="Results" type="ItemList" parent="Window/Margin/Column/Browser/Body"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 200)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="PageContent" type="RichTextLabel" parent="Window/Margin/Column/Browser/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+size_flags_horizontal = 3
+text = "Search for a page."
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="Window/Margin/Column/Browser/Body"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(280, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+expand = true
+
+[node name="Media" type="HBoxContainer" parent="Window/Margin/Column/Browser"]
+layout_mode = 2
+
+[node name="PlayAudio" type="Button" parent="Window/Margin/Column/Browser/Media"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play / stop recording"
+
+[node name="PlayVideo" type="Button" parent="Window/Margin/Column/Browser/Media"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play / stop episode"
+
+[node name="AudioAnswer" type="LineEdit" parent="Window/Margin/Column/Browser/Media"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 3
+placeholder_text = "Episode title"
+
+[node name="AudioSubmit" type="Button" parent="Window/Margin/Column/Browser/Media"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Identify episode"
+
+[node name="PasswordRow" type="HBoxContainer" parent="Window/Margin/Column"]
+layout_mode = 2
+
+[node name="PasswordInput" type="LineEdit" parent="Window/Margin/Column/PasswordRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+size_flags_horizontal = 3
+placeholder_text = "Archive password"
+
+[node name="UnlockButton" type="Button" parent="Window/Margin/Column/PasswordRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Unlock"
+
+[node name="Feedback" type="Label" parent="Window/Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true

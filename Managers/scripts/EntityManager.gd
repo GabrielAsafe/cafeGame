@@ -5,6 +5,7 @@ extends Node
 
 signal  customer_created(customer:Customer)
 signal player_created(player:Player)
+signal story_customer_departed
 const customer = preload("res://Entities/Customer.tscn")
 
 enum EntityType {PLAYER,CUSTOMER}
@@ -29,6 +30,7 @@ var current_room: Room
 var max_customers: Array[int] = [4,6,3]
 var spawn_interval: Array[int]= [25,18,20]
 var curren_max:int = 1
+var story_customer_enabled: bool = false
 
 
 
@@ -53,6 +55,13 @@ func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> voi
 		
 		EntityType.CUSTOMER:
 			var c = generateCustomer()
+			if story_customer_enabled and is_instance_valid(current_room) and current_room.customer_mode == Room.CustomerMode.CAFE:
+				var already_present := false
+				for existing in customers:
+					if is_instance_valid(existing) and existing.story_customer:
+						already_present = true
+				if not already_present:
+					c.story_customer = true
 			c.position =_spawn_position
 			parent.add_child(c)
 			customers.append(c)
@@ -65,10 +74,13 @@ func remove_customer(_customer: Customer) -> void:
 	if not customers.has(_customer):
 		return
 
+	var was_story_customer := _customer.story_customer
 	customers.erase(_customer)
 	_customer.dispose_follower()
 	_customer.queue_free()
 	_update_queue()
+	if was_story_customer:
+		story_customer_departed.emit()
 
 func generateCustomer():
 	return (customerScene if customerScene != null else customer).instantiate() as Customer

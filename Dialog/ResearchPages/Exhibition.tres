@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResearchPage" format=3]
+
+[ext_resource type="Script" path="res://Dialog/ResearchPage.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+page_id = "exhibition_archive"
+title = "Berlin: Exhibition Archive"
+keywords = Array[String](["berlin", "art", "exhibition", "archive", "photograph"])
+content = "A small exhibition was held in an old residential building. A damaged photograph has been catalogued with the fragment MEM. More details are restricted."
+required_event = ""

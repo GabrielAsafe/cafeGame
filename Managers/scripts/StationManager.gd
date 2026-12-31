@@ -22,7 +22,12 @@ var active_station: BaseStation
 var station_container: Node2D
 var minigame_active: bool = false
 var interactions_enabled: bool = true
-var stations:Array[BaseStation]
+var stations: Array[BaseStation] = []
+var register_code_enabled: bool = false
+var _saved_rooms: Dictionary = {}
+var _room_key: String = ""
+signal register_code_requested
+signal persistence_changed
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
@@ -45,7 +50,8 @@ func _verify_upgradable(station: BaseStation) -> void:
 	
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
-	stations.append(station)
+	if not stations.has(station):
+		stations.append(station)
 	if station is CleanStation:
 		cleanStation = station
 
@@ -90,6 +96,7 @@ func complete_step(step: int):
 	if step == Recipe.Step.CLEAN:
 		if is_instance_valid(cleanStation):
 			cleanStation.finish_cleaning()
+			persistence_changed.emit()
 		return
 	if not is_instance_valid(active_order):
 		return
@@ -130,6 +137,9 @@ func _minigame_handdler(station: BaseStation) -> void:
 		return
 
 	if not can_use_station(station):
+		if register_code_enabled and station.step == Recipe.Step.SERVE and station.can_interact:
+			get_viewport().set_input_as_handled()
+			register_code_requested.emit()
 		return
 
 	if station is CleanStation:
@@ -158,6 +168,9 @@ func suspend_room() -> void:
 			if child is BaseStation:
 				child.can_interact = false
 				child.label.hide()
+	_snapshot_room()
+	stations.clear()
+	_room_key = ""
 	cleanStation = null
 	station_container = null
 	# active_order and step_index are intentionally preserved.
@@ -166,11 +179,13 @@ func register_room(room: Room) -> void:
 	if not room.has_node("Markers/Station1"):
 		return
 
+	_room_key = room.scene_file_path
 	station_container = room.get_node_or_null("Stations") as Node2D
 	if station_container != null:
 		for child in station_container.get_children():
 			if child is BaseStation:
 				register_station(child)
+		_restore_room()
 		return
 
 	var container = Node2D.new()
@@ -195,20 +210,42 @@ func register_room(room: Room) -> void:
 		instance.global_position = marker.global_position
 
 		register_station(instance)
+	_restore_room()
 
 #cleanStationOnly
 func insert_dishes() -> void:
 	if is_instance_valid(cleanStation):
 		cleanStation.increase_items_to_clean()
 
+func _snapshot_room() -> void:
+	if _room_key.is_empty() or not is_instance_valid(station_container):
+		return
+	var values: Dictionary = {}
+	for station in stations:
+		if not is_instance_valid(station):
+			continue
+		var value: Dictionary = {"level": station.level}
+		if station is CleanStation:
+			value["dirty"] = station.number_items_to_clean
+		values[str(station.step)] = value
+	_saved_rooms[_room_key] = values
 
+func _restore_room() -> void:
+	var values: Dictionary = _saved_rooms.get(_room_key, {})
+	for station in stations:
+		var value = values.get(str(station.step), {})
+		if not value is Dictionary or value.is_empty():
+			continue
+		station.restore_level(int(value.get("level", 0)))
+		if station is CleanStation:
+			station.number_items_to_clean = maxi(0, int(value.get("dirty", 0)))
+			station.update_label()
 
 func get_save_data() -> Dictionary:
-	return 	{"stations":stations}
-
+	_snapshot_room()
+	return {"rooms": _saved_rooms.duplicate(true)}
 
 func restore_save_data(data: Dictionary) -> void:
-	stations = data.get("stations", 1)
-	
-	for station in stations:
-		register_station(station)
+	var saved = data.get("rooms", {})
+	_saved_rooms = saved.duplicate(true) if saved is Dictionary else {}
+	_restore_room()

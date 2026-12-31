@@ -143,3 +143,14 @@ func _close_minigame() -> void:
 	_minigame.queue_free()
 	_minigame = null
 	minigame_closed.emit()
+
+# Restore without spending money or opening minigames.
+func restore_level(saved_level: int) -> void:
+	level = clampi(saved_level, 0, maxi(0, sprites.size() - 1))
+	_update_sprite()
+	_update_station_sound(level)
+	if not can_upgrade():
+		for i in range(label_text.size() - 1, -1, -1):
+			if "upgrade" in label_text[i].to_lower():
+				label_text.remove_at(i)
+	label.text = "\n".join(label_text)
