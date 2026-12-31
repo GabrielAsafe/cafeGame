@@ -1,29 +1,28 @@
 [gd_scene format=3 uid="uid://bhd5w2efy7oip"]
 
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_tf6ih"]
-[ext_resource type="Texture2D" uid="uid://gvdchgcdygth" path="res://images/cozy_cafe_assets/interactables/stations/fetch/fetch1.png" id="2_kqkeu"]
 [ext_resource type="Script" uid="uid://qdpjabe7eod4" path="res://Stations/scripts/FetchStation.gd" id="2_lqdb8"]
 [ext_resource type="PackedScene" uid="uid://cdfusatpsbugg" path="res://Minigames/FetchMinigame.tscn" id="3_fetch_mg"]
+[ext_resource type="Texture2D" uid="uid://cfmu57mc1of2b" path="res://images/cozy_cafe_assets/interactables/stations/fetch/fetch2.png" id="6_ddij6"]
 [ext_resource type="AudioStream" uid="uid://cyn4xb660i3nj" path="res://Audio/Stations/Fetch/cup_saucer_02.mp3" id="audio_station"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4dd7"]
-size = Vector2(465.00012, 130.00003)
+size = Vector2(465.00012, 35.000015)
 
 [node name="FetchStation" unique_id=463675002 instance=ExtResource("1_tf6ih")]
-scale = Vector2(0.4, 0.4)
 script = ExtResource("2_lqdb8")
 step = 10
-sprites = Array[Texture2D]([ExtResource("2_kqkeu")])
-_station_scale = Vector2(1, 1)
+sprites = Array[Texture2D]([ExtResource("6_ddij6")])
+_station_scale = Vector2(0.8, 0.8)
 minigame_scene = ExtResource("3_fetch_mg")
 station_sounds = Array[AudioStream]([ExtResource("audio_station")])
 
 [node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(93348772) index="0" unique_id=1595759462]
-position = Vector2(0.24999994, 17)
-scale = Vector2(0.9999998, 0.9999998)
+position = Vector2(4.999999, -30.125008)
+scale = Vector2(0.99999976, 0.99999976)
 
 [node name="Sprite" parent="." index="1" unique_id=968411964]
-texture = ExtResource("2_kqkeu")
+texture = ExtResource("6_ddij6")
 
 [node name="Control" parent="." index="2" unique_id=1111296904]
 scale = Vector2(1.2, 1.2)
@@ -31,6 +30,6 @@ scale = Vector2(1.2, 1.2)
 [node name="RigidBody2D" type="StaticBody2D" parent="." index="3" unique_id=889279670]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" index="0" unique_id=829879775]
-position = Vector2(0, 19.999994)
-scale = Vector2(0.99999964, 0.99999964)
+position = Vector2(-4.9999995, 46.999992)
+scale = Vector2(0.99999946, 0.99999946)
 shape = SubResource("RectangleShape2D_b4dd7")

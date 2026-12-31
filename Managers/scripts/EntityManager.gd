@@ -58,6 +58,7 @@ func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> voi
 			customers.append(c)
 			customer_created.emit(c)
 			c.left_cafe.connect(remove_customer.bind(c))
+			c.playDorbellAudio()
 			_update_queue()
 
 func remove_customer(_customer: Customer) -> void:

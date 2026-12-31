@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bifpt8ctry1n"]
 
 [ext_resource type="Script" uid="uid://d1b0cuymojpvd" path="res://Entities/scripts/Customer.gd" id="1_igw8x"]
+[ext_resource type="AudioStream" uid="uid://djxmh2kha8nve" path="res://Audio/Footsteps/wood_single_step.mp3" id="2_amwa7"]
 [ext_resource type="SpriteFrames" uid="uid://c87uo2xsyn4mu" path="res://images/cozy_cafe_assets/characters/customer_01/sprite_frames.tres" id="2_lsem5"]
+[ext_resource type="AudioStream" uid="uid://bbq5pspmec57u" path="res://Audio/Doors/door_bell_squeak.mp3" id="3_i0o0j"]
 [ext_resource type="SpriteFrames" uid="uid://cysbmjr5md2l7" path="res://images/cozy_cafe_assets/characters/customer_02/sprite_frames.tres" id="3_yow8i"]
 [ext_resource type="SpriteFrames" uid="uid://ps6s8y4kmb7j" path="res://images/cozy_cafe_assets/characters/customer_03/sprite_frames.tres" id="4_rvmdx"]
 [ext_resource type="SpriteFrames" uid="uid://uitv42nvc0ne" path="res://images/cozy_cafe_assets/characters/customer_04/sprite_frames.tres" id="5_amwa7"]
@@ -11,6 +13,8 @@
 [node name="Customer" type="Area2D" unique_id=1342301198 groups=["customer"]]
 z_index = 3
 script = ExtResource("1_igw8x")
+stepAudio = ExtResource("2_amwa7")
+doorAudio = ExtResource("3_i0o0j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356334444]
 shape = SubResource("RectangleShape2D_s1yeu")
@@ -37,3 +41,8 @@ animation = &"walk_up"
 visible = false
 sprite_frames = ExtResource("5_amwa7")
 animation = &"walk_up"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1306502777]
+bus = &"SFX"
+
+[node name="DoorAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1876300980]
