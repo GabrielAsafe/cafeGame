@@ -1,4 +1,4 @@
-class_name DialogManage
+class_name DialogManager
 extends Node
 
 #- Abrir a interface do diálogo.
