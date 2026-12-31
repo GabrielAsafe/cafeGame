@@ -43,6 +43,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_qungj")
 recipes = Array[ExtResource("2_vblun")]([ExtResource("3_gjhyu"), ExtResource("4_nwpyl"), ExtResource("5_onnvu"), ExtResource("6_o063k"), ExtResource("7_bq6fb"), ExtResource("8_q53a5"), ExtResource("9_r6am3"), ExtResource("10_sni4p"), ExtResource("11_hd0ag"), ExtResource("12_pgepg"), ExtResource("13_vojmb"), ExtResource("14_mscru"), ExtResource("15_unlih"), ExtResource("16_7qrvl"), ExtResource("17_3ijwa"), ExtResource("18_lu7ir"), ExtResource("19_xqdaj"), ExtResource("20_uiy46"), ExtResource("21_4a2lx"), ExtResource("22_rrmia"), ExtResource("23_4bko2"), ExtResource("24_yk8p3")])
 
@@ -112,6 +113,7 @@ stretch_mode = 5
 
 [node name="TextEdit" type="TextEdit" parent="Panel/MarginContainer/HBoxContainer/VBoxContainer2/main" unique_id=866234917]
 unique_name_in_owner = true
+editable = false
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_gjhyu")

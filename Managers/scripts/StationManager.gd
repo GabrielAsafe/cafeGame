@@ -22,6 +22,7 @@ var cleanStation:CleanStation
 var active_station: BaseStation
 var station_container: Node2D
 var minigame_active: bool = false
+var interactions_enabled: bool = true
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
@@ -33,7 +34,7 @@ func setup(canvas: CanvasLayer) -> void:
 
 
 func _verify_upgradable(station: BaseStation) -> void:
-	if not station.can_upgrade():
+	if not interactions_enabled or minigame_active or not station.can_upgrade():
 		return
 
 	upgrade_attempt.emit(
@@ -124,7 +125,7 @@ func can_use_station(station: BaseStation) -> bool:
 	return steps[step_index] == station.step
 
 func _minigame_handdler(station: BaseStation) -> void:
-	if minigame_active:
+	if not interactions_enabled or minigame_active:
 		return
 
 	if not can_use_station(station):

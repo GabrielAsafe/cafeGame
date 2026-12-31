@@ -3,19 +3,20 @@
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_tf6ih"]
 [ext_resource type="Texture2D" uid="uid://gvdchgcdygth" path="res://images/cozy_cafe_assets/interactables/stations/fetch/fetch1.png" id="2_kqkeu"]
 [ext_resource type="Script" uid="uid://qdpjabe7eod4" path="res://Stations/scripts/FetchStation.gd" id="2_lqdb8"]
-
-[ext_resource type="PackedScene" path="res://Minigames/FetchMinigame.tscn" id="3_fetch_mg"]
+[ext_resource type="PackedScene" uid="uid://cdfusatpsbugg" path="res://Minigames/FetchMinigame.tscn" id="3_fetch_mg"]
+[ext_resource type="AudioStream" uid="uid://cyn4xb660i3nj" path="res://Audio/Stations/Fetch/cup_saucer_02.mp3" id="audio_station"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4dd7"]
 size = Vector2(465.00012, 130.00003)
 
-[node name="Station" unique_id=463675002 instance=ExtResource("1_tf6ih")]
+[node name="FetchStation" unique_id=463675002 instance=ExtResource("1_tf6ih")]
 scale = Vector2(0.4, 0.4)
 script = ExtResource("2_lqdb8")
 step = 10
 sprites = Array[Texture2D]([ExtResource("2_kqkeu")])
 _station_scale = Vector2(1, 1)
 minigame_scene = ExtResource("3_fetch_mg")
+station_sounds = Array[AudioStream]([ExtResource("audio_station")])
 
 [node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(93348772) index="0" unique_id=1595759462]
 position = Vector2(0.24999994, 17)

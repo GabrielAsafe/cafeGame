@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c7irvsirdtore" path="res://images/cozy_cafe_assets/interactables/stations/Toppings/toppings2.png" id="4_houif"]
 [ext_resource type="PackedScene" uid="uid://b1yh1l8t10rjp" path="res://Minigames/Toppings.tscn" id="5_2330s"]
 [ext_resource type="Texture2D" uid="uid://tdlqfd7g44y2" path="res://images/cozy_cafe_assets/interactables/stations/Toppings/toppings3.png" id="5_oj0ow"]
+[ext_resource type="AudioStream" uid="uid://c3bj1edsb51m" path="res://Audio/Stations/Tamp/186389__jeicob22__photoprinting-button-pressing.wav" id="7_houif"]
 
 [node name="ToppingStation" unique_id=146720296 instance=ExtResource("1_k57sn")]
 script = ExtResource("2_k8jfp")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to Add Topping", "Press U to upgrade"])
 step = 7
 sprites = Array[Texture2D]([ExtResource("3_g2yfq"), ExtResource("4_houif"), ExtResource("5_oj0ow")])
 minigame_scene = ExtResource("5_2330s")
+station_sounds = Array[AudioStream]([ExtResource("7_houif")])

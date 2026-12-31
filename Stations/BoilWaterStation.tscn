@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://62sdkkm8sk8o" path="res://images/cozy_cafe_assets/interactables/stations/boil_water/boil2.png" id="3_gt50x"]
 [ext_resource type="Texture2D" uid="uid://bart8bytsjhpm" path="res://images/cozy_cafe_assets/interactables/stations/boil_water/boil3.png" id="4_tw0bx"]
 [ext_resource type="PackedScene" uid="uid://boqponhevmofy" path="res://Minigames/BoilWaterMG.tscn" id="5_gt50x"]
+[ext_resource type="AudioStream" uid="uid://cde6j1wxqmy74" path="res://Audio/Stations/BoilWater/kettle_boiling.mp3" id="audio_station"]
 
 [node name="BoilWater" unique_id=463675002 instance=ExtResource("1_yim2w")]
 script = ExtResource("2_tw0bx")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to BoilWater", "Press U to upgrade"])
 step = 11
 sprites = Array[Texture2D]([ExtResource("2_rcvdw"), ExtResource("3_gt50x"), ExtResource("4_tw0bx")])
 minigame_scene = ExtResource("5_gt50x")
+station_sounds = Array[AudioStream]([ExtResource("audio_station")])

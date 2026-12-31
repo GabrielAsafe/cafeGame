@@ -24,12 +24,11 @@ func _ready() -> void:
 		
 #
 func on_click(ingredient: Resource) -> void:
+	play_one_shot()
 	choose_resource(ingredient)
-	play_sound()
 	
 	
 func on_click_cancel():
 	cancel()
-	stop_sound()
 	
 	

@@ -35,8 +35,11 @@ func create_category(category_name: String,	textures: Array[Texture2D]) -> void:
 		return
 
 	var lista = ItemList.new()
-	lista.auto_height = true
-	lista.auto_width = true
+	# Keep the tab within the existing panel; long categories scroll.
+	lista.auto_height = false
+	lista.auto_width = false
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	lista.max_columns = 4
 	lista.fixed_icon_size = Vector2i(96, 96)
 

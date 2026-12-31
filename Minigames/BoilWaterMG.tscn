@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_u14h0"]
 [ext_resource type="Script" uid="uid://ee0n0bvix7wn" path="res://Minigames/scripts/BoilWaterMG.gd" id="2_f3e3c"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/boil_water/animation.tres" id="3_8ivwj"]
-[ext_resource type="AudioStream" uid="uid://cde6j1wxqmy74" path="res://Audio/Stations/BoilWater/kettle_boiling.mp3" id="4_l4rk6"]
 
 [node name="BoilWaterMG" unique_id=1832348019 instance=ExtResource("1_u14h0")]
 script = ExtResource("2_f3e3c")
@@ -30,8 +29,6 @@ text = "Exit"
 [node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=1184923686]
 unique_name_in_owner = true
 
-[node name="AudioStreamPlayer2D" parent="." index="1" unique_id=570765975]
-stream = ExtResource("4_l4rk6")
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/On" to="." method="_on_on_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Cancel" to="." method="_on_cancel_pressed"]

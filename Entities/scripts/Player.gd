@@ -10,6 +10,7 @@ enum Direction { UP, DOWN,  LEFT, RIGHT }
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var interaction_active: bool = false
+var movement_locked: bool = false
 var current_state: State = State.IDLE
 var last_direction: Direction = Direction.DOWN
 
@@ -44,7 +45,7 @@ func update_animation() -> void:
 
 func _physics_process(_delta: float) -> void:
 	
-	if interaction_active:
+	if interaction_active or movement_locked:
 		velocity = Vector2.ZERO
 		return
 		
@@ -60,6 +61,15 @@ func _physics_process(_delta: float) -> void:
 	velocity = direction * speed
 	move_and_slide()
 	
+func set_movement_locked(locked: bool) -> void:
+	movement_locked = locked
+	if locked:
+		velocity = Vector2.ZERO
+		if not interaction_active:
+			current_state = State.IDLE
+			update_animation()
+
+
 func play_interaction() -> void:
 
 	if interaction_active:

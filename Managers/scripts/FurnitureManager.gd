@@ -1,164 +1,296 @@
-#seleção, colocação, remoção e validação	Construção dos menus
+# Selection, placement and removal. The room remains the owner of its furniture.
 class_name FurnitureManager
 extends Node
 
-# Exports
+enum PlacementState { NONE, PLACING_NEW, SELECTED, MOVING_EXISTING }
+
 @export var furniture_scene: PackedScene
+@export var prevent_overlaps: bool = true
+@export_flags_2d_physics var placement_collision_mask: int = 1
 const FURNITURE_SCENE = preload("res://Entities/Furniture.tscn")
 
-# References
 var furniture_book: FurnitureBook
-var furniture_container: Node2D # local na cena principal onde ancoramos as furnitures
+var furniture_container: Node2D
 var selected_furniture: Furniture
 var editing_enabled: bool = false
-var new_preview: bool = false
+var placement_state: PlacementState = PlacementState.NONE
+
+var _original_transform: Transform2D
+var _original_flip_h: bool
+var _original_flip_v: bool
+var _original_color: Color
+var _original_z: int
+var _original_collision_disabled: bool
+var _original_pickable: bool
+var _confirm_requested: bool = false
+var _confirm_position: Vector2
+var _last_pick_frame: int = -1
 
 
-# Lifecycle methods
-#move o item pelo mapa para o placement
-func _process(_delta: float) -> void:
-	if not editing_enabled or not new_preview or not is_instance_valid(selected_furniture):
+func _is_placing() -> bool:
+	return placement_state in [PlacementState.PLACING_NEW, PlacementState.MOVING_EXISTING]
+
+
+# The physics space is queried here, not from GUI callbacks.
+func _physics_process(_delta: float) -> void:
+	if not editing_enabled or not _is_placing() or not is_instance_valid(selected_furniture):
 		return
-	if get_viewport().gui_get_hovered_control() != null:
-		return
-	selected_furniture.move_to(selected_furniture.get_global_mouse_position())
 
+	if _confirm_requested:
+		selected_furniture.move_to(_confirm_position)
+	elif get_viewport().gui_get_hovered_control() == null:
+		selected_furniture.move_to(selected_furniture.get_global_mouse_position())
+
+	var valid := _can_place(selected_furniture)
+	_update_preview_color(valid)
+
+	if _confirm_requested:
+		_confirm_requested = false
+		if valid:
+			_finish_selection()
+
+
+# Editing shortcuts also work when the catalog has keyboard focus.
+func _input(event: InputEvent) -> void:
+	if not editing_enabled or not is_instance_valid(selected_furniture) or not event is InputEventKey or event.is_echo():
+		return
+
+	if event.is_action_pressed("move_furniture") and placement_state == PlacementState.SELECTED:
+		move_selected()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel"):
+		_end_selection()
+		get_viewport().set_input_as_handled()
+
+
+# GUI controls get the first chance to consume pointer clicks.
 func _unhandled_input(event: InputEvent) -> void:
 	if not editing_enabled or not is_instance_valid(selected_furniture):
 		return
-
+	if get_viewport().gui_get_hovered_control() != null:
+		return
 	if event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				selected_furniture.move_to(selected_furniture.get_global_mouse_position())
-				place_selected()
-				get_viewport().set_input_as_handled()
+		if event.button_index == MOUSE_BUTTON_LEFT and _is_placing():
+			_confirm_position = selected_furniture.get_global_mouse_position()
+			_confirm_requested = true
+			get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			_end_selection()
+			get_viewport().set_input_as_handled()
 
-			MOUSE_BUTTON_RIGHT:
-				remove_selected()
-				get_viewport().set_input_as_handled()
 
-# Public methods
 func setup(book: FurnitureBook) -> void:
 	furniture_book = book
-	furniture_book.item_selected.connect(on_furniture_selected)
+	if not furniture_book.item_selected.is_connected(on_furniture_selected):
+		furniture_book.item_selected.connect(on_furniture_selected)
 
 
 func suspend_room() -> void:
 	_end_selection()
 	furniture_container = null
 
+
 func register_room(room: Room) -> void:
-	selected_furniture = null
-
-	furniture_container = room.get_node_or_null("MovableFurniture")
-
+	_end_selection()
+	furniture_container = room.get_node_or_null("MovableFurniture") as Node2D
 	if furniture_container == null:
 		return
-
 	for child in furniture_container.get_children():
 		if child is Furniture:
 			register_furniture(child)
 
+
 func on_furniture_selected(img: Texture2D) -> void:
-	if not editing_enabled or not is_instance_valid(furniture_container):
+	if not editing_enabled or img == null or not is_instance_valid(furniture_container):
 		return
 
-	# Catalog clicks replace only an unplaced preview, not existing decor.
-	if is_instance_valid(selected_furniture) and not new_preview:
-		place_selected()
-	if not is_instance_valid(selected_furniture):
-		selected_furniture = FURNITURE_SCENE.instantiate() as Furniture
-		furniture_container.add_child(selected_furniture)
-		register_furniture(selected_furniture)
-		new_preview = true
-		selected_furniture.modulate.a = 0.5
-		selected_furniture.collisionShapeHurbox.set_deferred("disabled", true)
-		selected_furniture.hitbox.input_pickable = false
-		selected_furniture.move_to(selected_furniture.get_global_mouse_position())
+	# Reuse a new, unplaced preview; never change the sprite of existing decor.
+	if placement_state == PlacementState.PLACING_NEW and is_instance_valid(selected_furniture):
+		selected_furniture.set_sprite(img)
+		_confirm_requested = false
+		return
 
-	selected_furniture.set_sprite(img)
+	_end_selection()
+	var packed := furniture_scene if furniture_scene != null else FURNITURE_SCENE
+	var instance := packed.instantiate()
+	var furniture := instance as Furniture
+	if furniture == null:
+		instance.free()
+		return
+	furniture_container.add_child(furniture)
+	register_furniture(furniture)
+	furniture.set_sprite(img)
+	furniture.move_to(furniture.get_global_mouse_position())
+	_remember_selection(furniture)
+	placement_state = PlacementState.PLACING_NEW
+	_begin_preview()
+
 
 func rotate_selected() -> void:
-	if is_instance_valid(selected_furniture):
+	if editing_enabled and is_instance_valid(selected_furniture):
 		selected_furniture.flip_horizontally()
 
+
 func enlarge_selected(val: float) -> void:
-	if is_instance_valid(selected_furniture):
+	if editing_enabled and is_instance_valid(selected_furniture):
 		selected_furniture.scale_item(val)
-	
+
+
 func register_furniture(furniture: Furniture) -> void:
 	furniture.hitbox.input_pickable = true
-
 	var callback = _on_furniture_clicked.bind(furniture)
-
 	if not furniture.hitbox.input_event.is_connected(callback):
 		furniture.hitbox.input_event.connect(callback)
-	
 	var removal_callback = removeFurniture.bind(furniture)
 	if not furniture.RequestRemoval.is_connected(removal_callback):
 		furniture.RequestRemoval.connect(removal_callback)
-
 	var placement_callback = _on_placement_confirmed.bind(furniture)
 	if not furniture.PlacementConfirmed.is_connected(placement_callback):
 		furniture.PlacementConfirmed.connect(placement_callback)
 
-func select_furniture(furniture: Furniture) -> void:
-	if not editing_enabled:
-		return
+
+func _remember_selection(furniture: Furniture) -> void:
 	selected_furniture = furniture
-	new_preview = false
-	selected_furniture.modulate.a = 0.5
-	selected_furniture.control.show()
+	_original_transform = furniture.global_transform
+	_original_flip_h = furniture.sprite.flip_h
+	_original_flip_v = furniture.sprite.flip_v
+	_original_color = furniture.sprite.self_modulate
+	_original_z = furniture.z_index
+	_original_collision_disabled = furniture.collisionShapeHurbox.disabled
+	_original_pickable = furniture.hitbox.input_pickable
+	_confirm_requested = false
+
+
+func select_furniture(furniture: Furniture) -> void:
+	if not editing_enabled or _is_placing() or not is_instance_valid(furniture):
+		return
+	if selected_furniture == furniture:
+		return
+	_end_selection()
+	_remember_selection(furniture)
+	placement_state = PlacementState.SELECTED
+	furniture.sprite.self_modulate = _original_color * Color(1.0, 1.0, 1.0, 0.80)
+	furniture.sync_editor_controls()
+	furniture.control.show()
+
+
+func move_selected() -> void:
+	if placement_state != PlacementState.SELECTED or not is_instance_valid(selected_furniture):
+		return
+	placement_state = PlacementState.MOVING_EXISTING
+	_begin_preview()
+
+
+func _begin_preview() -> void:
+	selected_furniture.control.hide()
+	selected_furniture.collisionShapeHurbox.set_deferred("disabled", true)
+	selected_furniture.hitbox.input_pickable = false
+	selected_furniture.z_index = clampi(_original_z + 50, -4096, 4096)
+	_update_preview_color(true)
+
+
+func _update_preview_color(valid: bool) -> void:
+	var tint := Color(0.82, 1.0, 0.84, 0.65) if valid else Color(1.0, 0.4, 0.4, 0.65)
+	selected_furniture.sprite.self_modulate = _original_color * tint
+
+
+func _can_place(furniture: Furniture) -> bool:
+	if not prevent_overlaps or placement_collision_mask == 0 or _original_collision_disabled:
+		return true
+
+	var collision: CollisionShape2D = furniture.collisionShapeHurbox
+	if collision.shape == null:
+		return true
+
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = collision.shape
+	query.transform = collision.global_transform
+	query.collision_mask = placement_collision_mask
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	query.exclude = [furniture.get_rid()]
+
+	return furniture.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
+
 
 func remove_selected() -> void:
 	if is_instance_valid(selected_furniture):
 		removeFurniture(selected_furniture)
 
+
 func place_selected() -> void:
 	if not is_instance_valid(selected_furniture):
 		return
-	selected_furniture.modulate.a = 1.0
-	selected_furniture.control.hide()
-	if new_preview:
-		selected_furniture.collisionShapeHurbox.set_deferred("disabled", false)
-		selected_furniture.hitbox.input_pickable = true
-	selected_furniture = null
-	new_preview = false
-
-func _end_selection() -> void:
-	if new_preview and is_instance_valid(selected_furniture):
-		selected_furniture.queue_free()
-		selected_furniture = null
-		new_preview = false
+	if _is_placing():
+		# Confirm at the last preview position; physics validates before commit.
+		_confirm_position = selected_furniture.global_position
+		_confirm_requested = true
 	else:
-		place_selected()
+		_finish_selection()
+
+
+func _restore_appearance() -> void:
+	selected_furniture.sprite.self_modulate = _original_color
+	selected_furniture.z_index = _original_z
+	selected_furniture.control.hide()
+	selected_furniture.collisionShapeHurbox.set_deferred("disabled", _original_collision_disabled)
+	selected_furniture.hitbox.input_pickable = _original_pickable
+
+
+func _finish_selection() -> void:
+	if is_instance_valid(selected_furniture):
+		_restore_appearance()
+	selected_furniture = null
+	placement_state = PlacementState.NONE
+	_confirm_requested = false
+
+
+# Cancel never deletes a previously placed piece. Restore all edits since selection.
+func _end_selection() -> void:
+	if is_instance_valid(selected_furniture):
+		if placement_state == PlacementState.PLACING_NEW:
+			selected_furniture.queue_free()
+		elif placement_state in [PlacementState.SELECTED, PlacementState.MOVING_EXISTING]:
+			selected_furniture.global_transform = _original_transform
+			selected_furniture.sprite.flip_h = _original_flip_h
+			selected_furniture.sprite.flip_v = _original_flip_v
+			selected_furniture.sync_editor_controls()
+			_restore_appearance()
+	selected_furniture = null
+	placement_state = PlacementState.NONE
+	_confirm_requested = false
+
 
 func set_editing_enabled(enabled: bool) -> void:
 	if not enabled:
 		_end_selection()
 	editing_enabled = enabled
 
+
+# Existing furniture can only be deleted deliberately via its Remove button.
 func removeFurniture(furniture: Furniture) -> void:
 	if not editing_enabled or not is_instance_valid(furniture):
 		return
 	if selected_furniture == furniture:
 		selected_furniture = null
-		new_preview = false
+		placement_state = PlacementState.NONE
+		_confirm_requested = false
 	furniture.queue_free()
+
 
 func _on_placement_confirmed(furniture: Furniture) -> void:
 	if editing_enabled and selected_furniture == furniture:
 		place_selected()
 
-func _on_furniture_clicked(	_viewport: Node,event: InputEvent,	_shape_idx: int,	furniture: Furniture) -> void:
-	if not editing_enabled or is_instance_valid(selected_furniture):
+
+func _on_furniture_clicked(_viewport: Node, event: InputEvent, _shape_idx: int, furniture: Furniture) -> void:
+	if not editing_enabled or _is_placing():
 		return
-
-	if event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				select_furniture(furniture)
-
-			MOUSE_BUTTON_RIGHT:
-				removeFurniture(furniture)
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		# Multiple overlapping areas can receive the same picking event.
+		var frame := Engine.get_physics_frames()
+		if frame == _last_pick_frame:
+			return
+		_last_pick_frame = frame
+		select_furniture(furniture)
+		get_viewport().set_input_as_handled()

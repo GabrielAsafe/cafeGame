@@ -23,11 +23,10 @@ func _ready() -> void:
 	#show_ingredient_preview(ingredient.image)
 
 func on_click(ingredient: Resource) -> void:
-	play_sound()
+	play_one_shot()
 	choose_resource(ingredient)
 	
 func on_click_cancel():
-	stop_sound()
 	cancel()
 	
 	

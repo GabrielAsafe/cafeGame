@@ -3,6 +3,7 @@ class_name GameManager
 extends Node
 
 signal decorating_changed(enabled: bool)
+signal state_changed(state: GameState)
 signal progression_changed(level: int, xp: int, required_xp: int)
 signal level_changed(level: int)
 signal money_changed(amount: int)
@@ -17,7 +18,8 @@ enum GameState {
 	PLAYING,
 	MINIGAME,
 	DECORATING,
-	MENU
+	MENU,
+	DIALOGUE
 }
 
 var recipe_book: RecipeBook
@@ -25,6 +27,8 @@ var furniture_book: FurnitureBook
 var order_ui:HudOrders
 var audioManager:RadioUI
 var gameHud:BaseHud
+var active_menu: Control
+
 var current_state: GameState = GameState.PLAYING
 var money: int = 0
 var level: int = 1
@@ -58,27 +62,77 @@ func setup(ui_layer: CanvasLayer) -> void:
 	
 	
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("order"):	
-		order_ui.visible = not order_ui.visible
-	if event.is_action_pressed("music"):	
-		audioManager.visible = not audioManager.visible	
+# GameManager owns the global interaction mode; Main distributes it.
+func set_game_state(new_state: GameState) -> void:
+	if current_state == new_state:
+		return
+	var was_decorating := current_state == GameState.DECORATING
+	current_state = new_state
+	var decorating := current_state == GameState.DECORATING
+
+	if current_state != GameState.MENU and is_instance_valid(active_menu):
+		active_menu.hide()
+		active_menu = null
+	if is_instance_valid(furniture_book):
+		furniture_book.visible = decorating
+	if is_instance_valid(order_ui) and current_state not in [GameState.PLAYING, GameState.MINIGAME]:
+		order_ui.hide()
+
+	if was_decorating != decorating:
+		decorating_changed.emit(decorating)
+	state_changed.emit(current_state)
+
+
+func _toggle_menu(menu: Control) -> void:
+	if current_state not in [GameState.PLAYING, GameState.MENU]:
+		return
+	if active_menu == menu and current_state == GameState.MENU:
+		set_game_state(GameState.PLAYING)
+		return
+	if is_instance_valid(active_menu):
+		active_menu.hide()
+	active_menu = menu
+	menu.show()
+	set_game_state(GameState.MENU)
+
+
+# Global keyboard shortcuts must also work while a catalog ItemList has focus.
+# Text entry keeps priority. Mouse clicks remain under GUI input handling.
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(furniture_book) or not event is InputEventKey or event.is_echo():
+		return
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused is LineEdit and (focused as LineEdit).editable:
+		return
+	if focused is TextEdit and (focused as TextEdit).editable:
+		return
+
+	# Orders are a non-modal overlay and may be inspected during preparation.
+	if event.is_action_pressed("order"):
+		if current_state in [GameState.PLAYING, GameState.MINIGAME]:
+			order_ui.visible = not order_ui.visible
+		get_viewport().set_input_as_handled()
+		return
+
+	if current_state in [GameState.MINIGAME, GameState.DIALOGUE]:
+		return
 
 	if event.is_action_pressed("furniture"):
-		if is_instance_valid(furniture_book):
-			furniture_book.visible = not furniture_book.visible
-			
-			if furniture_book.visible:
-				current_state = GameState.DECORATING
-			else:
-				current_state = GameState.PLAYING
-				
-			decorating_changed.emit(current_state == GameState.DECORATING)
-			
+		if current_state == GameState.PLAYING:
+			set_game_state(GameState.DECORATING)
+		elif current_state == GameState.DECORATING:
+			set_game_state(GameState.PLAYING)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("recipe"):
+		_toggle_menu(recipe_book)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("music"):
+		_toggle_menu(audioManager)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and current_state == GameState.MENU:
+		set_game_state(GameState.PLAYING)
+		get_viewport().set_input_as_handled()
 
-	if event.is_action_pressed("recipe"):
-		if is_instance_valid(recipe_book):
-			recipe_book.visible = not recipe_book.visible
 
 func try_spend_money(amount: int) -> bool:
 	if amount < 0 or money < amount:

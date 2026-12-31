@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c6mxub1c4dryb" path="res://images/cozy_cafe_assets/interactables/stations/tamp/prep2.png" id="4_lyj62"]
 [ext_resource type="Texture2D" uid="uid://daoyj1qy0h8g3" path="res://images/cozy_cafe_assets/interactables/stations/tamp/prep3.png" id="5_k0yya"]
 [ext_resource type="PackedScene" uid="uid://d20b48v2b702v" path="res://Minigames/TampBeans.tscn" id="5_ly5pn"]
+[ext_resource type="AudioStream" uid="uid://c3bj1edsb51m" path="res://Audio/Stations/Tamp/186389__jeicob22__photoprinting-button-pressing.wav" id="7_lyj62"]
 
 [node name="TampsStation" unique_id=146720296 instance=ExtResource("1_6i1lb")]
 script = ExtResource("2_go8gx")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to tamp", "Press U to upgrade"])
 step = 3
 sprites = Array[Texture2D]([ExtResource("3_1mytt"), ExtResource("4_lyj62"), ExtResource("5_k0yya")])
 minigame_scene = ExtResource("5_ly5pn")
+station_sounds = Array[AudioStream]([ExtResource("7_lyj62")])

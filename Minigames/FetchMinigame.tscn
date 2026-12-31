@@ -17,7 +17,6 @@
 [ext_resource type="Resource" uid="uid://csdsp2sys3m7c" path="res://Recipes/Toasts.tres" id="14_food"]
 [ext_resource type="Resource" uid="uid://dptm0vx1gafel" path="res://Recipes/VanillaIce.tres" id="15_food"]
 [ext_resource type="Resource" uid="uid://dmpiwt1veec52" path="res://Recipes/VanillaIceCoup.tres" id="16_food"]
-[ext_resource type="AudioStream" uid="uid://cyn4xb660i3nj" path="res://Audio/Stations/Fetch/cup_saucer_02.mp3" id="18_4p7s6"]
 
 [node name="FetchMG" unique_id=895867098 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
@@ -28,6 +27,3 @@ text = "Fetch food"
 
 [node name="AnimatedSprite2D" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/AnimationSlot" parent_id_path=PackedInt32Array(1456100981) index="0" unique_id=444467282]
 sprite_frames = ExtResource("3_animation")
-
-[node name="AudioStreamPlayer2D" parent="." index="1" unique_id=570765975]
-stream = ExtResource("18_4p7s6")

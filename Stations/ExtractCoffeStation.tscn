@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cok2sgcy0wlaq" path="res://images/cozy_cafe_assets/interactables/stations/extract/brew2.png" id="4_jvqoa"]
 [ext_resource type="Texture2D" uid="uid://dh0d1p3x1fa7a" path="res://images/cozy_cafe_assets/interactables/stations/extract/brew3.png" id="5_64att"]
 [ext_resource type="PackedScene" uid="uid://chhsvy1i4n4h4" path="res://Minigames/ExtractCofee.tscn" id="6_jvqoa"]
+[ext_resource type="AudioStream" uid="uid://cjp8tb1wa5ux0" path="res://Audio/Stations/ExtractCoffee/espresso_machine.mp3" id="audio_station"]
 
 [node name="ExtracStation" unique_id=146720296 instance=ExtResource("1_ebayc")]
 script = ExtResource("2_i7kam")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to extract", "Press U to upgrade"])
 step = 4
 sprites = Array[Texture2D]([ExtResource("3_wfudj"), ExtResource("4_jvqoa"), ExtResource("5_64att")])
 minigame_scene = ExtResource("6_jvqoa")
+station_sounds = Array[AudioStream]([ExtResource("audio_station")])

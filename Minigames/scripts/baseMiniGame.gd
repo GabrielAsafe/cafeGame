@@ -14,7 +14,7 @@ var images:Array[Texture2D]
 @onready var animation_slot: Control = %AnimationSlot
 @onready var label:Label = %Label
 @onready var content:VBoxContainer = %content
-@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
+var audio: AudioStreamPlayer
 
 
 	
@@ -24,14 +24,18 @@ var expected_ingredient: Resource
 # Keep the animated illustration; hover displays the ingredient in the corner.
 var ingredient_preview: TextureRect
 var station_level: int = 1
-var permanent_audio_player:AudioStreamPlayer
+var stop_audio_on_finish: bool = true
+var _repeat_work_audio: bool = false
+var _work_audio_start: float = 0.0
 
 func configure_step(recipe: Recipe, step_index: int) -> void:
 	recipe_context = recipe
 	expected_ingredient = recipe.get_step_ingredient(step_index) if recipe != null else null
 
-func configurePermanentAudio(src:AudioStreamPlayer)-> void:
-	audio = src
+func configure_audio(source: AudioStreamPlayer) -> void:
+	audio = source
+	if is_instance_valid(audio) and not audio.finished.is_connected(_on_audio_finished):
+		audio.finished.connect(_on_audio_finished)
 
 func choose_resource(item: Resource) -> void:
 	if finished:
@@ -49,7 +53,8 @@ func finish() -> void:
 		return
 
 	finished = true
-	stop_sound()
+	if stop_audio_on_finish:
+		stop_sound()
 	completed.emit()
 
 func cancel() -> void:
@@ -95,31 +100,42 @@ func _layout_animation() -> void:
 	icon.scale = Vector2.ONE * fit
 	icon.position = animation_slot.size * 0.5
 
-
-#
-#func show_ingredient_preview(texture: Texture2D) -> void:
-	#if not is_instance_valid(ingredient_preview):
-		#ingredient_preview = TextureRect.new()
-		#animation_slot.add_child(ingredient_preview)
-		#ingredient_preview.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-		#ingredient_preview.offset_left = -104.0
-		#ingredient_preview.offset_top = -104.0
-		#ingredient_preview.offset_right = -8.0
-		#ingredient_preview.offset_bottom = -8.0
-		#ingredient_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		#ingredient_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		#ingredient_preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	#ingredient_preview.texture = texture
-
 func set_station_level(level: int) -> void:
 	station_level = maxi(1, level)
 
 func get_duration() -> float:
 	return maxf(0.01, base_duration / station_level)
 
-func play_sound(start: float = 0.0) -> void:
-	if audio.stream != null:
-		audio.play(start)
+# Timed activity: stop on finish/cancel. Repeat short samples when requested.
+func play_sound(start: float = 0.0, repeat: bool = false) -> void:
+	if finished or not is_instance_valid(audio) or audio.stream == null:
+		return
+	stop_audio_on_finish = true
+	_repeat_work_audio = repeat
+	_work_audio_start = _safe_audio_start(start)
+	audio.play(_work_audio_start)
+
+
+# A short effect remains audible after this minigame is freed.
+func play_one_shot(start: float = 0.0) -> void:
+	if finished or not is_instance_valid(audio) or audio.stream == null:
+		return
+	stop_audio_on_finish = false
+	_repeat_work_audio = false
+	audio.play(_safe_audio_start(start))
+
+
+func _safe_audio_start(start: float) -> float:
+	var duration := audio.stream.get_length()
+	return maxf(0.0, start) if start < duration else 0.0
+
+
+func _on_audio_finished() -> void:
+	if not finished and _repeat_work_audio and is_instance_valid(audio):
+		audio.play(_work_audio_start)
+
 
 func stop_sound() -> void:
-	audio.stop()
+	_repeat_work_audio = false
+	if is_instance_valid(audio):
+		audio.stop()

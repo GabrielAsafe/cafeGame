@@ -5,6 +5,7 @@ signal room_changed(room: Room)
 signal room_changing
 
 var transitioning: bool = false
+var transitions_enabled: bool = true
 var world: Node2D
 var player: Node2D
 var scene: Room
@@ -18,13 +19,17 @@ func setup(container: Node2D, player_node: Node2D) -> void:
 	change_world(initial_room)
 
 func change_world(destination: PackedScene) -> void:
-	if transitioning or destination == null:
+	if transitioning or not transitions_enabled or destination == null:
 		return
 
 	transitioning = true
 	_load_room.call_deferred(destination)
 
 func _load_room(destination: PackedScene) -> void:
+	# A menu may have opened between the request and its deferred execution.
+	if is_instance_valid(scene) and not transitions_enabled:
+		transitioning = false
+		return
 	var key = destination.resource_path
 	if key.is_empty():
 		key = str(destination.get_instance_id())

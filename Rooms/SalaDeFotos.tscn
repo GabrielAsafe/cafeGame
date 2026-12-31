@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://00safltqxpo7" path="res://images/cozy_cafe_assets/cenario/decor/photo_japan_temple.png" id="5_jyups"]
 [ext_resource type="Texture2D" uid="uid://bs4bwdv518tkh" path="res://images/cozy_cafe_assets/cenario/decor/surf_trophy.png" id="6_xvt1o"]
 [ext_resource type="Texture2D" uid="uid://cad76lqfgqy0i" path="res://images/cozy_cafe_assets/cenario/decor/world_map.png" id="7_5dc1r"]
-[ext_resource type="Texture2D" uid="uid://cd7gsd6ptyev" path="res://images/cozy_cafe_assets/cenario/furniture/counters/oak_cabinet.png" id="8_1mr1b"]
+[ext_resource type="Texture2D" uid="uid://cd7gsd6ptyev" path="res://images/cozy_cafe_assets/cenario/furniture/counters/lvl4/oak_cabinet.png" id="8_1mr1b"]
 [ext_resource type="Texture2D" uid="uid://0wbj7woei5v6" path="res://images/cozy_cafe_assets/cenario/decor/silber.png" id="9_5dc1r"]
 [ext_resource type="Texture2D" uid="uid://dp61juurkfww1" path="res://images/cozy_cafe_assets/cenario/decor/photo_frame_blank.png" id="9_ju2o2"]
 [ext_resource type="Texture2D" uid="uid://crxys0jprubru" path="res://images/cozy_cafe_assets/cenario/decor/the_love_hypothesis.png" id="10_1mr1b"]

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://3lsj2cu34u0f" path="res://images/cozy_cafe_assets/interactables/stations/payment/register2_back.png" id="4_jkq3m"]
 [ext_resource type="Texture2D" uid="uid://dolk48qseqtg1" path="res://images/cozy_cafe_assets/interactables/stations/payment/register3_back.png" id="5_fgno2"]
 [ext_resource type="PackedScene" uid="uid://bl2ghnc47vay5" path="res://Minigames/PaymentMinigame.tscn" id="6_jkq3m"]
+[ext_resource type="AudioStream" uid="uid://bmrw5u2gbgcab" path="res://Audio/Stations/Payment/eletronicPayment.wav" id="8_5xhaa"]
+[ext_resource type="AudioStream" uid="uid://45vhqbax5qs8" path="res://Audio/Stations/Payment/cash_register_variations.mp3" id="audio_station"]
 
 [node name="PaymentStation" unique_id=146720296 instance=ExtResource("1_0whr4")]
 z_index = 2
@@ -14,3 +16,4 @@ label_text = Array[String](["Press E to collect payment", "Press U to upgrade"])
 step = 8
 sprites = Array[Texture2D]([ExtResource("3_1nwth"), ExtResource("4_jkq3m"), ExtResource("5_fgno2")])
 minigame_scene = ExtResource("6_jkq3m")
+station_sounds = Array[AudioStream]([ExtResource("audio_station"), ExtResource("8_5xhaa")])

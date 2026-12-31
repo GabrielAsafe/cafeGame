@@ -24,15 +24,13 @@ func _on_on_pressed() -> void:
 	timer.one_shot = true
 	on.disabled = true
 	timer.start(get_duration())
-	play_sound()
+	play_sound(0.0, true)
 
 func _on_cancel_pressed() -> void:
 	timer.stop()
 	cancel()
-	stop_sound()
 
 
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
-	stop_sound()

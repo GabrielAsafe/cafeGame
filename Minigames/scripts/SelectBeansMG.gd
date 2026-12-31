@@ -8,5 +8,5 @@ func _ready() -> void:
 
 
 func on_press()->void:
-	play_sound()
+	play_one_shot()
 	finish()

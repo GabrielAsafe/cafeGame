@@ -15,11 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://cv8t2iqilnwgq" path="res://images/cozy_cafe_assets/interactables/Eletronics/speaker_white_right.png" id="10_fo50x"]
 [ext_resource type="Texture2D" uid="uid://bfm3dptlpaj6" path="res://images/cozy_cafe_assets/cenario/caffee/doors/oak_frame.png" id="11_q6bmb"]
 [ext_resource type="Texture2D" uid="uid://cpap0s2oxhjro" path="res://images/cozy_cafe_assets/cenario/caffee/doors/oak_glass_leaf.png" id="12_eitme"]
-[ext_resource type="PackedScene" uid="uid://8dyxwvohv181" path="res://Entities/Furniture.tscn" id="16_q7ak6"]
-[ext_resource type="Texture2D" uid="uid://cprxjfnvwe1wf" path="res://images/cozy_cafe_assets/cenario/furniture/counters/counter_drawers.png" id="19_kpgjg"]
-[ext_resource type="Texture2D" uid="uid://c0ain23lolkn" path="res://images/cozy_cafe_assets/cenario/furniture/counters/counter_wood_rectangular.png" id="19_ngews"]
-[ext_resource type="Texture2D" uid="uid://ces330wjl7fke" path="res://images/cozy_cafe_assets/cenario/furniture/counters/counter_drawers_back.png" id="20_ktecs"]
-[ext_resource type="Texture2D" uid="uid://cy3mhhtmfp16t" path="res://images/cozy_cafe_assets/cenario/furniture/counters/glass_display_counter.png" id="20_ngews"]
+[ext_resource type="Texture2D" uid="uid://ch5e8xmetu5hs" path="res://images/cozy_cafe_assets/cenario/furniture/counters/lvl1/counter_glass_display.png" id="19_ani6n"]
+[ext_resource type="Texture2D" uid="uid://cprxjfnvwe1wf" path="res://images/cozy_cafe_assets/cenario/furniture/counters/lvl1/counter_drawers.png" id="19_kpgjg"]
+[ext_resource type="Texture2D" uid="uid://ces330wjl7fke" path="res://images/cozy_cafe_assets/cenario/furniture/counters/lvl1/counter_drawers_back.png" id="20_ktecs"]
+[ext_resource type="PackedScene" uid="uid://db5lkhgrhe354" path="res://Entities/ImovableFurniture.tscn" id="21_ngews"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_caoj5"]
 texture = ExtResource("1_mf3uw")
@@ -16893,18 +16892,6 @@ sources/6 = SubResource("TileSetAtlasSource_53frt")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fejjc"]
 size = Vector2(285.8831, 554.8307)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ktecs"]
-size = Vector2(434.96875, 44.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a102"]
-size = Vector2(195.25, 152.375)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hb5q5"]
-size = Vector2(510.00034, 158.31241)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_834xq"]
-radius = 19.284342
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcar4"]
 size = Vector2(282, 131)
 
@@ -16973,6 +16960,72 @@ attenuation = 0.63727814
 
 [node name="ImovableFurniture" type="Node2D" parent="." unique_id=1200806068]
 
+[node name="layer0" type="Node2D" parent="ImovableFurniture" unique_id=1417567008]
+
+[node name="UnmovableFurniture" parent="ImovableFurniture/layer0" unique_id=1893542427 instance=ExtResource("21_ngews")]
+position = Vector2(164, 239)
+img = ExtResource("19_kpgjg")
+
+[node name="Sprite2D" parent="ImovableFurniture/layer0/UnmovableFurniture" index="0" unique_id=945217104]
+position = Vector2(53.374985, 21.5)
+scale = Vector2(1.2400285, 0.9846939)
+texture = ExtResource("19_kpgjg")
+
+[node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture" index="1" unique_id=1971307734]
+position = Vector2(54, -39)
+
+[node name="UnmovableFurniture2" parent="ImovableFurniture/layer0" unique_id=931482462 instance=ExtResource("21_ngews")]
+position = Vector2(580, 235)
+img = ExtResource("19_kpgjg")
+
+[node name="Sprite2D" parent="ImovableFurniture/layer0/UnmovableFurniture2" index="0" unique_id=945217104]
+position = Vector2(53.374985, 21.5)
+scale = Vector2(1.2400285, 0.9846939)
+texture = ExtResource("19_kpgjg")
+
+[node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture2" index="1" unique_id=1971307734]
+position = Vector2(54, -37.5)
+
+[node name="UnmovableFurniture3" parent="ImovableFurniture/layer0" unique_id=1841195597 instance=ExtResource("21_ngews")]
+position = Vector2(1004, 235)
+img = ExtResource("19_kpgjg")
+
+[node name="Sprite2D" parent="ImovableFurniture/layer0/UnmovableFurniture3" index="0" unique_id=945217104]
+position = Vector2(53.374985, 21.5)
+scale = Vector2(1.2400285, 0.9846939)
+texture = ExtResource("19_kpgjg")
+
+[node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture3" index="1" unique_id=1971307734]
+position = Vector2(54, -39)
+
+[node name="layer2" type="Node2D" parent="ImovableFurniture" unique_id=870095951]
+
+[node name="UnmovableFurniture4" parent="ImovableFurniture/layer2" unique_id=963648450 instance=ExtResource("21_ngews")]
+z_index = 2
+position = Vector2(166, 591)
+img = ExtResource("20_ktecs")
+
+[node name="Sprite2D" parent="ImovableFurniture/layer2/UnmovableFurniture4" index="0" unique_id=945217104]
+position = Vector2(53.374985, 21.5)
+scale = Vector2(1.2400285, 0.9846939)
+texture = ExtResource("20_ktecs")
+
+[node name="CollisionShape2D" parent="ImovableFurniture/layer2/UnmovableFurniture4" index="1" unique_id=1971307734]
+position = Vector2(54, 32)
+
+[node name="UnmovableFurniture5" parent="ImovableFurniture/layer2" unique_id=1997654426 instance=ExtResource("21_ngews")]
+z_index = 2
+position = Vector2(582, 591)
+img = ExtResource("19_ani6n")
+
+[node name="Sprite2D" parent="ImovableFurniture/layer2/UnmovableFurniture5" index="0" unique_id=945217104]
+position = Vector2(53.374985, 21.5)
+scale = Vector2(1.2400285, 0.9846939)
+texture = ExtResource("19_ani6n")
+
+[node name="CollisionShape2D" parent="ImovableFurniture/layer2/UnmovableFurniture5" index="1" unique_id=1971307734]
+position = Vector2(56, 32)
+
 [node name="OakFrame" type="Sprite2D" parent="ImovableFurniture" unique_id=1696747236]
 position = Vector2(2777.75, 111.25005)
 scale = Vector2(0.4430801, 0.43660736)
@@ -16990,86 +17043,6 @@ position = Vector2(-2.614502, 35.32306)
 shape = SubResource("RectangleShape2D_fejjc")
 
 [node name="MovableFurniture" type="Node2D" parent="." unique_id=1896795815]
-
-[node name="balcao" parent="MovableFurniture" unique_id=938425175 instance=ExtResource("16_q7ak6")]
-position = Vector2(191, 260)
-sprite_ui = ExtResource("19_ngews")
-
-[node name="Sprite2D" parent="MovableFurniture/balcao" index="0" unique_id=919703063]
-position = Vector2(28.500008, 0)
-scale = Vector2(1.2222222, 1)
-texture = ExtResource("19_kpgjg")
-
-[node name="HurtBox" parent="MovableFurniture/balcao" index="1" unique_id=443982344]
-position = Vector2(8.03125, -64.25)
-shape = SubResource("RectangleShape2D_ktecs")
-
-[node name="CollisionShape2D" parent="MovableFurniture/balcao/InteractionZone" parent_id_path=PackedInt32Array(938425175, 943657335) index="0" unique_id=1730719899]
-position = Vector2(0, -33)
-
-[node name="balcao2" parent="MovableFurniture" unique_id=736227707 instance=ExtResource("16_q7ak6")]
-position = Vector2(592, 259)
-sprite_ui = ExtResource("19_ngews")
-
-[node name="Sprite2D" parent="MovableFurniture/balcao2" index="0" unique_id=919703063]
-position = Vector2(43.25, 0)
-scale = Vector2(1.2464387, 1)
-texture = ExtResource("19_kpgjg")
-
-[node name="HurtBox" parent="MovableFurniture/balcao2" index="1" unique_id=443982344]
-position = Vector2(43, -61)
-shape = SubResource("RectangleShape2D_ktecs")
-
-[node name="CollisionShape2D" parent="MovableFurniture/balcao2/InteractionZone" parent_id_path=PackedInt32Array(736227707, 943657335) index="0" unique_id=1730719899]
-position = Vector2(0, -33)
-
-[node name="balcao3" parent="MovableFurniture" unique_id=1767036069 instance=ExtResource("16_q7ak6")]
-position = Vector2(1011, 258)
-sprite_ui = ExtResource("19_ngews")
-
-[node name="Sprite2D" parent="MovableFurniture/balcao3" index="0" unique_id=919703063]
-position = Vector2(68.75, 0)
-scale = Vector2(1.3917379, 1)
-texture = ExtResource("19_kpgjg")
-
-[node name="HurtBox" parent="MovableFurniture/balcao3" index="1" unique_id=443982344]
-position = Vector2(68, -56)
-shape = SubResource("RectangleShape2D_ktecs")
-
-[node name="CollisionShape2D" parent="MovableFurniture/balcao3/InteractionZone" parent_id_path=PackedInt32Array(1767036069, 943657335) index="0" unique_id=1730719899]
-position = Vector2(0, -33)
-
-[node name="Payment" parent="MovableFurniture" unique_id=8223805 instance=ExtResource("16_q7ak6")]
-z_index = 1
-position = Vector2(165, 621)
-sprite_ui = ExtResource("20_ktecs")
-
-[node name="Sprite2D" parent="MovableFurniture/Payment" index="0" unique_id=919703063]
-texture = ExtResource("20_ktecs")
-
-[node name="HurtBox" parent="MovableFurniture/Payment" index="1" unique_id=443982344]
-position = Vector2(-5, 63.8125)
-shape = SubResource("RectangleShape2D_8a102")
-
-[node name="CollisionShape2D" parent="MovableFurniture/Payment/InteractionZone" parent_id_path=PackedInt32Array(8223805, 943657335) index="0" unique_id=1730719899]
-position = Vector2(-3, -23)
-
-[node name="doces" parent="MovableFurniture" unique_id=428769783 instance=ExtResource("16_q7ak6")]
-z_index = 1
-position = Vector2(594, 611)
-scale = Vector2(0.8, 0.8)
-sprite_ui = ExtResource("20_ngews")
-
-[node name="Sprite2D" parent="MovableFurniture/doces" index="0" unique_id=919703063]
-texture = ExtResource("20_ngews")
-
-[node name="HurtBox" parent="MovableFurniture/doces" index="1" unique_id=443982344]
-position = Vector2(-10, 25.843811)
-scale = Vector2(0.99999934, 0.99999934)
-shape = SubResource("RectangleShape2D_hb5q5")
-
-[node name="CollisionShape2D" parent="MovableFurniture/doces/InteractionZone" parent_id_path=PackedInt32Array(428769783, 943657335) index="0" unique_id=1730719899]
-shape = SubResource("CircleShape2D_834xq")
 
 [node name="OutsideDoor" type="Area2D" parent="." unique_id=537363]
 position = Vector2(1514, 1640)
@@ -17198,8 +17171,8 @@ rotation = -2.8884218
 [connection signal="body_entered" from="ImovableFurniture/OakGlassLeaf/Door" to="." method="_on_door_body_entered"]
 [connection signal="body_entered" from="OutsideDoor" to="." method="_on_area_2d_body_entered"]
 
-[editable path="MovableFurniture/balcao"]
-[editable path="MovableFurniture/balcao2"]
-[editable path="MovableFurniture/balcao3"]
-[editable path="MovableFurniture/Payment"]
-[editable path="MovableFurniture/doces"]
+[editable path="ImovableFurniture/layer0/UnmovableFurniture"]
+[editable path="ImovableFurniture/layer0/UnmovableFurniture2"]
+[editable path="ImovableFurniture/layer0/UnmovableFurniture3"]
+[editable path="ImovableFurniture/layer2/UnmovableFurniture4"]
+[editable path="ImovableFurniture/layer2/UnmovableFurniture5"]

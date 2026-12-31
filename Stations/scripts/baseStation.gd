@@ -6,7 +6,6 @@ signal interacted
 signal minigame_opened
 signal step_completed(step: int)
 signal minigame_closed
-
 signal ask_upgrade
 
 
@@ -19,13 +18,19 @@ signal ask_upgrade
 
 @export_group("Minigame")
 @export var minigame_scene: PackedScene
-var ui_layer: CanvasLayer
+@export_group("Audio")
+@export var station_sounds: Array[AudioStream]
+var stationCurSound:AudioStream
+
+
+
 
 # Variables
+var ui_layer: CanvasLayer
 var can_interact: bool = false
 var level: int = 0
 var _minigame: BaseMiniGame
-var upgradePrice:Array[int] =[35,50]
+var upgradePrice:Array[int] =[5,5]
 
 # Node references
 @onready var hitbox: Area2D = $Hitbox
@@ -40,6 +45,7 @@ func _ready() -> void:
 	label.add_theme_font_size_override("font_size", 20)
 	label.hide()
 	_update_sprite()
+	_update_station_sound(level)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -53,6 +59,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func can_upgrade() -> bool:
 	return level < sprites.size() - 1 and level < upgradePrice.size()		
 
+func _update_station_sound(lvl:int):
+	if station_sounds.is_empty():
+		return
+	
+	var tam:int = station_sounds.size()
+	
+	if lvl >tam:
+		stationCurSound = station_sounds.get(tam -1)
+		return
+	
+	stationCurSound = station_sounds.get(lvl)
+	
+	
+	
 # Public methods
 func upgrade() -> void:
 	if level >= sprites.size() - 1:
@@ -60,7 +80,10 @@ func upgrade() -> void:
 
 	level += 1
 	_update_sprite()
-
+	_update_station_sound(level)
+	
+	
+	#tremove a label de update
 	if level == sprites.size() - 1:
 		if label_text.size() > 1:
 			label_text.pop_back()
@@ -91,14 +114,14 @@ func _open_minigame(recipe: Recipe = null, step_index: int = -1) -> void:
 		instance.free()
 		return
 	_minigame.configure_step(recipe, step_index)
-	_minigame.configurePermanentAudio(audioStreamPlayer)
+	if stationCurSound != null and audioStreamPlayer.stream != stationCurSound:
+		audioStreamPlayer.stream = stationCurSound
+	_minigame.configure_audio(audioStreamPlayer)
 	_minigame.completed.connect(_on_minigame_completed,	CONNECT_ONE_SHOT)
 	_minigame.cancelled.connect(_cancel_minigame,CONNECT_ONE_SHOT)
 	_minigame.set_station_level(level + 1)
 	ui_layer.add_child(_minigame)
 	_minigame.start_animation()
-
-	
 	minigame_opened.emit()
 
 # Signal callbacks

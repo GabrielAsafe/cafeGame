@@ -4,11 +4,11 @@
 
 [node name="Orders" type="Control" unique_id=402029185]
 layout_mode = 3
-anchors_preset = 15
+anchors_preset = 1
+anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+grow_horizontal = 0
+mouse_filter = 2
 script = ExtResource("1_2xh6i")
 
 [node name="Panel" type="Panel" parent="." unique_id=475189899]
@@ -21,11 +21,73 @@ offset_left = -500.0
 offset_bottom = 500.0
 grow_horizontal = 0
 
-[node name="Steps" type="VBoxContainer" parent="Panel" unique_id=694771127]
+[node name="Steps" type="HBoxContainer" parent="Panel" unique_id=664565885]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="ItemList" type="ItemList" parent="Panel/Steps" unique_id=658434422]
+[node name="orders" type="VBoxContainer" parent="Panel/Steps" unique_id=2074729006]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OrderNameOrders" type="Label" parent="Panel/Steps/orders" unique_id=786720750]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cafe"
+
+[node name="StepsCompleted" type="Label" parent="Panel/Steps/orders" unique_id=1407062042]
+unique_name_in_owner = true
+layout_mode = 2
+text = " 1 / 5 Completed"
+
+[node name="StatusOrder" type="Label" parent="Panel/Steps/orders" unique_id=1455520568]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pending"
+
+[node name="details" type="VBoxContainer" parent="Panel/Steps" unique_id=2016839578]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="info" type="VBoxContainer" parent="Panel/Steps/details" unique_id=101819134]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OrderNameDetails" type="Label" parent="Panel/Steps/details/info" unique_id=1579390042]
+unique_name_in_owner = true
+layout_mode = 2
+text = "orderName"
+
+[node name="StatusDetails" type="Label" parent="Panel/Steps/details/info" unique_id=364055710]
+unique_name_in_owner = true
+layout_mode = 2
+text = "In preparation"
+
+[node name="ProgressBar" type="ProgressBar" parent="Panel/Steps/details/info" unique_id=943568600]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="steps" type="VBoxContainer" parent="Panel/Steps/details" unique_id=1759706629]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ItemList" type="ItemList" parent="Panel/Steps/details/steps" unique_id=1918749774]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/Steps/details" unique_id=1495400380]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="NexStepTitle" type="Label" parent="Panel/Steps/details/VBoxContainer" unique_id=2070265792]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NexStepDescription" type="Label" parent="Panel/Steps/details/VBoxContainer" unique_id=1107134892]
+unique_name_in_owner = true
+layout_mode = 2

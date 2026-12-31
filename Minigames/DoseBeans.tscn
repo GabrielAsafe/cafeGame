@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_21ilu"]
 [ext_resource type="Script" uid="uid://dyds8iq3q07b2" path="res://Minigames/scripts/DoseBeanMG.gd" id="2_xfgr0"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/dose/animation.tres" id="3_xfgr0"]
-[ext_resource type="AudioStream" uid="uid://dw3i3b84sjvxl" path="res://Audio/Stations/SelectBeans/scoop.mp3" id="4_rf73u"]
 
 [node name="DoseMG" unique_id=1832348019 instance=ExtResource("1_21ilu")]
 script = ExtResource("2_xfgr0")
@@ -33,9 +32,6 @@ text = "Exit"
 [node name="Timer" type="Timer" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content" parent_id_path=PackedInt32Array(349226856) index="3" unique_id=1255452499]
 unique_name_in_owner = true
 
-[node name="AudioStreamPlayer2D" parent="." index="1" unique_id=570765975]
-stream = ExtResource("4_rf73u")
-parameters/looping = true
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/On" to="." method="_on_on_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Cancel" to="." method="_on_cancel_pressed"]

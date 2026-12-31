@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dqky3owgbvuwq" path="res://images/cozy_cafe_assets/interactables/stations/ingredient/ingredient2.png" id="4_o7ccj"]
 [ext_resource type="Texture2D" uid="uid://bv3vn766co36v" path="res://images/cozy_cafe_assets/interactables/stations/ingredient/ingredient3.png" id="5_046ba"]
 [ext_resource type="PackedScene" uid="uid://ttojpcsy33r0" path="res://Minigames/AddIngredients.tscn" id="6_1huhi"]
+[ext_resource type="AudioStream" uid="uid://bu2llw4axx24y" path="res://Audio/Stations/ingredient&dose/336481__faulkin__coinsslide_03.wav" id="audio_station"]
 
 [node name="IngredientStation" unique_id=146720296 instance=ExtResource("1_16771")]
 script = ExtResource("2_d120x")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to add ingredient", "Press U to upgrade"])
 step = 6
 sprites = Array[Texture2D]([ExtResource("3_3xjta"), ExtResource("4_o7ccj"), ExtResource("5_046ba")])
 minigame_scene = ExtResource("6_1huhi")
+station_sounds = Array[AudioStream]([ExtResource("audio_station")])

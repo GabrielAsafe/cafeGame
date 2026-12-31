@@ -51,8 +51,8 @@ func _ready() -> void:
 	#spawn entities
 	if is_instance_valid(entity_manager):
 		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
-		station_manager.interaction_started.connect(entity_manager.player.play_interaction)
-		station_manager.interaction_finished.connect(entity_manager.player.finish_interaction)
+		station_manager.interaction_started.connect(_on_minigame_started)
+		station_manager.interaction_finished.connect(_on_minigame_finished)
 		entity_manager.setup(entities, Vector2(300, 300))
 
 	
@@ -62,6 +62,7 @@ func _ready() -> void:
 	
 	#signals
 	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
+	game_manager.state_changed.connect(_on_game_state_changed)
 	station_manager.step_completed.connect(order_manager.complete_step)
 	station_manager.preparation_finished.connect(order_manager.finish_order)
 	entity_manager.customer_created.connect(_on_customer_created)
@@ -133,10 +134,31 @@ func _on_room_changing() -> void:
 	entity_manager.suspend_room()
 	
 func _on_upgrade_attempt(station: BaseStation, price: int) -> void:
-	if not station.can_upgrade():
+	if game_manager.current_state != GameManager.GameState.PLAYING or not station.can_upgrade():
 		return
 
+	# Consume this world action once, even if station hitboxes overlap.
+	get_viewport().set_input_as_handled()
 	if game_manager.try_spend_money(price):
 		station.upgrade()
 	else:
 		print("Not enough money")
+
+
+func _on_game_state_changed(state: GameManager.GameState) -> void:
+	var playing := state == GameManager.GameState.PLAYING
+	var can_move := state in [GameManager.GameState.PLAYING, GameManager.GameState.DECORATING]
+	entity_manager.player.set_movement_locked(not can_move)
+	station_manager.interactions_enabled = playing
+	scene_manager.transitions_enabled = playing
+
+
+func _on_minigame_started() -> void:
+	entity_manager.player.play_interaction()
+	game_manager.set_game_state(GameManager.GameState.MINIGAME)
+
+
+func _on_minigame_finished() -> void:
+	entity_manager.player.finish_interaction()
+	if game_manager.current_state == GameManager.GameState.MINIGAME:
+		game_manager.set_game_state(GameManager.GameState.PLAYING)

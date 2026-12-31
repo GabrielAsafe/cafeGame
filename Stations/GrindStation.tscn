@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://ducgwwdiaei8n" path="res://images/cozy_cafe_assets/interactables/stations/grind/grind2.png" id="4_y23lv"]
 [ext_resource type="Texture2D" uid="uid://ptwn4ogrsmh7" path="res://images/cozy_cafe_assets/interactables/stations/grind/grind3.png" id="5_ajn3u"]
 [ext_resource type="PackedScene" uid="uid://bnljea71rotpi" path="res://Minigames/GrindeBeans.tscn" id="6_nj2ky"]
+[ext_resource type="AudioStream" uid="uid://d0imxgjsfhg1a" path="res://Audio/Stations/Grind/crank-coffee-grinder.wav" id="7_msxsg"]
+[ext_resource type="AudioStream" uid="uid://bju7rgwab1lot" path="res://Audio/Stations/Grind/coffee_grinder.mp3" id="audio_station"]
 
 [node name="GrindStation" unique_id=146720296 instance=ExtResource("1_qn4xk")]
 script = ExtResource("2_qmuda")
@@ -13,6 +15,7 @@ label_text = Array[String](["Press E to grind", "Press U to upgrade"])
 step = 1
 sprites = Array[Texture2D]([ExtResource("3_msxsg"), ExtResource("4_y23lv"), ExtResource("5_ajn3u")])
 minigame_scene = ExtResource("6_nj2ky")
+station_sounds = Array[AudioStream]([ExtResource("7_msxsg"), ExtResource("audio_station")])
 metadata/_edit_lock_ = true
 
 [node name="Control" parent="." index="2" unique_id=1111296904]

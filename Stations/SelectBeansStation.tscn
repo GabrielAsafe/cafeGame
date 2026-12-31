@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://fxya5ebdhfgp" path="res://images/cozy_cafe_assets/interactables/stations/select/pantry2.png" id="3_sle7f"]
 [ext_resource type="Texture2D" uid="uid://cjc72jdpwlaaj" path="res://images/cozy_cafe_assets/interactables/stations/select/pantry3.png" id="4_7fr8b"]
 [ext_resource type="PackedScene" uid="uid://bi5ej3bu54gv" path="res://Minigames/SelectBeans.tscn" id="5_sle7f"]
+[ext_resource type="AudioStream" uid="uid://dw3i3b84sjvxl" path="res://Audio/Stations/SelectBeans/scoop.mp3" id="7_ghrms"]
 
 [node name="SelectBeansStation" unique_id=146720296 instance=ExtResource("1_ydkjr")]
 script = ExtResource("2_x7uu2")
 label_text = Array[String](["Press E to Select", "Press U to upgrade"])
 sprites = Array[Texture2D]([ExtResource("2_qogi1"), ExtResource("3_sle7f"), ExtResource("4_7fr8b")])
 minigame_scene = ExtResource("5_sle7f")
+station_sounds = Array[AudioStream]([ExtResource("7_ghrms")])

@@ -3,7 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_0dfjf"]
 [ext_resource type="Script" uid="uid://ds5jnl3nmrr1v" path="res://Minigames/scripts/CleningMG.gd" id="2_0kj4l"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/cleaning/animation.tres" id="3_6oiwy"]
-[ext_resource type="AudioStream" uid="uid://p4gd0a05q8kq" path="res://Audio/Stations/Cleaning/234470__beansqueso31__dishes.wav" id="4_jdxwb"]
 
 [node name="CleaningMG" unique_id=1832348019 instance=ExtResource("1_0dfjf")]
 script = ExtResource("2_0kj4l")
@@ -29,8 +28,6 @@ text = "Exit"
 [node name="Timer" type="Timer" parent="." index="1" unique_id=75132466]
 one_shot = true
 
-[node name="AudioStreamPlayer2D" parent="." index="2" unique_id=570765975]
-stream = ExtResource("4_jdxwb")
 
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CenterContainer/PanelContainer/MarginContainer/VBoxContainer/content/Button2" to="." method="_on_button_2_pressed"]

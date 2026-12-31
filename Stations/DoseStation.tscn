@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bfjeec83aesv2" path="res://images/cozy_cafe_assets/interactables/stations/dose/dose2.png" id="3_1se3l"]
 [ext_resource type="Texture2D" uid="uid://16a5nn64nfhr" path="res://images/cozy_cafe_assets/interactables/stations/dose/dose3.png" id="4_yfqhg"]
 [ext_resource type="PackedScene" uid="uid://by34bv0lkt3k3" path="res://Minigames/DoseBeans.tscn" id="6_1se3l"]
+[ext_resource type="AudioStream" uid="uid://bu2llw4axx24y" path="res://Audio/Stations/ingredient&dose/336481__faulkin__coinsslide_03.wav" id="7_yfqhg"]
 
 [node name="DoseStation" unique_id=146720296 instance=ExtResource("1_l8qbt")]
 script = ExtResource("2_appcy")
@@ -13,3 +14,4 @@ label_text = Array[String](["Press E to Dose", "Press U to upgrade"])
 step = 2
 sprites = Array[Texture2D]([ExtResource("2_4dkno"), ExtResource("3_1se3l"), ExtResource("4_yfqhg")])
 minigame_scene = ExtResource("6_1se3l")
+station_sounds = Array[AudioStream]([ExtResource("7_yfqhg")])

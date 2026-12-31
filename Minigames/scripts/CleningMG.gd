@@ -16,6 +16,7 @@ func _on_button_pressed() -> void:
 	progress.value = 0
 	timer.one_shot = true
 	timer.start(get_duration())
+	play_sound(0.0, true)
 
 
 func _on_button_2_pressed() -> void:

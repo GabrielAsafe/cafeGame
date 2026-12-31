@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://db5lkhgrhe354"]
+
+[ext_resource type="Script" uid="uid://dk6s6gj5b8uk8" path="res://Entities/scripts/imovable_furniture.gd" id="1_qvhpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvhpf"]
+
+[node name="ImovableFurniture" type="StaticBody2D" unique_id=1893542427]
+script = ExtResource("1_qvhpf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=945217104]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1971307734]
+shape = SubResource("RectangleShape2D_qvhpf")

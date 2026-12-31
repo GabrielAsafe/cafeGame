@@ -36,11 +36,9 @@ func _ready() -> void:
 
 
 func _button_pressed(food: Recipe) -> void:
-	audio.play()
-	play_sound()
+	play_one_shot()
 	choose_resource(food)
 
 
 func _button_cancel() -> void:
-	stop_sound()
 	cancel()
