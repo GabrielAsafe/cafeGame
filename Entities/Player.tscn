@@ -4,21 +4,20 @@
 [ext_resource type="SpriteFrames" uid="uid://dhw0umwyvemn3" path="res://images/cozy_cafe_assets/characters/player/player_frames.tres" id="2_1iada"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l2ndj"]
-size = Vector2(37, 108.66667)
+size = Vector2(102.5, 141)
 
 [node name="Player" type="CharacterBody2D" unique_id=1951534280 groups=["player"]]
 z_index = 1
 script = ExtResource("1_3qydi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
-position = Vector2(-2.500001, 4.999998)
-scale = Vector2(3, 3)
-shape = SubResource("RectangleShape2D_l2ndj")
-
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=474636091]
 sprite_frames = ExtResource("2_1iada")
 animation = &"idle_down"
 frame_progress = 0.91535723
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1756352886]
+position = Vector2(0, 101.5)
+shape = SubResource("RectangleShape2D_l2ndj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1062898134]
 

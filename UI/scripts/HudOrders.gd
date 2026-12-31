@@ -2,7 +2,7 @@ class_name HudOrders
 extends Control
 
 # Node references
-@onready var ui_order: HBoxContainer = %Steps
+@onready var ui_order: VBoxContainer = $Panel/Steps/orders
 
 # Orders panel
 @onready var order_name_orders: Label = %OrderNameOrders

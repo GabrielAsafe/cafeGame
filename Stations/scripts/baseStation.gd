@@ -30,7 +30,7 @@ var ui_layer: CanvasLayer
 var can_interact: bool = false
 var level: int = 0
 var _minigame: BaseMiniGame
-var upgradePrice:Array[int] =[5,5]
+var upgradePrice:Array[int] =[12,25]
 
 # Node references
 @onready var hitbox: Area2D = $Hitbox
@@ -59,17 +59,14 @@ func _unhandled_input(event: InputEvent) -> void:
 func can_upgrade() -> bool:
 	return level < sprites.size() - 1 and level < upgradePrice.size()		
 
-func _update_station_sound(lvl:int):
+func _update_station_sound(lvl: int) -> void:
 	if station_sounds.is_empty():
+		stationCurSound = null
 		return
-	
-	var tam:int = station_sounds.size()
-	
-	if lvl >tam:
-		stationCurSound = station_sounds.get(tam -1)
-		return
-	
-	stationCurSound = station_sounds.get(lvl)
+
+	var index = clampi(lvl, 0, station_sounds.size() - 1)
+
+	stationCurSound = station_sounds[index]
 	
 	
 	

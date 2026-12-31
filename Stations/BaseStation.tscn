@@ -8,6 +8,11 @@ radius = 202.45895
 [node name="BaseStation" type="Node2D" unique_id=463675002 groups=["stations"]]
 z_index = 2
 script = ExtResource("1_32lnb")
+label_text = null
+step = null
+sprites = null
+_station_scale = null
+station_sounds = null
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=93348772]
 unique_name_in_owner = true

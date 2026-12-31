@@ -43,6 +43,7 @@ sprite_frames = ExtResource("5_amwa7")
 animation = &"walk_up"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1306502777]
+pitch_scale = 0.6
 bus = &"SFX"
 
 [node name="DoorAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1876300980]

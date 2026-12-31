@@ -16990,7 +16990,7 @@ scale = Vector2(1.2400285, 0.9846939)
 texture = ExtResource("15_ani6n")
 
 [node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture" index="1" unique_id=1971307734]
-position = Vector2(52, -44)
+position = Vector2(52, 17)
 shape = SubResource("RectangleShape2D_ani6n")
 
 [node name="UnmovableFurniture2" parent="ImovableFurniture/layer0" unique_id=931482462 instance=ExtResource("21_ngews")]
@@ -17003,7 +17003,7 @@ scale = Vector2(1.2400285, 0.9846939)
 texture = ExtResource("15_ani6n")
 
 [node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture2" index="1" unique_id=1971307734]
-position = Vector2(49.5, -34.75)
+position = Vector2(54, 27)
 shape = SubResource("RectangleShape2D_kpgjg")
 
 [node name="UnmovableFurniture3" parent="ImovableFurniture/layer0" unique_id=1841195597 instance=ExtResource("21_ngews")]
@@ -17016,7 +17016,7 @@ scale = Vector2(1.2400285, 0.9846939)
 texture = ExtResource("15_ani6n")
 
 [node name="CollisionShape2D" parent="ImovableFurniture/layer0/UnmovableFurniture3" index="1" unique_id=1971307734]
-position = Vector2(56, -34)
+position = Vector2(54, 25)
 shape = SubResource("RectangleShape2D_ngews")
 
 [node name="layer2" type="Node2D" parent="ImovableFurniture" unique_id=870095951]
