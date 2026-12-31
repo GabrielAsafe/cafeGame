@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Recipe" format=3]
+
+[ext_resource type="Script" path="res://Recipes/recipe.gd" id="1_recipe"]
+[ext_resource type="Texture2D" path="res://images/cozy_cafe_assets/comestiveis/food/rustic_tofu_sandwich.png" id="2_image"]
+
+[resource]
+resource_name = "Rustic Tofu & Avocado Sandwich"
+script = ExtResource("1_recipe")
+recipe_name = "Rustic Tofu & Avocado Sandwich"
+description = "Rustic bread with a thick slice of avocado, golden grilled tofu and fresh spinach."
+image = ExtResource("2_image")
+steps = Array[int]([10, 8])
+price = 6
+level = 1

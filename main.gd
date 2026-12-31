@@ -16,7 +16,7 @@ extends Node2D
 var entity_manager: EntityManager
 var furniture_manager: FurnitureManager
 var station_manager: StationManager
-var inventory_manager: InventoryManager
+
 var order_manager: OrderManager
 var game_manager:GameManager
 var scene_manager:SceneManager
@@ -24,6 +24,7 @@ var time_manager:TimeManager
 var dialog_manager: DialogManager
 var story_manager: StoryManager
 
+var is_loading: bool = false
 
 
 func _ready() -> void:
@@ -37,8 +38,7 @@ func _ready() -> void:
 			furniture_manager = instance
 		elif instance is StationManager:
 			station_manager = instance
-		elif instance is InventoryManager:
-			inventory_manager = instance	
+
 		elif instance is OrderManager:
 			order_manager = instance
 		elif  instance is GameManager:
@@ -85,9 +85,6 @@ func _ready() -> void:
 	dialog_manager.dialogue_started.connect(_on_dialogue_started)
 	dialog_manager.dialogue_finished.connect(_on_dialogue_finished)
 		
-		#saving
-	time_manager.period_changed.connect(save_progress)
-	dialog_manager.dialogue_finished.connect(save_progress)
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)
@@ -143,6 +140,7 @@ func _on_order_finished(order: Order) -> void:
 		station_manager.start_preparation(next_order)
 
 	story_manager.on_customer_served()
+	save_progress()
 
 func _on_room_changing() -> void:
 	station_manager.suspend_room()
@@ -157,6 +155,7 @@ func _on_upgrade_attempt(station: BaseStation, price: int) -> void:
 	get_viewport().set_input_as_handled()
 	if game_manager.try_spend_money(price):
 		station.upgrade()
+		save_progress()
 	else:
 		print("Not enough money")
 
@@ -187,20 +186,20 @@ func _on_dialogue_requested(dialogue: Dialogue) -> void:
 
 
 func _on_dialogue_started(_dialogue_id: String) -> void:
-	game_manager.set_game_state(
-		GameManager.GameState.DIALOGUE
-	)
+	game_manager.set_game_state(GameManager.GameState.DIALOGUE)
 
 
 func _on_dialogue_finished(dialogue_id: String) -> void:
 	story_manager.on_dialogue_finished(dialogue_id)
-
-	game_manager.set_game_state(
-		GameManager.GameState.PLAYING
-	)
+	game_manager.set_game_state(GameManager.GameState.PLAYING)
+	save_progress()
 
 
 func save_progress() -> void:
+	if is_loading:
+			return
+
+	# Restante código da gravação
 	var data: Dictionary = {
 		"game": game_manager.get_save_data(),
 		"story": story_manager.get_save_data(),
@@ -214,8 +213,9 @@ func save_progress() -> void:
 	else:
 		push_error("Could not save game")
 
-
 func restore_progress(data: Dictionary) -> void:
+	is_loading = true
+
 	story_manager.restore_save_data(
 		data.get("story", {})
 	)
@@ -227,3 +227,5 @@ func restore_progress(data: Dictionary) -> void:
 	time_manager.restore_save_data(
 		data.get("time", {})
 	)
+
+	is_loading = false

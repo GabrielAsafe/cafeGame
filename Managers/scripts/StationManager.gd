@@ -8,7 +8,6 @@ signal step_completed(order: Order, step: int)
 signal preparation_finished(order: Order)
 signal interaction_started
 signal interaction_finished
-
 signal upgrade_attempt(station:BaseStation, price:int )
 
 @export var station_scenes: Array[PackedScene]
@@ -23,6 +22,7 @@ var active_station: BaseStation
 var station_container: Node2D
 var minigame_active: bool = false
 var interactions_enabled: bool = true
+var stations:Array[BaseStation]
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
@@ -45,6 +45,7 @@ func _verify_upgradable(station: BaseStation) -> void:
 	
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
+	stations.append(station)
 	if station is CleanStation:
 		cleanStation = station
 
@@ -199,3 +200,15 @@ func register_room(room: Room) -> void:
 func insert_dishes() -> void:
 	if is_instance_valid(cleanStation):
 		cleanStation.increase_items_to_clean()
+
+
+
+func get_save_data() -> Dictionary:
+	return 	{"stations":stations}
+
+
+func restore_save_data(data: Dictionary) -> void:
+	stations = data.get("stations", 1)
+	
+	for station in stations:
+		register_station(station)
