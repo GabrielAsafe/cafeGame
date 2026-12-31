@@ -8,7 +8,7 @@ signal cancelled
 @export
 var images:Array[Texture2D]
 
-@export var base_duration: float = 10.0
+@export var base_duration: float = 8.0
 
 @onready var icon:AnimatedSprite2D = %AnimatedSprite2D
 @onready var animation_slot: Control = %AnimationSlot

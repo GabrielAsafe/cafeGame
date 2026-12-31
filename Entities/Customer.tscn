@@ -47,3 +47,4 @@ pitch_scale = 0.6
 bus = &"SFX"
 
 [node name="DoorAudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1876300980]
+bus = &"SFX"

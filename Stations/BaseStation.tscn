@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cf3n8mirkk1l5" path="res://Stations/scripts/baseStation.gd" id="1_32lnb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_66iqv"]
-size = Vector2(262, 436)
+size = Vector2(220, 436)
 
 [node name="BaseStation" type="Node2D" unique_id=463675002 groups=["stations"]]
 z_index = 2
@@ -13,7 +13,7 @@ script = ExtResource("1_32lnb")
 unique_name_in_owner = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1595759462]
-position = Vector2(0, 193)
+position = Vector2(-21, 193)
 shape = SubResource("RectangleShape2D_66iqv")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=968411964]
