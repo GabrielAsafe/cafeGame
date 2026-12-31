@@ -79,3 +79,23 @@ func get_period() -> Period:
 
 func get_formatted_time() -> String:
 	return "%02d:%02d" % [hour, minute]
+
+
+func get_save_data() -> Dictionary:
+	return {
+		"day": day,
+		"hour": hour,
+		"minute": minute
+	}
+
+
+func restore_save_data(data: Dictionary) -> void:
+	day = data.get("day", 1)
+	hour = data.get("hour", START_HOUR)
+	minute = data.get("minute", 0)
+
+	_accumulator = 0.0
+	current_period = get_period()
+
+	time_changed.emit(hour, minute)
+	period_changed.emit(current_period)

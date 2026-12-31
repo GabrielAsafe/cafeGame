@@ -11,12 +11,16 @@ config_version=5
 [application]
 
 config/name="cozyCafeGame"
-run/main_scene="uid://c2261d6lfpiqa"
+run/main_scene="uid://b8jjx2u7h54ip"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [audio]
 
 buses/default_bus_layout="uid://igl6j46gkuq8"
+
+[autoload]
+
+SaveManager="*uid://dvix60pixcrt0"
 
 [display]
 

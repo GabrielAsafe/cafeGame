@@ -160,3 +160,24 @@ func add_xp(amount: int) -> void:
 func add_money(amount: int) -> void:
 	money += amount
 	money_changed.emit(money)
+
+
+func get_save_data() -> Dictionary:
+	return {
+		"money": money,
+		"level": level,
+		"xp": xp
+	}
+
+
+func restore_save_data(data: Dictionary) -> void:
+	money = data.get("money", 0)
+	level = data.get("level", 1)
+	xp = data.get("xp", 0)
+
+	money_changed.emit(money)
+	level_changed.emit(level)
+
+	progression_changed.emit(
+		level, xp, get_required_xp()
+	)

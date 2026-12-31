@@ -7,17 +7,27 @@ extends Control
 @onready var exit:Button =%Exit
 
 
+func _ready() -> void:
+	%Load.disabled = not SaveManager.has_save()
+
+
 func _on_start_pressed() -> void:
-	pass # Replace with function body.
+	SaveManager.pending_data = {}
+
+	get_tree().change_scene_to_file("res://main.tscn")
 
 
 func _on_load_pressed() -> void:
-	pass # Replace with function body.
+	var data := SaveManager.load_game()
 
+	if data.is_empty():
+		push_warning("Could not load save")
+		return
 
-func _on_options_pressed() -> void:
-	pass # Replace with function body.
+	SaveManager.pending_data = data
+
+	get_tree().change_scene_to_file("res://main.tscn")
 
 
 func _on_exit_pressed() -> void:
-	pass # Replace with function body.
+	get_tree().quit()

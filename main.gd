@@ -82,10 +82,12 @@ func _ready() -> void:
 	time_manager.period_changed.connect(entity_manager.update_spawn_values)
 	game_manager.gameHud.set_time(time_manager.hour,time_manager.minute)
 	story_manager.dialogue_requested.connect(_on_dialogue_requested)
-
 	dialog_manager.dialogue_started.connect(_on_dialogue_started)
-
 	dialog_manager.dialogue_finished.connect(_on_dialogue_finished)
+		
+		#saving
+	time_manager.period_changed.connect(save_progress)
+	dialog_manager.dialogue_finished.connect(save_progress)
 
 	#passa a UI de menu e o node host
 	furniture_manager.setup(game_manager.furniture_book)
@@ -95,6 +97,12 @@ func _ready() -> void:
 	
 	#canvas
 	time_manager.period_changed.connect(_on_period_changed)
+	
+	
+	#last
+	if not SaveManager.pending_data.is_empty():
+		restore_progress(SaveManager.pending_data)
+		SaveManager.pending_data = {}
 	
 func _on_customer_created(customer: Customer) -> void:
 	customer.arrived_at_counter.connect(order_manager.append_order_on_customer,CONNECT_ONE_SHOT)
@@ -189,4 +197,33 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 
 	game_manager.set_game_state(
 		GameManager.GameState.PLAYING
+	)
+
+
+func save_progress() -> void:
+	var data: Dictionary = {
+		"game": game_manager.get_save_data(),
+		"story": story_manager.get_save_data(),
+		"time": time_manager.get_save_data()
+	}
+
+	var result := SaveManager.save_game(data)
+
+	if result == OK:
+		print("Game saved")
+	else:
+		push_error("Could not save game")
+
+
+func restore_progress(data: Dictionary) -> void:
+	story_manager.restore_save_data(
+		data.get("story", {})
+	)
+
+	game_manager.restore_save_data(
+		data.get("game", {})
+	)
+
+	time_manager.restore_save_data(
+		data.get("time", {})
 	)

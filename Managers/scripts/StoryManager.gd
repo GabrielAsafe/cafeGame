@@ -28,6 +28,25 @@ func on_dialogue_finished(dialogue_id: String) -> void:
 	if not completed_dialogues.has(dialogue_id):
 		completed_dialogues.append(dialogue_id)
 
+
+func get_save_data() -> Dictionary:
+	return {
+		"customers_served": customers_served,
+		"completed_dialogues": completed_dialogues.duplicate(),
+		"completed_events": completed_events.duplicate()
+	}
+
+
+func restore_save_data(data: Dictionary) -> void:
+	customers_served = data.get("customers_served", 0)
+
+	completed_dialogues.assign(
+		data.get("completed_dialogues", [])
+	)
+
+	completed_events.assign(
+		data.get("completed_events", [])
+	)
 #- Determinar quando um diálogo deve acontecer.
 #- Guardar o progresso da história.
 #- Desbloquear investigações.

@@ -6,3 +6,4 @@
 [node name="StoryManager" type="Node" unique_id=1285920525]
 script = ExtResource("1_a5sht")
 first_dialogue = ExtResource("2_whyrj")
+events = null
