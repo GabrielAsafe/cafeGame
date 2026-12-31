@@ -14,7 +14,7 @@ var images:Array[Texture2D]
 @onready var animation_slot: Control = %AnimationSlot
 @onready var label:Label = %Label
 @onready var content:VBoxContainer = %content
-@onready var audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer
 
 
 	
@@ -24,10 +24,14 @@ var expected_ingredient: Resource
 # Keep the animated illustration; hover displays the ingredient in the corner.
 var ingredient_preview: TextureRect
 var station_level: int = 1
+var permanent_audio_player:AudioStreamPlayer
 
 func configure_step(recipe: Recipe, step_index: int) -> void:
 	recipe_context = recipe
 	expected_ingredient = recipe.get_step_ingredient(step_index) if recipe != null else null
+
+func configurePermanentAudio(src:AudioStreamPlayer)-> void:
+	audio = src
 
 func choose_resource(item: Resource) -> void:
 	if finished:
@@ -45,6 +49,7 @@ func finish() -> void:
 		return
 
 	finished = true
+	stop_sound()
 	completed.emit()
 
 func cancel() -> void:
@@ -52,6 +57,7 @@ func cancel() -> void:
 		return
 		
 	finished = true
+	stop_sound()
 	cancelled.emit()
 
 # Called by BaseStation after the instance enters the tree. Child _ready()
@@ -111,8 +117,9 @@ func set_station_level(level: int) -> void:
 func get_duration() -> float:
 	return maxf(0.01, base_duration / station_level)
 
-func play_sound(start:int = 0) -> void:
-	audio.play(start)
+func play_sound(start: float = 0.0) -> void:
+	if audio.stream != null:
+		audio.play(start)
 
 func stop_sound() -> void:
 	audio.stop()

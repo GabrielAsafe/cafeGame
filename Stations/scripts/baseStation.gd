@@ -31,7 +31,7 @@ var upgradePrice:Array[int] =[35,50]
 @onready var hitbox: Area2D = $Hitbox
 @onready var sprite: Sprite2D = $Sprite
 @onready var label: Label = %Label
-
+@onready var audioStreamPlayer: AudioStreamPlayer = $AudioStreamPlayer
 
 
 # Lifecycle methods
@@ -91,7 +91,7 @@ func _open_minigame(recipe: Recipe = null, step_index: int = -1) -> void:
 		instance.free()
 		return
 	_minigame.configure_step(recipe, step_index)
-
+	_minigame.configurePermanentAudio(audioStreamPlayer)
 	_minigame.completed.connect(_on_minigame_completed,	CONNECT_ONE_SHOT)
 	_minigame.cancelled.connect(_cancel_minigame,CONNECT_ONE_SHOT)
 	_minigame.set_station_level(level + 1)

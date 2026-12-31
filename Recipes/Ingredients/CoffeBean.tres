@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://nnrs8svde6k4"]
 
 [ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="1_4ieeh"]
-[ext_resource type="Texture2D" uid="uid://capu8n3ai2mfb" path="res://images/cozy_cafe_assets/comestiveis/food/ingredients/beans_arabica.png" id="1_fq8yj"]
+[ext_resource type="Texture2D" uid="uid://capu8n3ai2mfb" path="res://images/cozy_cafe_assets/comestiveis/ingredients/beans_arabica.png" id="1_fq8yj"]
 
 [resource]
 script = ExtResource("1_4ieeh")

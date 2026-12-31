@@ -53,6 +53,8 @@ func setup(ui_layer: CanvasLayer) -> void:
 	ui_layer.add_child(gameHud)
 	gameHud.update_progression(level, xp, get_required_xp())
 	gameHud.set_money(money)
+	money_changed.connect(gameHud.set_money)
+	progression_changed.connect(gameHud.update_progression)
 	
 	
 
@@ -84,9 +86,6 @@ func try_spend_money(amount: int) -> bool:
 
 	money -= amount
 	money_changed.emit(money)
-	money_changed.connect(gameHud.set_money)
-	progression_changed.connect(gameHud.update_progression)
-
 	return true
 
 func get_required_xp() -> int:

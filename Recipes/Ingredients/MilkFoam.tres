@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Ingredient" format=3 uid="uid://4satobu8hao4"]
 
-[ext_resource type="Texture2D" uid="uid://b00mp6vl8uy0e" path="res://images/cozy_cafe_assets/comestiveis/food/ingredients/milk_foam.png" id="1_hnjtj"]
+[ext_resource type="Texture2D" uid="uid://b00mp6vl8uy0e" path="res://images/cozy_cafe_assets/comestiveis/ingredients/milk_foam.png" id="1_hnjtj"]
 [ext_resource type="Script" uid="uid://o2ghv7jj8qjb" path="res://Recipes/Ingredients/Ingredient.gd" id="2_l6o7q"]
 
 [resource]
