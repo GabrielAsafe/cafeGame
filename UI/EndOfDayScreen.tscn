@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://bktfn503f0eg5"]
+
+[ext_resource type="Script" uid="uid://de6fi57em7vmi" path="res://UI/scripts/EndOfDayScreen.gd" id="1_dwvlx"]
+
+[node name="EndOfDayScreen" type="Control" unique_id=607983625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dwvlx")
+
+[node name="Panel" type="Panel" parent="." unique_id=1140130156]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel" unique_id=721287207]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer" unique_id=231853304]
+layout_mode = 2
+
+[node name="header" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=510393236]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Label" type="Label" parent="Panel/MarginContainer/VBoxContainer/header" unique_id=1806086191]
+layout_mode = 2
+text = "Fim do dia X"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Panel/MarginContainer/VBoxContainer/header" unique_id=1879791371]
+layout_mode = 2
+text = "O teu café está a crescer!"
+horizontal_alignment = 1
+
+[node name="main" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=1321059232]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/main" unique_id=1192402258]
+layout_mode = 2
+
+[node name="clientes" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer" unique_id=581752933]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clientes atendidos"
+
+[node name="cliAmount" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer" unique_id=1360737420]
+layout_mode = 2
+text = "10"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/main" unique_id=1779335141]
+layout_mode = 2
+
+[node name="receitas" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer2" unique_id=815487096]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Receitas preparadas"
+
+[node name="recAmount" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer2" unique_id=1645167425]
+layout_mode = 2
+text = "10"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/main" unique_id=64618935]
+layout_mode = 2
+
+[node name="dinheiro" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer3" unique_id=362294690]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dinheiro ganho"
+
+[node name="dinAmount" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer3" unique_id=1960834733]
+layout_mode = 2
+text = "10"
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Panel/MarginContainer/VBoxContainer/main" unique_id=1812837322]
+layout_mode = 2
+
+[node name="experiencia" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer4" unique_id=202981123]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Experiência ganha"
+
+[node name="expAmount" type="Label" parent="Panel/MarginContainer/VBoxContainer/main/HBoxContainer4" unique_id=1749184380]
+layout_mode = 2
+text = "10"
+
+[node name="footer" type="VBoxContainer" parent="Panel/MarginContainer/VBoxContainer" unique_id=950948764]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="lvl" type="Label" parent="Panel/MarginContainer/VBoxContainer/footer" unique_id=656818911]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="Panel/MarginContainer/VBoxContainer/footer" unique_id=551429082]
+layout_mode = 2
+value = 30.0
+editable = false
+scrollable = false
+
+[node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer/footer" unique_id=1893476625]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Começar proximo dia
+"

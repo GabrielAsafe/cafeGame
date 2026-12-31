@@ -1,0 +1,2 @@
+class_name EndOfDayScreen
+extends Node

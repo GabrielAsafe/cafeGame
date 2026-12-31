@@ -4,7 +4,9 @@ extends Node
 signal dialogue_requested(dialogue: Dialogue)
 
 @export var first_dialogue: Dialogue
+@export var events: Array[StoryEvent] = []
 
+var completed_events: Array[String] = []
 var customers_served: int = 0
 var completed_dialogues: Array[String] = []
 
