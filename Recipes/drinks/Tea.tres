@@ -2,19 +2,18 @@
 
 [ext_resource type="Resource" uid="uid://co70el5ivjpaj" path="res://Recipes/Ingredients/TeaHerb.tres" id="1_563b6"]
 [ext_resource type="Texture2D" uid="uid://dwj5vwnvf0o16" path="res://images/cozy_cafe_assets/comestiveis/drinks/green_tea.png" id="1_ifx5k"]
-[ext_resource type="Resource" uid="uid://bvmkhlpse6hqt" path="res://Recipes/Ingredients/IceCream.tres" id="3_faitd"]
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="4_artk8"]
 
 [resource]
-resource_name = "Espresso"
+resource_name = "Tea"
 script = ExtResource("4_artk8")
 recipe_name = "Tea"
-description = "Defnitelly a tea"
+description = "Tea leaves and hot water"
 image = ExtResource("1_ifx5k")
 ingredients = Array[Resource]([ExtResource("1_563b6")])
 steps = Array[int]([6, 11, 8])
 step_ingredients = {
-5: ExtResource("3_faitd")
+0: ExtResource("1_563b6")
 }
-price = 2
+price = 4
 level = 4

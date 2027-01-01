@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bco3rijdvd7fo" path="res://Minigames/BaseMiniGame.tscn" id="1_0kiqm"]
 [ext_resource type="Script" uid="uid://c25pcrumskl53" path="res://Minigames/scripts/AddIngredientMG.gd" id="2_cacno"]
-[ext_resource type="Resource" uid="uid://bvln7cfi7hxs6" path="res://Recipes/Cappuccino.tres" id="3_isliu"]
+[ext_resource type="Resource" uid="uid://bvln7cfi7hxs6" path="res://Recipes/drinks/Cappuccino.tres" id="3_isliu"]
 [ext_resource type="Resource" uid="uid://bqohynupgc76g" path="res://Recipes/Ingredients/ChocolateSyryp.tres" id="4_iaexj"]
 [ext_resource type="Resource" uid="uid://bq3svg8uso05j" path="res://Recipes/Ingredients/Cinnamon.tres" id="5_nhoeo"]
 [ext_resource type="Resource" uid="uid://d1vjna2sjopyo" path="res://Recipes/Ingredients/Cocoa.tres" id="6_er0by"]
@@ -16,7 +16,7 @@
 [ext_resource type="Resource" uid="uid://khnk13scdf40" path="res://Recipes/Ingredients/Suggar.tres" id="15_4is3y"]
 [ext_resource type="Resource" uid="uid://dvysav8dwusyy" path="res://Recipes/Ingredients/Tonic.tres" id="16_406h8"]
 [ext_resource type="Resource" uid="uid://c24xackij7ta" path="res://Recipes/Ingredients/Water.tres" id="17_4hibj"]
-[ext_resource type="Resource" uid="uid://d3gd6ly5ko34y" path="res://Recipes/Ingredients/WippCream.tres" id="18_g5kp1"]
+[ext_resource type="Resource" uid="uid://co70el5ivjpaj" path="res://Recipes/Ingredients/TeaHerb.tres" id="18_g5kp1"]
 [ext_resource type="SpriteFrames" path="res://images/cozy_cafe_assets/minigames/add_ingredients/animation.tres" id="18_isliu"]
 
 [node name="AddIngredientMG" unique_id=1832348019 instance=ExtResource("1_0kiqm")]

@@ -26,3 +26,19 @@ func _on_button_2_pressed() -> void:
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
+
+func _work_key(key: InputEventKey) -> bool:
+	if key.keycode != KEY_SPACE:
+		return false
+	if key.echo:
+		return true
+	if key.pressed:
+		if timer.is_stopped():
+			_on_button_pressed()
+		elif timer.paused:
+			timer.paused = false
+			play_sound(0.0, true)
+	elif not timer.is_stopped():
+		timer.paused = true
+		stop_sound()
+	return true

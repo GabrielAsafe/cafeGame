@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://db5lkhgrhe354" path="res://Entities/ImovableFurniture.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Entities/InteractionArea.tscn" id="2_area"]
+[ext_resource type="Texture2D" uid="uid://du3ncjg0qoo87" path="res://images/cozy_cafe_assets/interactables/Eletronics/retro_pc.png" id="3_pc"]
+
+[sub_resource type="RectangleShape2D" id="desk"]
+size = Vector2(102, 40)
+
+[node name="Computer" instance=ExtResource("1_base")]
+z_index = 3
+img = ExtResource("3_pc")
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.145, 0.145)
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(0, 35)
+shape = SubResource("desk")
+
+[node name="InteractionArea" parent="." instance=ExtResource("2_area")]
+position = Vector2(0, 32)
+prompt = "E · Computer"

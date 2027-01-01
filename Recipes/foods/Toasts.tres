@@ -9,5 +9,5 @@ script = ExtResource("2_gv78n")
 recipe_name = "Toasts"
 image = ExtResource("1_1oti4")
 steps = Array[int]([10, 8])
-price = 3
+price = 4
 level = 1

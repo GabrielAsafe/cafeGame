@@ -10,6 +10,7 @@ signal interaction_started
 signal interaction_finished
 signal upgrade_attempt(station:BaseStation, price:int )
 signal register_code_requested
+signal dishes_cleaned(count: int)
 signal persistence_changed
 
 @export var station_scenes: Array[PackedScene]
@@ -37,8 +38,6 @@ func setup(canvas: CanvasLayer) -> void:
 		if node is BaseStation:
 			register_station(node)
 
-
-
 func _verify_upgradable(station: BaseStation) -> void:
 	if not interactions_enabled or minigame_active or not station.can_upgrade():
 		return
@@ -47,7 +46,6 @@ func _verify_upgradable(station: BaseStation) -> void:
 		station,
 		station.upgradePrice[station.level]
 	)
-	
 	
 func register_station(station: BaseStation) -> void:
 	station.ui_layer = ui_layer
@@ -96,7 +94,10 @@ func complete_step(step: int):
 	# Washing is an independent activity; never advance the active recipe.
 	if step == Recipe.Step.CLEAN:
 		if is_instance_valid(cleanStation):
+			var count := cleanStation.number_items_to_clean
 			cleanStation.finish_cleaning()
+			if count > 0:
+				dishes_cleaned.emit(count)
 			persistence_changed.emit()
 		return
 	if not is_instance_valid(active_order):
@@ -158,7 +159,6 @@ func reset_minigame() -> void:
 	minigame_active = false
 	interaction_finished.emit()
 
-#quem faz place das stations
 func suspend_room() -> void:
 	if is_instance_valid(active_station):
 		active_station.cancel_open_minigame()
@@ -213,7 +213,12 @@ func register_room(room: Room) -> void:
 		register_station(instance)
 	_restore_room()
 
-#cleanStationOnly
+
+func refresh_food() -> void:
+	for station in stations:
+		if station is FetchStation:
+			station.refresh_food()
+
 func insert_dishes() -> void:
 	if is_instance_valid(cleanStation):
 		cleanStation.increase_items_to_clean()

@@ -10,4 +10,4 @@ recipe_name = "Rice Salad"
 image = ExtResource("1_vom3e")
 steps = Array[int]([10, 8])
 price = 2
-level = 10
+level = 7

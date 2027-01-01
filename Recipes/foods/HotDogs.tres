@@ -10,4 +10,4 @@ recipe_name = "Hot Dog"
 image = ExtResource("1_vya2d")
 steps = Array[int]([10, 8])
 price = 2
-level = 10
+level = 6

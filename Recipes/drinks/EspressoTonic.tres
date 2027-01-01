@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ds00rdr1n1pim" path="res://Recipes/recipe.gd" id="2_24qoa"]
 [ext_resource type="Resource" uid="uid://tviyeh5ylssa" path="res://Recipes/Ingredients/Ice.tres" id="2_lbl57"]
 [ext_resource type="Resource" uid="uid://dvysav8dwusyy" path="res://Recipes/Ingredients/Tonic.tres" id="3_ke270"]
-[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/Espresso.tres" id="4_87slj"]
+[ext_resource type="Resource" uid="uid://woqq70jtp7gx" path="res://Recipes/drinks/Espresso.tres" id="4_87slj"]
 [ext_resource type="Resource" uid="uid://c8ejbp3yf85rp" path="res://Recipes/Ingredients/Lime.tres" id="5_ahb1h"]
 
 [resource]

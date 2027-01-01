@@ -10,4 +10,4 @@ recipe_name = "Grean Seaweed"
 image = ExtResource("1_8vtem")
 steps = Array[int]([10, 8])
 price = 2
-level = 10
+level = 3

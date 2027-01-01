@@ -9,7 +9,6 @@ signal arrived_at_counter(customer: Customer)
 @export var step_interval: float = 0.4
 
 
-
 @onready var audio:AudioStreamPlayer = $AudioStreamPlayer
 @onready var door_player: AudioStreamPlayer = $DoorAudioPlayer
 
@@ -18,7 +17,7 @@ enum State {
 	BUYING,
 	WAITING,
 	LEAVING,
-	WANDERING
+	WANDERING, WALKING_TO_SEAT, SITTING, EATING, DRINKING
 }
 
 var story_customer: bool = false
@@ -33,6 +32,7 @@ var step_cooldown: float = 0.0
 
 func _ready() -> void:
 	randomize_sprite()
+
 
 func _physics_process(delta: float) -> void:
 	if current_state == State.WAITING:

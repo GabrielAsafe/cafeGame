@@ -13,4 +13,4 @@ image = ExtResource("1_xvkqa")
 ingredients = Array[Resource]([ExtResource("2_h8bcv")])
 steps = Array[int]([10, 8])
 price = 2
-level = 4
+level = 3

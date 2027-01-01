@@ -35,3 +35,20 @@ func _on_cancel_pressed() -> void:
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
+#
+#var setting := 62
+#
+#func _work_key(key: InputEventKey) -> bool:
+	#if not key.pressed or not timer.is_stopped():
+		#return false
+	#if key.keycode in [KEY_LEFT, KEY_RIGHT]:
+		#setting = clampi(setting + (1 if key.keycode == KEY_RIGHT else -1), 0, 100)
+		#label.text = "Milk temperature: %d / 65 · Enter" % setting
+		#return true
+	#if key.keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER] and get_viewport().gui_get_focus_owner() != _cancel:
+		#if setting == 65:
+			#_on_on_pressed()
+		#else:
+			#label.text = "← →   Milk temperature: %d / 65" % setting
+		#return true
+	#return false

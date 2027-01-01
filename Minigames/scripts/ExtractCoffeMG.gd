@@ -34,3 +34,18 @@ func _on_cancel_pressed() -> void:
 func _on_timer_timeout() -> void:
 	progress.value = 100
 	finish()
+#
+#func _work_key(key: InputEventKey) -> bool:
+	#if key.keycode != KEY_SPACE:
+		#return false
+	#if key.echo:
+		#return true
+	#if key.pressed:
+		#if timer.is_stopped():
+			#_on_on_pressed()
+		#elif progress.value >= 65:
+			#timer.stop()
+			#finish()
+		#else:
+			#label.text = "Stop after 65%"
+	#return true

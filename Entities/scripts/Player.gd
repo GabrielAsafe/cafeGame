@@ -9,6 +9,7 @@ enum Direction { UP, DOWN,  LEFT, RIGHT }
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+var _step_delay := 0.0
 var interaction_active: bool = false
 var movement_locked: bool = false
 var current_state: State = State.IDLE
@@ -43,7 +44,7 @@ func update_animation() -> void:
 	if sprite.animation != animation_name:
 		sprite.play(animation_name)
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 	if interaction_active or movement_locked:
 		velocity = Vector2.ZERO
@@ -60,6 +61,14 @@ func _physics_process(_delta: float) -> void:
 	update_animation()
 	velocity = direction * speed
 	move_and_slide()
+	if get_real_velocity().length() < 1:
+		_step_delay = 0.0
+	else:
+		_step_delay -= delta
+		if _step_delay <= 0.0:
+			$AudioStreamPlayer2D.pitch_scale = randf_range(0.94, 1.06)
+			$AudioStreamPlayer2D.play()
+			_step_delay = 0.35
 	
 func set_movement_locked(locked: bool) -> void:
 	movement_locked = locked

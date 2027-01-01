@@ -13,5 +13,5 @@ description = "Café, água"
 image = ExtResource("1_84c5l")
 ingredients = Array[Resource]([ExtResource("2_vkfub"), ExtResource("3_t3e6v")])
 steps = Array[int]([0, 1, 2, 3, 4, 8])
-price = 2
+price = 4
 level = 1

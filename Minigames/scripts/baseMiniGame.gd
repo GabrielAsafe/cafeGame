@@ -68,6 +68,7 @@ func cancel() -> void:
 # Called by BaseStation after the instance enters the tree. Child _ready()
 # implementations do not need to remember to call super._ready().
 func start_animation() -> void:
+	_focus_first.call_deferred()
 	if icon.sprite_frames == null:
 		return
 	var animations = icon.sprite_frames.get_animation_names()
@@ -139,3 +140,43 @@ func stop_sound() -> void:
 	_repeat_work_audio = false
 	if is_instance_valid(audio):
 		audio.stop()
+
+func _buttons() -> Array[BaseButton]:
+	var buttons: Array[BaseButton] = []
+	for child in find_children("*", "BaseButton", true, false):
+		if child.is_visible_in_tree() and not child.disabled:
+			child.focus_mode = Control.FOCUS_ALL
+			buttons.append(child)
+	return buttons
+
+func _focus_first() -> void:
+	var buttons := _buttons()
+	if not buttons.is_empty():
+		buttons[0].grab_focus()
+
+func _input(event: InputEvent) -> void:
+	if finished or not is_visible_in_tree() or not event is InputEventKey:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		cancel()
+		return
+	if _work_key(event):
+		get_viewport().set_input_as_handled()
+		return
+	if not event.pressed:
+		return
+	var buttons := _buttons()
+	if buttons.is_empty():
+		return
+	var focus := get_viewport().gui_get_focus_owner()
+	var index := buttons.find(focus)
+	if event.keycode in [KEY_UP, KEY_LEFT, KEY_DOWN, KEY_RIGHT]:
+		var move := 1 if event.keycode in [KEY_DOWN, KEY_RIGHT] else -1
+		buttons[posmod(index + move, buttons.size())].grab_focus()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_accept") and index < 0:
+		buttons[0].grab_focus()
+
+func _work_key(_key: InputEventKey) -> bool:
+	return false

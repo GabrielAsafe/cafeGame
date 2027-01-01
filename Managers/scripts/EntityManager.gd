@@ -67,6 +67,7 @@ func spawn_entity(_spawn_position: Vector2, type:EntityType) -> void:
 		
 		EntityType.CUSTOMER:
 			var c = generateCustomer()
+			
 			if story_customer_enabled and is_instance_valid(current_room) and current_room.customer_mode == Room.CustomerMode.CAFE:
 				var already_present := false
 				for existing in customers:
@@ -74,6 +75,7 @@ func spawn_entity(_spawn_position: Vector2, type:EntityType) -> void:
 						already_present = true
 				if not already_present:
 					c.story_customer = true
+
 			c.position =_spawn_position
 			entity_container.add_child(c)
 			customers.append(c)

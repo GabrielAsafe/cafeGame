@@ -10,7 +10,7 @@ recipe_name = "Rustic Tofu & Avocado Sandwich"
 description = "Rustic bread with a thick slice of avocado, golden grilled tofu and fresh spinach."
 image = ExtResource("2_image")
 steps = Array[int]([10, 8])
-price = 6
-level = 1
+price = 7
+level = 10
 
 required_event = "recipes_unlocked"

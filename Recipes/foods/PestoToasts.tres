@@ -6,9 +6,9 @@
 [resource]
 resource_name = "Espresso"
 script = ExtResource("2_syq3w")
-recipe_name = "Peso Toast"
+recipe_name = "Pesto Toast"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_vlf52")
 steps = Array[int]([10, 8])
-price = 3
-level = 6
+price = 4
+level = 1

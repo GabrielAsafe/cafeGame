@@ -10,5 +10,5 @@ recipe_name = "Pasta al Pesto"
 description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_xqvup")
 steps = Array[int]([10, 8])
-price = 2
-level = 6
+price = 8
+level = 7

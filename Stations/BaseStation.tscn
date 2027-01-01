@@ -6,7 +6,6 @@
 size = Vector2(220, 436)
 
 [node name="BaseStation" type="Node2D" unique_id=463675002 groups=["stations"]]
-z_index = 2
 script = ExtResource("1_32lnb")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=93348772]

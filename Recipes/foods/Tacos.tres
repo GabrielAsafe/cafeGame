@@ -11,4 +11,4 @@ description = "Hummmmm, cafézinho gotoso"
 image = ExtResource("1_as7cb")
 steps = Array[int]([10, 8])
 price = 2
-level = 6
+level = 8

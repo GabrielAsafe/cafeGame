@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://j38py57e13tb"]
+
+[ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_706cd"]
+[ext_resource type="Script" uid="uid://cyxe1i07qi6dd" path="res://Stations/scripts/pc_stations.gd" id="2_u60un"]
+[ext_resource type="Texture2D" uid="uid://du3ncjg0qoo87" path="res://images/cozy_cafe_assets/interactables/Eletronics/retro_pc.png" id="2_xtov0"]
+[ext_resource type="PackedScene" uid="uid://c3kdu86i4t7ch" path="res://UI/ResearchUI.tscn" id="3_5r42c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u60un"]
+size = Vector2(360.5, 591)
+
+[node name="PCStations" unique_id=463675002 instance=ExtResource("1_706cd")]
+script = ExtResource("2_u60un")
+label_text = Array[String](["Press E to interact"])
+_station_scale = Vector2(0.2, 0.2)
+minigame_scene = ExtResource("3_5r42c")
+
+[node name="CollisionShape2D" parent="Hitbox" parent_id_path=PackedInt32Array(93348772) index="0" unique_id=1595759462]
+position = Vector2(-35, 447)
+shape = SubResource("RectangleShape2D_u60un")
+
+[node name="Sprite" parent="." index="1" unique_id=968411964]
+texture = ExtResource("2_xtov0")

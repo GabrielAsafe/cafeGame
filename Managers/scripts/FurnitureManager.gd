@@ -12,6 +12,7 @@ const FURNITURE_SCENE = preload("res://Entities/Furniture.tscn")
 var furniture_book: FurnitureBook
 var furniture_container: Node2D
 var selected_furniture: Furniture
+var keyboard_preview := false
 var editing_enabled: bool = false
 var placement_state: PlacementState = PlacementState.NONE
 
@@ -41,7 +42,7 @@ func _physics_process(_delta: float) -> void:
 
 	if _confirm_requested:
 		selected_furniture.move_to(_confirm_position)
-	elif get_viewport().gui_get_hovered_control() == null:
+	elif not keyboard_preview and get_viewport().gui_get_hovered_control() == null:
 		selected_furniture.move_to(selected_furniture.get_global_mouse_position())
 
 	var valid := _can_place(selected_furniture)
@@ -55,6 +56,26 @@ func _physics_process(_delta: float) -> void:
 
 # Editing shortcuts also work when the catalog has keyboard focus.
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		keyboard_preview = false
+	if editing_enabled and event is InputEventKey and event.pressed and _is_placing():
+		var delta_pos := Vector2.ZERO
+		match event.keycode:
+			KEY_LEFT: delta_pos.x = -16
+			KEY_RIGHT: delta_pos.x = 16
+			KEY_UP: delta_pos.y = -16
+			KEY_DOWN: delta_pos.y = 16
+			KEY_R:
+				if not event.echo:
+					rotate_selected()
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+				_confirm_position = selected_furniture.global_position
+				_confirm_requested = true
+		if not delta_pos.is_zero_approx() or event.keycode in [KEY_R, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+			keyboard_preview = true
+			selected_furniture.global_position += delta_pos
+			get_viewport().set_input_as_handled()
+			return
 	if not editing_enabled or not is_instance_valid(selected_furniture) or not event is InputEventKey or event.is_echo():
 		return
 
@@ -96,6 +117,11 @@ func suspend_room() -> void:
 
 
 func register_room(room: Room) -> void:
+	var marker := room.get_node_or_null("Markers/Station13")
+	if room.customer_mode == Room.CustomerMode.CAFE and marker and not marker.has_node("Computer"):
+		var pc := preload("res://Entities/Computer.tscn").instantiate()
+		marker.add_child(pc)
+		pc.get_node("InteractionArea").connect("interacted", func(): room.story_interaction_requested.emit("research_pc"))
 	_end_selection()
 	_room_key = room.scene_file_path
 	furniture_container = room.get_node_or_null("MovableFurniture") as Node2D
@@ -169,6 +195,8 @@ func _remember_selection(furniture: Furniture) -> void:
 
 
 func select_furniture(furniture: Furniture) -> void:
+	if is_instance_valid(furniture) and furniture.has_meta("occupied"):
+		return
 	if not editing_enabled or _is_placing() or not is_instance_valid(furniture):
 		return
 	if selected_furniture == furniture:
@@ -273,6 +301,11 @@ func set_editing_enabled(enabled: bool) -> void:
 	if not enabled:
 		_end_selection()
 	editing_enabled = enabled
+	if enabled:
+		var list := furniture_book.tab_container.get_current_tab_control() as ItemList
+		if list and list.item_count > 0:
+			list.select(0)
+			list.grab_focus.call_deferred()
 
 
 # Existing furniture can only be deleted deliberately via its Remove button.
@@ -371,3 +404,27 @@ func get_save_data() -> Dictionary:
 func restore_save_data(data: Dictionary) -> void:
 	var values = data.get("rooms", {})
 	_saved_rooms = values.duplicate(true) if values is Dictionary else {}
+
+func seat_customer(customer: Customer, recipe: Recipe) -> bool:
+	if not is_instance_valid(furniture_container) or not is_instance_valid(customer.leave_path):
+		return false
+	var chairs: Array[Furniture] = []
+	var tables: Array[Furniture] = []
+	for item in furniture_container.get_children():
+		if not item is Furniture or item == selected_furniture or item.has_meta("occupied") or not item.sprite.texture:
+			continue
+		var path: String = item.sprite.texture.resource_path.to_lower()
+		if "chair" in path:
+			chairs.append(item)
+		elif "table" in path:
+			tables.append(item)
+	for chair in chairs:
+		for table in tables:
+			var gap := (chair.global_position - table.global_position).abs()
+			if gap.x < 20 or gap.x > 320 or gap.y > 110:
+				continue
+			var visit = preload("res://Entities/scripts/CafeVisit.gd").new()
+			if visit.book(customer, chair, table, recipe):
+				return true
+			visit.free()
+	return false

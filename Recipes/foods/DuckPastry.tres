@@ -10,4 +10,4 @@ recipe_name = "Pastry"
 image = ExtResource("1_24snx")
 steps = Array[int]([10, 8])
 price = 2
-level = 10
+level = 9

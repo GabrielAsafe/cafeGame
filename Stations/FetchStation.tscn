@@ -3,16 +3,21 @@
 [ext_resource type="PackedScene" uid="uid://dq2cw0erv04xs" path="res://Stations/BaseStation.tscn" id="1_tf6ih"]
 [ext_resource type="Script" uid="uid://qdpjabe7eod4" path="res://Stations/scripts/FetchStation.gd" id="2_lqdb8"]
 [ext_resource type="PackedScene" uid="uid://cdfusatpsbugg" path="res://Minigames/FetchMinigame.tscn" id="3_fetch_mg"]
-[ext_resource type="Texture2D" uid="uid://cfmu57mc1of2b" path="res://images/cozy_cafe_assets/interactables/stations/fetch/fetch2.png" id="6_ddij6"]
 [ext_resource type="AudioStream" uid="uid://cyn4xb660i3nj" path="res://Audio/Stations/Fetch/cup_saucer_02.mp3" id="audio_station"]
+[ext_resource type="Texture2D" uid="uid://cuy1tpd4c7uvh" path="res://images/mel27/fetch1_empty.png" id="empty1"]
+[ext_resource type="Texture2D" uid="uid://dv88php1csqm8" path="res://images/mel27/fetch2_empty.png" id="empty2"]
+[ext_resource type="Texture2D" uid="uid://b6k7lqlypd7p1" path="res://images/mel27/fetch3_empty.png" id="empty3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b4dd7"]
 size = Vector2(465.00012, 35.000015)
 
 [node name="FetchStation" unique_id=463675002 instance=ExtResource("1_tf6ih")]
+z_index = 2
 script = ExtResource("2_lqdb8")
+capacity = Array[int]([4, 8, 12])
+food_size = Vector2(83, 48)
 step = 10
-sprites = Array[Texture2D]([ExtResource("6_ddij6")])
+sprites = Array[Texture2D]([ExtResource("empty1"), ExtResource("empty3"), ExtResource("empty2")])
 _station_scale = Vector2(0.8, 0.8)
 minigame_scene = ExtResource("3_fetch_mg")
 station_sounds = Array[AudioStream]([ExtResource("audio_station")])
@@ -22,7 +27,51 @@ position = Vector2(4.999999, -30.125008)
 scale = Vector2(0.99999976, 0.99999976)
 
 [node name="Sprite" parent="." index="1" unique_id=968411964]
-texture = ExtResource("6_ddij6")
+texture = ExtResource("empty1")
+
+[node name="FoodSlots" type="Node2D" parent="Sprite" index="0" unique_id=1153474846]
+
+[node name="Slot1" type="Marker2D" parent="Sprite/FoodSlots" index="0" unique_id=634395714]
+position = Vector2(-193, -13)
+
+[node name="Slot2" type="Marker2D" parent="Sprite/FoodSlots" index="1" unique_id=1161456276]
+position = Vector2(-141, -13)
+
+[node name="Slot3" type="Marker2D" parent="Sprite/FoodSlots" index="2" unique_id=1825608905]
+position = Vector2(-83, -13)
+
+[node name="Slot4" type="Marker2D" parent="Sprite/FoodSlots" index="3" unique_id=1036971705]
+position = Vector2(-28, -13)
+
+[node name="Slot5" type="Marker2D" parent="Sprite/FoodSlots" index="4" unique_id=1682834480]
+position = Vector2(25, -14)
+
+[node name="Slot6" type="Marker2D" parent="Sprite/FoodSlots" index="5" unique_id=36056431]
+position = Vector2(79, -14)
+
+[node name="Slot7" type="Marker2D" parent="Sprite/FoodSlots" index="6" unique_id=1107488052]
+position = Vector2(-193, 44)
+
+[node name="Slot8" type="Marker2D" parent="Sprite/FoodSlots" index="7" unique_id=1168215354]
+position = Vector2(-141, 44)
+
+[node name="Slot9" type="Marker2D" parent="Sprite/FoodSlots" index="8" unique_id=1754899550]
+position = Vector2(-83, 44)
+
+[node name="Slot10" type="Marker2D" parent="Sprite/FoodSlots" index="9" unique_id=1218745380]
+position = Vector2(-28, 44)
+
+[node name="Slot11" type="Marker2D" parent="Sprite/FoodSlots" index="10" unique_id=425040175]
+position = Vector2(25, 43)
+
+[node name="Slot12" type="Marker2D" parent="Sprite/FoodSlots" index="11" unique_id=539164458]
+position = Vector2(79, 43)
+
+[node name="Slot13" type="Marker2D" parent="Sprite/FoodSlots" index="12" unique_id=218580022]
+position = Vector2(153, 38)
+
+[node name="Slot14" type="Marker2D" parent="Sprite/FoodSlots" index="13" unique_id=637975553]
+position = Vector2(207, 38)
 
 [node name="Control" parent="." index="2" unique_id=1111296904]
 scale = Vector2(1.2, 1.2)

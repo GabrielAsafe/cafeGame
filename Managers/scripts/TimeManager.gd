@@ -19,7 +19,7 @@ const END_HOUR: int = 24
 const DAY_MINUTES: int = (END_HOUR - START_HOUR) * 60
 
 # Exports
-@export var day_duration: float = 960.0 #16 minutos
+@export var day_duration: float = 480.0
 
 # Variables
 var day: int = 1
@@ -32,12 +32,12 @@ var _accumulator: float = 0.0
 
 # Lifecycle methods
 func _process(delta: float) -> void:
-	if day_duration <= 0.0:
+	if hour >= END_HOUR or day_duration <= 0.0:
 		return
 
 	_accumulator += delta * DAY_MINUTES / day_duration
 
-	while _accumulator >= 1.0:
+	while _accumulator >= 1.0 and hour < END_HOUR:
 		_accumulator -= 1.0
 		_advance_minute()
 
@@ -49,13 +49,6 @@ func _advance_minute() -> void:
 	if minute >= 60:
 		minute = 0
 		hour += 1
-
-	if hour >= END_HOUR:
-		day += 1
-		hour = START_HOUR
-		minute = 0
-
-		day_changed.emit(day)
 
 	var new_period := get_period()
 
@@ -99,3 +92,13 @@ func restore_save_data(data: Dictionary) -> void:
 
 	time_changed.emit(hour, minute)
 	period_changed.emit(current_period)
+
+func next_morning() -> void:
+	day += 1
+	hour = START_HOUR
+	minute = 0
+	_accumulator = 0.0
+	current_period = Period.MORNING
+	period_changed.emit(current_period)
+	time_changed.emit(hour, minute)
+	day_changed.emit(day)

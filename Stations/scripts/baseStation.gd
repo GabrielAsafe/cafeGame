@@ -30,7 +30,7 @@ var ui_layer: CanvasLayer
 var can_interact: bool = false
 var level: int = 0
 var _minigame: BaseMiniGame
-var upgradePrice:Array[int] =[12,25]
+var upgradePrice:Array[int] =[10,20]
 
 # Node references
 @onready var hitbox: Area2D = $Hitbox
