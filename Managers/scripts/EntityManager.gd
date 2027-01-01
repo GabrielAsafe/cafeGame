@@ -45,12 +45,12 @@ func start_spawning() -> void:
 func stop_spawning() -> void:
 	spawn_timer.stop()
 
-func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> void:
+func spawn_entity(_spawn_position: Vector2, type:EntityType) -> void:
 	match type:
 		EntityType.PLAYER:
 			player = playerScene.instantiate() as Player
 			player.position = _spawn_position
-			parent.add_child(player)
+			entity_container.add_child(player)
 			player_created.emit(player)
 		
 		EntityType.CUSTOMER:
@@ -63,7 +63,7 @@ func spawn_entity(parent: Node,_spawn_position: Vector2, type:EntityType) -> voi
 				if not already_present:
 					c.story_customer = true
 			c.position =_spawn_position
-			parent.add_child(c)
+			entity_container.add_child(c)
 			customers.append(c)
 			customer_created.emit(c)
 			c.left_cafe.connect(remove_customer.bind(c))
@@ -108,7 +108,6 @@ func _on_timer_timeout() -> void:
 		return
 
 	spawn_entity(
-		entity_container,
 		spawn_position,
 		EntityType.CUSTOMER
 	)

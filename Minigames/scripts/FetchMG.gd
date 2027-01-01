@@ -13,8 +13,9 @@ func _ready() -> void:
 	var alternatives: Array[Recipe] = []
 
 	for food in food_list:
-		if food != null and food != recipe_context and food.level <= recipe_context.level:
+		if food != null and food != recipe_context and food.level <= Globals.level:
 			alternatives.append(food)
+			print(food_list)
 
 	alternatives.shuffle()
 

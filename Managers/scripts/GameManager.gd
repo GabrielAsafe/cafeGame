@@ -11,9 +11,11 @@ signal money_changed(amount: int)
 const RECIPE_BOOK = preload("res://UI/Recipe.tscn")
 const FURNITURE_BOOK = preload("res://UI/Furniture.tscn")
 const ORDER_UI = preload("res://UI/Order.tscn")
-const AUDIO_UI = preload("res://UI/Radio.tscn")
+const RADIO = preload("res://UI/Radio.tscn")
 const GAMEHUD = preload("res://UI/BaseHud.tscn")
 const RESEARCH_UI = preload("res://UI/ResearchUI.tscn")
+const GARDENER_HINT = preload("res://Dialog/GardenerDoorHint.tres")
+
 
 enum GameState {
 	PLAYING,
@@ -52,7 +54,7 @@ func setup(ui_layer: CanvasLayer) -> void:
 	ui_layer.add_child(order_ui)
 	order_ui.hide()
 	
-	audioManager = AUDIO_UI.instantiate()
+	audioManager = RADIO.instantiate()
 	ui_layer.add_child(audioManager)
 	audioManager.hide()
 	
@@ -65,7 +67,9 @@ func setup(ui_layer: CanvasLayer) -> void:
 	research_ui = RESEARCH_UI.instantiate() as ResearchUI
 	ui_layer.add_child(research_ui)
 	
-	
+	research_ui = RESEARCH_UI.instantiate()
+	ui_layer.add_child(research_ui)
+	research_ui.hide()
 
 # GameManager owns the global interaction mode; Main distributes it.
 func set_game_state(new_state: GameState) -> void:
@@ -158,6 +162,8 @@ func add_xp(amount: int) -> void:
 		xp -= get_required_xp()
 		level += 1
 		level_changed.emit(level)
+		Globals.level = level
+		
 
 	progression_changed.emit(level, xp, get_required_xp())
 
@@ -165,6 +171,7 @@ func add_xp(amount: int) -> void:
 func add_money(amount: int) -> void:
 	money += amount
 	money_changed.emit(money)
+	Globals.money = money
 
 
 func get_save_data() -> Dictionary:
@@ -179,6 +186,10 @@ func restore_save_data(data: Dictionary) -> void:
 	money = data.get("money", 0)
 	level = data.get("level", 1)
 	xp = data.get("xp", 0)
+	
+	Globals.level = level
+	Globals.money = money
+	
 
 	money_changed.emit(money)
 	level_changed.emit(level)

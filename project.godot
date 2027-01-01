@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://igl6j46gkuq8"
 [autoload]
 
 SaveManager="*res://Managers/scripts/save_manager.gd"
+Globals="*uid://cxaqexflcubb6"
 
 [display]
 

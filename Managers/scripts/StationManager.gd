@@ -9,6 +9,8 @@ signal preparation_finished(order: Order)
 signal interaction_started
 signal interaction_finished
 signal upgrade_attempt(station:BaseStation, price:int )
+signal register_code_requested
+signal persistence_changed
 
 @export var station_scenes: Array[PackedScene]
 
@@ -16,18 +18,17 @@ signal upgrade_attempt(station:BaseStation, price:int )
 var active_order: Order
 var step_index: int = 0
 var ui_layer: CanvasLayer
-#var station:BaseStation
+
 var cleanStation:CleanStation
 var active_station: BaseStation
 var station_container: Node2D
 var minigame_active: bool = false
+
 var interactions_enabled: bool = true
 var stations: Array[BaseStation] = []
 var register_code_enabled: bool = false
 var _saved_rooms: Dictionary = {}
 var _room_key: String = ""
-signal register_code_requested
-signal persistence_changed
 
 func setup(canvas: CanvasLayer) -> void:
 	ui_layer = canvas
@@ -35,7 +36,7 @@ func setup(canvas: CanvasLayer) -> void:
 	for node in get_tree().get_nodes_in_group("stations"):
 		if node is BaseStation:
 			register_station(node)
-			
+
 
 
 func _verify_upgradable(station: BaseStation) -> void:

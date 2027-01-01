@@ -25,8 +25,8 @@ var dialog_manager: DialogManager
 var story_manager: StoryManager
 
 var is_loading: bool = false
-const GARDENER_HINT = preload("res://Dialog/GardenerDoorHint.tres")
-var research_ui: ResearchUI
+
+
 var _room_ready_once: bool = false
 
 
@@ -58,26 +58,31 @@ func _ready() -> void:
 
 	#spawn entities
 	if is_instance_valid(entity_manager):
-		entity_manager.spawn_entity(entities, Vector2(300, 300),EntityManager.EntityType.PLAYER)
+		entity_manager.setup(entities, Vector2(300, 300))
+		entity_manager.spawn_entity(Vector2(300, 300),EntityManager.EntityType.PLAYER)
 		station_manager.interaction_started.connect(_on_minigame_started)
 		station_manager.interaction_finished.connect(_on_minigame_finished)
-		entity_manager.setup(entities, Vector2(300, 300))
+		
 
 	
 	#Canvas
 	game_manager.setup(canvas)
 	dialog_manager.setup(canvas)
 	station_manager.setup(canvas)
-	research_ui = game_manager.research_ui
-	research_ui.closed.connect(_on_research_closed)
-	research_ui.page_opened.connect(story_manager.on_research_page_opened)
-	research_ui.audio_answer_submitted.connect(_on_audio_answer)
-	research_ui.password_submitted.connect(_on_archive_password)
-	research_ui.register_code_submitted.connect(_on_register_code)
-	station_manager.register_code_requested.connect(_open_register)
+	furniture_manager.setup(game_manager.furniture_book) #TODO maybe rewite it
+	order_manager.setup(game_manager.recipe_book, game_manager.order_ui)#TODO maybe rewite it
+
+	game_manager.research_ui.closed.connect(_on_research_closed)
+	game_manager.research_ui.page_opened.connect(story_manager.on_research_page_opened)
+	#game_manager.research_ui.audio_answer_submitted.connect(_on_audio_answer)
+	#game_manager.research_ui.password_submitted.connect(_on_archive_password)
+	#game_manager.research_ui.register_code_submitted.connect(_on_register_code)
+#
+	#
+	#station_manager.register_code_requested.connect(_open_register)
 	station_manager.persistence_changed.connect(save_progress)
 	furniture_manager.furniture_changed.connect(save_progress)
-	story_manager.event_completed.connect(_on_story_event_completed)
+#	story_manager.event_completed.connect(_on_story_event_completed)
 
 	#signals
 	game_manager.decorating_changed.connect(furniture_manager.set_editing_enabled)
@@ -100,32 +105,28 @@ func _ready() -> void:
 	story_manager.dialogue_requested.connect(_on_dialogue_requested)
 	dialog_manager.dialogue_started.connect(_on_dialogue_started)
 	dialog_manager.dialogue_finished.connect(_on_dialogue_finished)
-		
-
-	#passa a UI de menu e o node host
-	furniture_manager.setup(game_manager.furniture_book)
-	scene_manager.room_changed.connect(furniture_manager.register_room)
-	order_manager.setup(game_manager.recipe_book, game_manager.order_ui)
-	scene_manager.room_changed.connect(_on_story_room_changed)
-	
-	#canvas
 	time_manager.period_changed.connect(_on_period_changed)
-	
-	
+	scene_manager.room_changed.connect(furniture_manager.register_room)
+	#scene_manager.room_changed.connect(_on_story_room_changed)
+
 	#last
 	if not SaveManager.pending_data.is_empty():
 		restore_progress(SaveManager.pending_data)
 		SaveManager.pending_data = {}
 	_sync_story_progress()
 	scene_manager.setup(rooms, entity_manager.player)
-	
+
+
+
+
+#MANAGERS GAME LOGIC CONNECTION
+
+#ENTITY
 func _on_customer_created(customer: Customer) -> void:
 	customer.arrived_at_counter.connect(order_manager.append_order_on_customer,CONNECT_ONE_SHOT)
-
 	scene_manager.append_route_to_customer(customer)
 
-
-
+#TIME
 func _on_period_changed(period: TimeManager.Period) -> void:
 	var target_color: Color
 
@@ -144,9 +145,15 @@ func _on_period_changed(period: TimeManager.Period) -> void:
 
 	var tween = create_tween()
 	tween.tween_property(lighting, "color", target_color, 5.0)
-			
-			
-			
+
+func _on_day_changed(day: int) -> void:
+	if is_loading:
+		return
+	story_manager.report_trigger(StoryEvent.Trigger.DAY_STARTED, day)
+	_try_story_dialogue.call_deferred()
+	save_progress()
+
+#ORDER
 func _on_order_finished(order: Order) -> void:
 	game_manager.add_money(order.element.price)
 	game_manager.add_xp(1)
@@ -163,11 +170,13 @@ func _on_order_finished(order: Order) -> void:
 		story_manager.complete_event("sandwich_served")
 	save_progress()
 
+#SCENE
 func _on_room_changing() -> void:
 	station_manager.suspend_room()
 	furniture_manager.suspend_room()
 	entity_manager.suspend_room()
-	
+
+#STATION
 func _on_upgrade_attempt(station: BaseStation, price: int) -> void:
 	if game_manager.current_state != GameManager.GameState.PLAYING or not station.can_upgrade():
 		return
@@ -180,7 +189,6 @@ func _on_upgrade_attempt(station: BaseStation, price: int) -> void:
 	else:
 		print("Not enough money")
 
-
 func _on_game_state_changed(state: GameManager.GameState) -> void:
 	var playing := state == GameManager.GameState.PLAYING
 	var can_move := state in [GameManager.GameState.PLAYING, GameManager.GameState.DECORATING]
@@ -192,27 +200,24 @@ func _on_game_state_changed(state: GameManager.GameState) -> void:
 	if playing:
 		_try_story_dialogue.call_deferred()
 
-
 func _on_minigame_started() -> void:
 	entity_manager.player.play_interaction()
 	game_manager.set_game_state(GameManager.GameState.MINIGAME)
-
 
 func _on_minigame_finished() -> void:
 	entity_manager.player.finish_interaction()
 	if game_manager.current_state == GameManager.GameState.MINIGAME:
 		game_manager.set_game_state(GameManager.GameState.PLAYING)
 
+#DIALOG
 func _on_dialogue_requested(dialogue: Dialogue) -> void:
 	if game_manager.current_state != GameManager.GameState.PLAYING:
 		return
 
 	dialog_manager.start_dialogue(dialogue)
 
-
 func _on_dialogue_started(_dialogue_id: String) -> void:
 	game_manager.set_game_state(GameManager.GameState.DIALOGUE)
-
 
 func _on_dialogue_finished(dialogue_id: String) -> void:
 	story_manager.on_dialogue_finished(dialogue_id)
@@ -220,6 +225,7 @@ func _on_dialogue_finished(dialogue_id: String) -> void:
 	save_progress()
 
 
+#SAVE
 func save_progress() -> void:
 	if is_loading:
 		return
@@ -267,82 +273,81 @@ func _sync_story_progress() -> void:
 	game_manager.recipe_book.set_story_events(events)
 	entity_manager.story_customer_enabled = events.has("recipes_unlocked") and not events.has("sandwich_served")
 	station_manager.register_code_enabled = events.has("archive_unlocked") and not events.has("recipes_unlocked")
-	research_ui.set_story_events(events)
+	game_manager.research_ui.set_story_events(events)
 	if is_instance_valid(scene_manager.scene):
 		scene_manager.scene.set_story_progress(_story_events_for_room())
 
-func _on_story_event_completed(_event_id: String) -> void:
-	_sync_story_progress()
-	save_progress()
-	_try_story_dialogue.call_deferred()
 
-func _on_story_room_changed(room: Room) -> void:
-	if not room.story_interaction_requested.is_connected(_on_story_interaction):
-		room.story_interaction_requested.connect(_on_story_interaction)
-	room.set_story_progress(_story_events_for_room())
-	room.set_story_interactions_enabled(game_manager.current_state == GameManager.GameState.PLAYING)
-	story_manager.report_trigger(StoryEvent.Trigger.ROOM_ENTERED, room.customer_mode)
-	story_manager.report_trigger(StoryEvent.Trigger.CUSTOMER_SERVED, story_manager.customers_served)
-	story_manager.report_trigger(StoryEvent.Trigger.LEVEL_REACHED, game_manager.level)
-	story_manager.report_trigger(StoryEvent.Trigger.DAY_STARTED, time_manager.day)
-	_try_story_dialogue.call_deferred()
-	if _room_ready_once:
-		save_progress()
-	_room_ready_once = true
-
-func _on_story_interaction(interaction_id: String) -> void:
-	if game_manager.current_state != GameManager.GameState.PLAYING:
-		return
-	story_manager.report_trigger(StoryEvent.Trigger.INTERACTION, 1)
-	match interaction_id:
-		"research_pc":
-			game_manager.set_game_state(GameManager.GameState.RESEARCH)
-			research_ui.open_browser(story_manager.completed_events)
-		"gardener":
-			if story_manager.has_completed("sandwich_served"):
-				dialog_manager.start_dialogue(GARDENER_HINT)
-
-func _open_register() -> void:
-	if game_manager.current_state != GameManager.GameState.PLAYING:
-		return
-	game_manager.set_game_state(GameManager.GameState.RESEARCH)
-	research_ui.open_register()
-
-func _on_audio_answer(answer: String) -> void:
-	if story_manager.try_complete_audio(answer):
-		research_ui.show_feedback("Episode identified. The archive password can now be checked.")
-	else:
-		research_ui.show_feedback("Find the recording and identify the correct episode first.")
-
-func _on_archive_password(password: String) -> void:
-	if story_manager.try_unlock_archive(password):
-		research_ui.show_feedback("Archive unlocked. Search for the private exhibition collection.")
-	else:
-		research_ui.show_feedback("Access denied. Complete the audio investigation and check the password.")
-
-func _on_register_code(code: String) -> void:
-	if story_manager.try_unlock_register(code):
-		research_ui.show_feedback("Recipe unlocked. The mysterious customer will visit the café.")
-	else:
-		research_ui.show_feedback("Incorrect code or archive not unlocked.")
+##STORY
+#func _on_story_event_completed(_event_id: String) -> void:
+	#_sync_story_progress()
+	#save_progress()
+	#_try_story_dialogue.call_deferred()
+#
+#func _on_story_room_changed(room: Room) -> void:
+	#if not room.story_interaction_requested.is_connected(_on_story_interaction):
+		#room.story_interaction_requested.connect(_on_story_interaction)
+	#room.set_story_progress(_story_events_for_room())
+	#room.set_story_interactions_enabled(game_manager.current_state == GameManager.GameState.PLAYING)
+	#story_manager.report_trigger(StoryEvent.Trigger.ROOM_ENTERED, room.customer_mode)
+	#story_manager.report_trigger(StoryEvent.Trigger.CUSTOMER_SERVED, story_manager.customers_served)
+	#story_manager.report_trigger(StoryEvent.Trigger.LEVEL_REACHED, game_manager.level)
+	#story_manager.report_trigger(StoryEvent.Trigger.DAY_STARTED, time_manager.day)
+	#_try_story_dialogue.call_deferred()
+	#if _room_ready_once:
+		#save_progress()
+	#_room_ready_once = true
+#
+#func _on_story_interaction(interaction_id: String) -> void:
+	#if game_manager.current_state != GameManager.GameState.PLAYING:
+		#return
+	#story_manager.report_trigger(StoryEvent.Trigger.INTERACTION, 1)
+	#match interaction_id:
+		#"research_pc":
+			#game_manager.set_game_state(GameManager.GameState.RESEARCH)
+			#research_ui.open_browser(story_manager.completed_events)
+		#"gardener":
+			#if story_manager.has_completed("sandwich_served"):
+				#dialog_manager.start_dialogue(game_manager.GARDENER_HINT)
+#
+#func _open_register() -> void:
+	#if game_manager.current_state != GameManager.GameState.PLAYING:
+		#return
+	#game_manager.set_game_state(GameManager.GameState.RESEARCH)
+	#research_ui.open_register()
+#
+#func _on_audio_answer(answer: String) -> void:
+	#if story_manager.try_complete_audio(answer):
+		#research_ui.show_feedback("Episode identified. The archive password can now be checked.")
+	#else:
+		#research_ui.show_feedback("Find the recording and identify the correct episode first.")
+#
+#func _on_archive_password(password: String) -> void:
+	#if story_manager.try_unlock_archive(password):
+		#research_ui.show_feedback("Archive unlocked. Search for the private exhibition collection.")
+	#else:
+		#research_ui.show_feedback("Access denied. Complete the audio investigation and check the password.")
+#
+#func _on_register_code(code: String) -> void:
+	#if story_manager.try_unlock_register(code):
+		#research_ui.show_feedback("Recipe unlocked. The mysterious customer will visit the café.")
+	#else:
+		#research_ui.show_feedback("Incorrect code or archive not unlocked.")
 
 func _on_research_closed() -> void:
 	if game_manager.current_state == GameManager.GameState.RESEARCH:
 		game_manager.set_game_state(GameManager.GameState.PLAYING)
 		save_progress()
 
-func _on_day_changed(day: int) -> void:
-	if is_loading:
-		return
-	story_manager.report_trigger(StoryEvent.Trigger.DAY_STARTED, day)
-	_try_story_dialogue.call_deferred()
-	save_progress()
 
 func _on_level_changed(player_level: int) -> void:
 	if is_loading:
 		return
 	story_manager.report_trigger(StoryEvent.Trigger.LEVEL_REACHED, player_level)
 	_try_story_dialogue.call_deferred()
+	
+	
+	
 
 func _try_story_dialogue() -> void:
 	if is_loading or game_manager.current_state != GameManager.GameState.PLAYING or dialog_manager.current_dialogue != null:

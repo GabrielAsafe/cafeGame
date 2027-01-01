@@ -21,6 +21,7 @@ var pedidos: Array[Order] = []
 func setup(book: RecipeBook,canvas: Control) -> void:
 	order_book = book 
 	ui_layer = canvas as HudOrders
+	
 
 
 
