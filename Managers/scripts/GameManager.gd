@@ -13,15 +13,13 @@ const FURNITURE_BOOK = preload("res://UI/Furniture.tscn")
 const ORDER_UI = preload("res://UI/Order.tscn")
 const RADIO = preload("res://UI/Radio.tscn")
 const GAMEHUD = preload("res://UI/BaseHud.tscn")
-const RESEARCH_UI = preload("res://UI/ResearchUI.tscn")
-const GARDENER_HINT = preload("res://Dialog/GardenerDoorHint.tres")
-
 
 enum GameState {
 	PLAYING,
 	MINIGAME,
 	DECORATING,
 	MENU,
+	END_OF_DAY,
 	DIALOGUE,
 	RESEARCH
 }
@@ -32,7 +30,6 @@ var order_ui:HudOrders
 var audioManager:RadioUI
 var gameHud:BaseHud
 var active_menu: Control
-var research_ui: ResearchUI
 
 var current_state: GameState = GameState.PLAYING
 var money: int = 0
@@ -41,10 +38,11 @@ var xp: int = 0
 
 #instancia todos os menus
 func setup(ui_layer: CanvasLayer) -> void:
+	Globals.bind_game(self)
 	recipe_book = RECIPE_BOOK.instantiate()
 	ui_layer.add_child(recipe_book)
 	recipe_book.hide()
-	level_changed.connect(recipe_book.set_level)
+	level_changed.connect(recipe_book.refresh.unbind(1))
 	
 	furniture_book = FURNITURE_BOOK.instantiate()
 	ui_layer.add_child(furniture_book)
@@ -64,12 +62,6 @@ func setup(ui_layer: CanvasLayer) -> void:
 	gameHud.set_money(money)
 	money_changed.connect(gameHud.set_money)
 	progression_changed.connect(gameHud.update_progression)
-	research_ui = RESEARCH_UI.instantiate() as ResearchUI
-	ui_layer.add_child(research_ui)
-	
-	research_ui = RESEARCH_UI.instantiate()
-	ui_layer.add_child(research_ui)
-	research_ui.hide()
 
 # GameManager owns the global interaction mode; Main distributes it.
 func set_game_state(new_state: GameState) -> void:
@@ -105,10 +97,9 @@ func _toggle_menu(menu: Control) -> void:
 	set_game_state(GameState.MENU)
 
 
-# Global keyboard shortcuts must also work while a catalog ItemList has focus.
-# Text entry keeps priority. Mouse clicks remain under GUI input handling.
+
 func _input(event: InputEvent) -> void:
-	if not is_instance_valid(furniture_book) or not event is InputEventKey or event.is_echo():
+	if current_state == GameState.END_OF_DAY or not is_instance_valid(furniture_book) or not event is InputEventKey or event.is_echo():
 		return
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused is LineEdit and (focused as LineEdit).editable:
@@ -123,7 +114,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
-	if current_state in [GameState.MINIGAME, GameState.DIALOGUE, GameState.RESEARCH]:
+	if current_state in [GameState.MINIGAME, GameState.END_OF_DAY,GameState.DIALOGUE, GameState.RESEARCH]:
 		return
 
 	if event.is_action_pressed("furniture"):
@@ -142,7 +133,6 @@ func _input(event: InputEvent) -> void:
 		set_game_state(GameState.PLAYING)
 		get_viewport().set_input_as_handled()
 
-
 func try_spend_money(amount: int) -> bool:
 	if amount < 0 or money < amount:
 		return false
@@ -152,8 +142,7 @@ func try_spend_money(amount: int) -> bool:
 	return true
 
 func get_required_xp() -> int:
-	return 3 + (level - 1) * 2
-
+	return 2 + floori(level / 2.0)
 
 func add_xp(amount: int) -> void:
 	xp += amount
@@ -162,17 +151,12 @@ func add_xp(amount: int) -> void:
 		xp -= get_required_xp()
 		level += 1
 		level_changed.emit(level)
-		Globals.level = level
-		
 
 	progression_changed.emit(level, xp, get_required_xp())
-
 
 func add_money(amount: int) -> void:
 	money += amount
 	money_changed.emit(money)
-	Globals.money = money
-
 
 func get_save_data() -> Dictionary:
 	return {
@@ -186,10 +170,6 @@ func restore_save_data(data: Dictionary) -> void:
 	money = data.get("money", 0)
 	level = data.get("level", 1)
 	xp = data.get("xp", 0)
-	
-	Globals.level = level
-	Globals.money = money
-	
 
 	money_changed.emit(money)
 	level_changed.emit(level)

@@ -27,9 +27,8 @@ var entity_container: Node
 var spawn_position: Vector2
 var current_room: Room
 
-var max_customers: Array[int] = [4,6,3]
-var spawn_interval: Array[int]= [25,18,20]
-var curren_max:int = 1
+var shift
+var period := TimeManager.Period.MORNING
 var story_customer_enabled: bool = false
 
 
@@ -39,8 +38,21 @@ func setup(container: Node, position: Vector2) -> void:
 	spawn_position = position
 	update_spawn_values(TimeManager.Period.MORNING)
 
+func _physics_process(_delta: float) -> void:
+	_update_queue()
+
+
 func start_spawning() -> void:
-	spawn_timer.start()
+	spawn_timer.one_shot = true
+	if current_room == null or current_room.customer_mode == Room.CustomerMode.NONE:
+		return
+	if current_room.customer_mode == Room.CustomerMode.PARK:
+		spawn_timer.start(20.0)
+	elif period != TimeManager.Period.EVENING:
+		var wait := randf_range(70, 100) if period == TimeManager.Period.MORNING else randf_range(45, 70)
+		spawn_timer.start(10.0 if shift != null and shift.arrivals == 0 else wait)
+	else:
+		spawn_timer.stop()
 
 func stop_spawning() -> void:
 	spawn_timer.stop()
@@ -76,6 +88,8 @@ func remove_customer(_customer: Customer) -> void:
 
 	var was_story_customer := _customer.story_customer
 	customers.erase(_customer)
+	if shift != null:
+		shift._refresh.call_deferred()
 	_customer.dispose_follower()
 	_customer.queue_free()
 	_update_queue()
@@ -85,32 +99,31 @@ func remove_customer(_customer: Customer) -> void:
 func generateCustomer():
 	return (customerScene if customerScene != null else customer).instantiate() as Customer
 
-func update_spawn_values(period:TimeManager.Period)->void:
-
-	match period:
-		TimeManager.Period.MORNING:
-			curren_max = max_customers[0]
-			spawn_timer.wait_time = spawn_interval[0]
-
-		TimeManager.Period.AFTERNOON:
-			curren_max = max_customers[1]
-			spawn_timer.wait_time = spawn_interval[1]
-
-		TimeManager.Period.EVENING:
-			curren_max = max_customers[2]
-			spawn_timer.wait_time = spawn_interval[2]
-		_:
-			print("Unknown period")
+func update_spawn_values(value: TimeManager.Period) -> void:
+	period = value
+	if not spawn_timer.is_stopped():
+		start_spawning()
 
 func _on_timer_timeout() -> void:
-	#valida que horas são 
-	if not is_instance_valid(entity_container) or customers.size() >= curren_max:
+	if not is_instance_valid(entity_container) or not is_instance_valid(current_room):
 		return
+	if current_room.customer_mode == Room.CustomerMode.CAFE:
+		if shift == null or not shift.can_arrive() or queue_size() >= 2:
+			spawn_timer.start(5.0)
+			return
+		shift.arrivals += 1
+	elif customers.size() >= 4:
+		spawn_timer.start(12.0)
+		return
+	spawn_entity(spawn_position, EntityType.CUSTOMER)
+	start_spawning()
 
-	spawn_entity(
-		spawn_position,
-		EntityType.CUSTOMER
-	)
+func queue_size() -> int:
+	var count := 0
+	for c in customers:
+		if is_instance_valid(c) and c.current_state in [Customer.State.BUYING, Customer.State.WAITING]:
+			count += 1
+	return count
 
 func setup_room(room: Room) -> void:
 	stop_spawning()
@@ -142,9 +155,6 @@ func suspend_room() -> void:
 	customers.clear()
 	entity_container = null
 	current_room = null
-
-func _physics_process(_delta: float) -> void:
-	_update_queue()
 
 func _update_queue() -> void:
 	if not is_instance_valid(current_room) or current_room.customer_mode != Room.CustomerMode.CAFE:
